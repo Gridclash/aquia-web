@@ -309,6 +309,9 @@ export default function HomePage() {
             <h2 className="font-serif text-3xl sm:text-5xl aq-ink font-normal">
               Four Distinct Oceanfront Venues
             </h2>
+            <p className="text-sm sm:text-base aq-muted">
+              Daily complimentary breakfast, with private chef and in-villa room service available at all times.
+            </p>
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2">

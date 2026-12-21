@@ -76,7 +76,7 @@ function answerQuery(raw: string): ChatMsg {
     const jan = quoteStay("2027-01-05", "2027-01-09");
     return {
       role: "assistant",
-      text: `Soft-Opening Direct Per-Night Rates (Save up to 20% vs. OTAs): First check-in Jan 2, 2027 ($6,650/nt), Early Jan 5–14 is $4,200/nt (4n min), Late Jan is $4,650/nt, High Winter is $5,600/nt, and Festive 2027/28 is $14,500/nt (+13% GenST & +10% Service Charge).`,
+      text: `Soft-Opening Direct Per-Night Rates (Save up to 20% vs. OTAs): First check-in Jan 2, 2027 ($6,650/nt), Early Jan 5–14 is $4,200/nt (4n min), Late Jan is $4,650/nt, High Winter is $5,600/nt, and Festive 2027/28 is $18,500/nt (+13% GenST & +10% Service Charge). Private chef & in-villa room service are available always.`,
       ctaHref: jan.link,
       ctaLabel: "Check Jan 5–9 Direct Rate",
     };
@@ -86,7 +86,7 @@ function answerQuery(raw: string): ChatMsg {
     const feb = quoteStay("2027-02-01", "2027-02-06");
     return {
       role: "assistant",
-      text: `Save up to 20% by booking direct at Aquia.ai — avoiding OTA markups (Airbnb +18.34%, Booking.com +17.65%, Vrbo +13.64%). Per-night direct rates run from $4,200/nt (Low/Soft Opening) to $5,600/nt (High Winter) and $14,500/nt (Festive) +13% GenST & +10% Service Charge.`,
+      text: `Save up to 20% by booking direct at Aquia.ai — avoiding OTA markups (Airbnb +18.34%, Booking.com +17.65%, Vrbo +13.64%). Per-night direct rates run from $4,200/nt (Low/Soft Opening) to $5,600/nt (High Winter) and $18,500/nt (Festive) +13% GenST & +10% Service Charge.`,
       ctaHref: feb.link,
       ctaLabel: "Lock In Direct Rate (Save up to 20%)",
     };

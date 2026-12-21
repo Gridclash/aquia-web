@@ -5,7 +5,7 @@ import { SITE } from "@/config/site";
 export const metadata: Metadata = {
   title: "Festive Christmas & New Year's Luxury Villa in Anguilla | AQUIA",
   description:
-    "Book AQUIA direct in West End, Anguilla and save up to 20% vs. OTAs — Soft Opening from $4,200/nt Direct, New Year's from $6,650/nt (Jan 2+ check-in), and Festive 2027/28 & 2028/29 at $14,500/nt Direct (+13% GenST & +10% Service Charge).",
+    "Book AQUIA direct in West End, Anguilla and save up to 20% vs. OTAs — Soft Opening from $4,200/nt Direct, New Year's from $6,650/nt (Jan 2+ check-in), and Festive 2027/28 & 2028/29 at $18,500/nt Direct (+13% GenST & +10% Service Charge).",
   openGraph: {
     title: "Christmas & New Year's Luxury Villa in Anguilla — AQUIA",
     description: "Book direct at Aquia.ai and save up to 20% vs. OTAs on AQUIA's 7-BR West End oceanfront estate.",
@@ -25,7 +25,7 @@ export default function FestivePage() {
       ctaCheckOut="2027-01-10"
       ctaLabel="Reserve Direct From $4,200/nt (Save up to 20% vs. OTAs)"
       faqs={[
-        { q: "What are AQUIA's minimum stay requirements for Soft Opening and Festive?", a: "First bookable check-in is January 2, 2027. Soft Opening January stays carry a 4-night minimum (from $4,200/nt Net Direct, MLK Weekend 3n min), High Winter 4–5 nights ($5,600/nt), and Festive 2027/28 & 2028/29 carry a 7-night minimum ($14,500/nt Net Direct)." },
+        { q: "What are AQUIA's minimum stay requirements for Soft Opening and Festive?", a: "First bookable check-in is January 2, 2027. Soft Opening January stays carry a 4-night minimum (from $4,200/nt Net Direct, MLK Weekend 3n min), High Winter 4–5 nights ($5,600/nt), and Festive 2027/28 & 2028/29 carry a 7-night minimum ($18,500/nt Net Direct). Private chef & in-villa room service are available always." },
         { q: "How much do I save booking AQUIA direct vs. Airbnb or Booking.com?", a: "Booking directly via Aquia.ai carries 0% OTA commission markup — saving up to 20% compared to Airbnb (+18.34% markup), Booking.com (+17.65%), and Vrbo (+13.64%)." },
         { q: "Does AQUIA accommodate multi-generational Festive gatherings?", a: "Yes — AQUIA sleeps 13 guests across 7 Bedrooms (6 Super-King En-Suites + 1 Private Single Bedroom), 9.5 bathrooms, an 18-seat oceanfront dining gazebo, rooftop dining four floors up, private spa, and cinema." },
       ]}
@@ -34,7 +34,7 @@ export default function FestivePage() {
         {[
           ["Early Jan Soft Opening", "Jan 5 – Jan 14, 2027", "$4,200 / nt Direct", "4-night min (+13% GenST +10% SC)"],
           ["High Winter 2027 & 2028", "Feb 12 – Mar 19 / Jan–Apr 2028", "$5,600 / nt Direct", "4n–5n min (+13% GenST +10% SC)"],
-          ["Festive 2027/28 & 2028/29", "Dec 18 – Jan 4", "$14,500 / nt Direct", "7-night min (+13% GenST +10% SC)"],
+          ["Festive 2027/28 & 2028/29", "Dec 18 – Jan 4", "$18,500 / nt Direct", "7-night min (+13% GenST +10% SC)"],
         ].map(([t, d, p, n]) => (
           <div key={t} className="rounded-xl bg-[#131720] border border-[#D4B475]/35 p-5">
             <div className="text-xs uppercase tracking-widest text-[#D4B475]">{t}</div>

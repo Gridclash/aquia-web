@@ -230,7 +230,7 @@ export default function EstateDossierPage() {
             </table>
           </div>
           <p className="font-mono text-[10px] text-[#525760]">
-            Year 2 (Jan 5, 2028 – Jan 4, 2029) follows identical Kandara-aligned seasonal per-night rates ($4,200 Low · $4,850 Spring/Summer · $5,600 High Winter · $5,900 Presidents&apos; Day/Easter · $7,500 Thanksgiving · $14,500 Festive). $0 cleaning fee · $3,000 refundable damage hold authorized 3 days pre-checkout.
+            Year 2 (Jan 5, 2028 – Jan 4, 2029) follows identical Kandara-aligned seasonal per-night rates ($4,200 Low · $4,850 Spring/Summer · $5,600 High Winter · $5,900 Presidents&apos; Day/Easter · $7,500 Thanksgiving · $18,500 Festive). Private chef &amp; in-villa room service available always · $0 cleaning fee · $3,000 refundable damage hold authorized 3 days pre-checkout.
           </p>
         </section>
         )}

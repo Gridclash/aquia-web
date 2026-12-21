@@ -136,7 +136,7 @@ const jsonLd = {
       { "@type": "LocationFeatureSpecification", name: "beachAccess", value: true },
     ],
   },
-  priceRange: "$4,200 – $14,500 USD / night",
+  priceRange: "$4,200 – $18,500 USD / night",
   provider: {
     "@type": "Organization",
     name: "Vastward Ltd / AQUIA Concierge",
