@@ -76,6 +76,8 @@ export default function TiltPanImage({
 }: TiltPanImageProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+  const naturalRatioRef = useRef<number>(1.5);
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const thumbRef = useRef<HTMLDivElement | null>(null);
 
@@ -145,8 +147,17 @@ export default function TiltPanImage({
       const el = containerRef.current;
       const track = trackRef.current;
       if (!el || !track) return;
+      const img = imgRef.current;
+      if (img && img.naturalWidth > 0 && img.naturalHeight > 0) {
+        naturalRatioRef.current = img.naturalWidth / img.naturalHeight;
+      }
       const cw = el.clientWidth;
-      const maxTravelPx = (cw * (safeOverscan - 1)) / 2;
+      const ch = el.clientHeight;
+      // Full natural width of the landscape photo at the container's height -> pans 100% edge-to-edge across entire image
+      const fullWidthPx = Math.max(cw * safeOverscan, ch * naturalRatioRef.current);
+      const maxTravelPx = Math.max(0, (fullWidthPx - cw) / 2);
+      track.style.width = `${fullWidthPx.toFixed(1)}px`;
+      track.style.left = `${(-maxTravelPx).toFixed(1)}px`;
       const xPx = -norm * maxTravelPx;
       track.style.transform = `translate3d(${xPx.toFixed(2)}px, 0, 0)`;
 
@@ -360,9 +371,16 @@ export default function TiltPanImage({
           }}
         >
           <img
+            ref={imgRef}
             src={src}
             alt={alt}
             draggable={false}
+            onLoad={(e) => {
+              const im = e.currentTarget;
+              if (im.naturalWidth > 0 && im.naturalHeight > 0) {
+                naturalRatioRef.current = im.naturalWidth / im.naturalHeight;
+              }
+            }}
             className={`h-full w-full object-cover object-center ${imgClassName}`}
           />
         </div>
