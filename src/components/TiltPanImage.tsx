@@ -92,6 +92,7 @@ export default function TiltPanImage({
   const touchInteractedRef = useRef(false);
   const gyroActiveRef = useRef(false);
   const inViewRef = useRef(false);
+  const startLoopRef = useRef<(() => void) | null>(null);
   const touchStateRef = useRef<{
     active: boolean;
     lockedAxis: "none" | "x" | "y";
@@ -189,6 +190,7 @@ export default function TiltPanImage({
         rafId = window.requestAnimationFrame(tick);
       }
     };
+    startLoopRef.current = startLoop;
 
     const onOrientation = (ev: DeviceOrientationEvent) => {
       if (!inViewRef.current || ev.gamma === null || typeof ev.gamma !== "number") return;
@@ -200,7 +202,7 @@ export default function TiltPanImage({
       if (filteredGammaRef.current === null) {
         filteredGammaRef.current = rawGamma;
       } else {
-        filteredGammaRef.current += (rawGamma - filteredGammaRef.current) * 0.24;
+        filteredGammaRef.current += (rawGamma - filteredGammaRef.current) * 0.28;
       }
       const gamma = filteredGammaRef.current;
 
@@ -212,9 +214,9 @@ export default function TiltPanImage({
       if (Math.abs(rawOffset) > 18) {
         baselineGammaRef.current += rawOffset * 0.035;
       }
-      // Soft ±0.85° micro-deadzone eliminates resting wobble, then ±7.5° sweeps full horizon
-      const DEADZONE = 0.85;
-      const MAX_TILT = 7.5;
+      // Subtle ±0.45° micro-deadzone eliminates resting wobble while keeping ±6.5° full-sweep super responsive
+      const DEADZONE = 0.45;
+      const MAX_TILT = 6.5;
       const signed = gamma - baselineGammaRef.current;
       const mag = Math.abs(signed);
       const activeDeg = mag <= DEADZONE ? 0 : Math.sign(signed) * Math.min(mag - DEADZONE, MAX_TILT - DEADZONE);
@@ -320,6 +322,7 @@ export default function TiltPanImage({
       targetNormRef.current = nextNorm;
       touchOffsetRef.current = nextNorm;
       baselineGammaRef.current = null;
+      startLoopRef.current?.();
     }
   };
 

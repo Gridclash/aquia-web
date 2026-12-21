@@ -165,7 +165,7 @@ export default function EstateDossierPage() {
               <li>— 15,000 sq. ft. across 2 independent buildings (6 sculpted levels)</li>
               <li>— 7 Bedrooms: 6 Super-King luxury en-suite suites + 1 private single bedroom</li>
               <li>— 9.5 Bathrooms · Maximum Occupancy 13 Guests</li>
-              <li>— 300° panoramic Caribbean views (sunrise to Saba sunset)</li>
+              <li>— 360° panoramic Caribbean views (sunrise to Saba sunset)</li>
               <li>— Portrait smart control tablet in every room · 14 Sonos acoustic zones</li>
               <li>— Japanese smart toilets · Backup power continuity · High-speed fiber Wi-Fi</li>
             </ul>

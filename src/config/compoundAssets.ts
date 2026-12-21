@@ -42,7 +42,7 @@ export const COMPOUND_BUILDINGS: CompoundBuilding[] = [
   {
     id: "main-residence",
     name: "Structure 01 — The 4-Level Main Residence",
-    subtitle: "300° Oceanfront Panoramas · Suites · Heated Infinity Pool · Rooftop Sky Deck",
+    subtitle: "360° Oceanfront Panoramas · Suites · Heated Infinity Pool · Rooftop Sky Deck",
     levelsCount: 4,
     description:
       "Rising four sculpted limestone-and-glass levels directly above the turquoise waters of West End, the Main Residence pairs expansive oceanfront living and four distinct dining venues with elevated sunset vantage points.",
@@ -63,12 +63,12 @@ export const COMPOUND_LEVELS: CompoundLevel[] = [
     buildingId: "main-residence",
     levelNumber: 4,
     shortLabel: "L4 · Rooftop Sky Deck",
-    title: "Fourth-Floor Rooftop Bar & 300° Sunset Dining Deck",
+    title: "Fourth-Floor Rooftop Bar & 360° Sunset Dining Deck",
     elevationLabel: "+38 FT ABOVE WATERLINE",
     summary:
       "Anguilla's most dramatic private elevated perch — covered open-air dining four stories above the sea with a full wet bar, sunset lounge, and uninterrupted horizon sightlines from Saba to St. Martin.",
     highlights: [
-      "Covered 300° sunrise-to-sunset dining pavilion & wet bar",
+      "Covered 360° sunrise-to-sunset dining pavilion & wet bar",
       "Dedicated Sonos rooftop acoustic zone & architectural night lighting",
       "Direct sightlines over The Arch and West End turquoise reefs",
     ],

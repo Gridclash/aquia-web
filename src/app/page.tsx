@@ -228,7 +228,7 @@ export default function HomePage() {
       <section ref={interludeRef} className="w-full max-w-full">
         <TiltPanImage
           src={SITE.photos.infinityHorizon}
-          alt="AQUIA Anguilla Uninterrupted 300-Degree Caribbean Horizon"
+          alt="AQUIA Anguilla Uninterrupted 360-Degree Caribbean Horizon"
           overscan={1.58}
           className="h-[74svh] min-h-[460px] sm:h-[56vh] sm:min-h-[380px] w-full flex items-center justify-center"
         >

@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://aquia.ai"),
   title: "AQUIA Anguilla | 15,000 sq. ft. Oceanfront Smart Estate — West End, Anguilla",
   description:
-    "Book AQUIA direct at Aquia.ai and save up to 20% vs. OTAs — a 15,000 sq. ft. 7-bedroom, 9.5-bathroom two-building oceanfront smart estate in West End, Anguilla with 300-degree panoramic views, in-room portrait control tablets, 14 Sonos zones, Japanese smart toilets, 2 private pools (heated infinity pool + indoor cold-plunge & sauna), cinema, Technogym, daily breakfast & 5-star concierge.",
+    "Book AQUIA direct at Aquia.ai and save up to 20% vs. OTAs — a 15,000 sq. ft. 7-bedroom, 9.5-bathroom two-building oceanfront smart estate in West End, Anguilla with 360-degree panoramic views, in-room portrait control tablets, 14 Sonos zones, Japanese smart toilets, 2 private pools (heated infinity pool + indoor cold-plunge & sauna), cinema, Technogym, daily breakfast & 5-star concierge.",
   keywords: [
     "7 bedroom luxury oceanfront villa Anguilla",
     "AQUIA Anguilla",

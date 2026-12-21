@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { SITE } from "@/config/site";
 
 export interface PortalStageConfig {
@@ -22,7 +22,7 @@ export const PORTAL_STAGES: PortalStageConfig[] = [
     indexLabel: "01",
     eyebrow: "WEST END, ANGUILLA · 15,000 SQ. FT. OCEANFRONT ESTATE",
     title: "Arrival at AQUIA",
-    subtitle: "7 Bedrooms · 9.5 Bathrooms · 2 Private Pools & Wellness Spa",
+    subtitle: "7 Bedrooms · 9.5 Bathrooms · 2 Private Pools, Spa & Hot Tub",
     image: SITE.photos.infinityHero,
     alt: "AQUIA Anguilla Oceanfront Infinity Pool and Caribbean Sea Horizon",
     seaAnchorX: 0.62,
@@ -31,33 +31,22 @@ export const PORTAL_STAGES: PortalStageConfig[] = [
   {
     id: "oceanfront",
     indexLabel: "02",
-    eyebrow: "STAGE 02 · OCEANFRONT LIVING",
-    title: "300° Caribbean Horizon",
-    subtitle: "Heated Outdoor Infinity Pool · Sun Decks · Private Seafront Cliffs",
+    eyebrow: "360° OCEANFRONT LIVING · WEST END, ANGUILLA",
+    title: "360° Caribbean Horizon",
+    subtitle: "Heated Outdoor Infinity Pool · Indoor Spa Cold-Plunge & Sauna · Private Seafront Cliffs",
     image: SITE.photos.rooftopDining,
-    alt: "AQUIA Anguilla 300-Degree Oceanfront Rooftop Terrace",
+    alt: "AQUIA Anguilla 360-Degree Oceanfront Rooftop Terrace",
     seaAnchorX: 0.52,
     seaAnchorY: 0.52,
   },
-  {
-    id: "sanctuary",
-    indexLabel: "03",
-    eyebrow: "STAGE 03 · PRIVATE SANCTUARY",
-    title: "Designed for Complete Privacy",
-    subtitle: "Indoor Spa Cold-Plunge Pool · Private Sauna · Automated Smart Estate",
-    image: SITE.photos.outdoorLiving,
-    alt: "AQUIA Anguilla Oceanfront Pavilion Sanctuary",
-    seaAnchorX: 0.64,
-    seaAnchorY: 0.53,
-  },
 ];
 
-function clamp01(v: number): number {
-  return v < 0 ? 0 : v > 1 ? 1 : v;
+function clamp(v: number, min: number, max: number): number {
+  return v < min ? min : v > max ? max : v;
 }
 
 function smoothstep(edge0: number, edge1: number, x: number): number {
-  const t = clamp01((x - edge0) / (edge1 - edge0));
+  const t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
   return t * t * (3 - 2 * t);
 }
 
@@ -69,15 +58,12 @@ export default function PortalZoomHero({ onOpenConcierge }: PortalZoomHeroProps)
   const trackRef = useRef<HTMLElement | null>(null);
   const stage1Ref = useRef<HTMLDivElement | null>(null);
   const stage2Ref = useRef<HTMLDivElement | null>(null);
-  const stage3Ref = useRef<HTMLDivElement | null>(null);
   const logoPortalRef = useRef<HTMLDivElement | null>(null);
+  const shimmerRef = useRef<HTMLDivElement | null>(null);
   const caption1Ref = useRef<HTMLDivElement | null>(null);
   const caption2Ref = useRef<HTMLDivElement | null>(null);
-  const caption3Ref = useRef<HTMLDivElement | null>(null);
   const progressBarRef = useRef<HTMLDivElement | null>(null);
-
-  const [activeStage, setActiveStage] = useState(0);
-  const activeStageRef = useRef(0);
+  const stageLabelRef = useRef<HTMLSpanElement | null>(null);
 
   useEffect(() => {
     const prefersReduced =
@@ -92,132 +78,111 @@ export default function PortalZoomHero({ onOpenConcierge }: PortalZoomHeroProps)
       const track = trackRef.current;
       if (!track) return 0;
       const rect = track.getBoundingClientRect();
-      const travel = Math.max(1, track.offsetHeight - window.innerHeight);
-      return clamp01(-rect.top / travel);
+      const travel = track.offsetHeight - window.innerHeight;
+      if (travel <= 0) return 0;
+      return clamp(-rect.top / travel, 0, 1);
     };
 
     const applyFrame = (p: number) => {
-      const nextIdx = p < 0.34 ? 0 : p < 0.72 ? 1 : 2;
-      if (nextIdx !== activeStageRef.current) {
-        activeStageRef.current = nextIdx;
-        setActiveStage(nextIdx);
-      }
-
       if (progressBarRef.current) {
         progressBarRef.current.style.transform = `scaleY(${Math.max(0.06, p).toFixed(4)})`;
       }
+      if (stageLabelRef.current) {
+        stageLabelRef.current.textContent = p < 0.48 ? "01" : "02";
+      }
 
-      // Clean cross-dissolve fallback for prefers-reduced-motion
       if (prefersReduced) {
-        const s2Alpha = smoothstep(0.28, 0.44, p);
-        const s3Alpha = smoothstep(0.66, 0.84, p);
+        const s2Alpha = smoothstep(0.35, 0.65, p);
         if (stage1Ref.current) {
           stage1Ref.current.style.visibility = s2Alpha >= 0.99 ? "hidden" : "visible";
-          stage1Ref.current.style.opacity = String(1 - s2Alpha);
+          stage1Ref.current.style.opacity = (1 - s2Alpha).toFixed(4);
           stage1Ref.current.style.transform = "translate3d(0,0,0) scale(1)";
         }
         if (stage2Ref.current) {
-          stage2Ref.current.style.visibility =
-            s2Alpha <= 0.01 || s3Alpha >= 0.99 ? "hidden" : "visible";
-          stage2Ref.current.style.opacity = String(s2Alpha * (1 - s3Alpha));
+          stage2Ref.current.style.visibility = s2Alpha <= 0.01 ? "hidden" : "visible";
+          stage2Ref.current.style.opacity = s2Alpha.toFixed(4);
           stage2Ref.current.style.transform = "translate3d(0,0,0) scale(1)";
         }
-        if (stage3Ref.current) {
-          stage3Ref.current.style.visibility = s3Alpha <= 0.01 ? "hidden" : "visible";
-          stage3Ref.current.style.opacity = String(s3Alpha);
-          stage3Ref.current.style.transform = "translate3d(0,0,0) scale(1)";
-        }
         if (logoPortalRef.current) {
-          logoPortalRef.current.style.opacity = String(1 - smoothstep(0.05, 0.24, p));
-          logoPortalRef.current.style.transform = "translate3d(0,0,0) scale(1)";
+          const lo = 1 - smoothstep(0.12, 0.35, p);
+          logoPortalRef.current.style.opacity = lo.toFixed(4);
+          logoPortalRef.current.style.visibility = lo <= 0.01 ? "hidden" : "visible";
         }
-        if (caption1Ref.current) caption1Ref.current.style.opacity = String(1 - smoothstep(0.14, 0.28, p));
+        if (caption1Ref.current) {
+          const c1 = 1 - smoothstep(0.12, 0.32, p);
+          caption1Ref.current.style.opacity = c1.toFixed(4);
+          caption1Ref.current.style.pointerEvents = c1 > 0.2 ? "auto" : "none";
+        }
         if (caption2Ref.current) {
-          caption2Ref.current.style.opacity = String(
-            smoothstep(0.38, 0.48, p) * (1 - smoothstep(0.58, 0.68, p))
-          );
+          const c2 = smoothstep(0.55, 0.8, p);
+          caption2Ref.current.style.opacity = c2.toFixed(4);
+          caption2Ref.current.style.pointerEvents = c2 > 0.2 ? "auto" : "none";
         }
-        if (caption3Ref.current) caption3Ref.current.style.opacity = String(smoothstep(0.8, 0.92, p));
         return;
       }
 
       // ─────────────────────────────────────────────────────────────────────────
-      // FULL-BLEED HORIZON-LOCKED SEA MATCH-CUT (ZERO FLOATING BOX):
-      // 0.00 -> 0.34 : Stage 1 zooms deep INTO its turquoise Caribbean Sea horizon (1.00x -> 2.85x)
-      // 0.24 -> 0.38 : Full-bleed seamless sea match-cut dissolve into Stage 2 (already zoomed 2.35x into its matching sea!)
-      // 0.32 -> 0.52 : Stage 2 zooms OUT from the sea (2.35x -> 1.00x) to reveal the full 300° Rooftop Terrace!
-      // 0.52 -> 0.74 : Stage 2 pauses briefly then zooms forward INTO the sea horizon (1.00x -> 2.75x)
-      // 0.66 -> 0.80 : Full-bleed seamless sea match-cut dissolve into Stage 3 (already zoomed 2.35x into its matching sea!)
-      // 0.74 -> 0.96 : Stage 3 zooms OUT from the sea (2.35x -> 1.00x) to reveal the full Oceanfront Sanctuary!
+      // CLEAN 2-STAGE HORIZON-LOCKED CARIBBEAN SEA MATCH-CUT:
+      // 0.00 -> 0.54 : Stage 1 zooms gracefully INTO the turquoise Caribbean Sea (1.00x -> 2.45x)
+      // 0.40 -> 0.54 : Seamless full-bleed sea match-cut dissolve with subtle golden atmospheric veil
+      // 0.44 -> 0.88 : Stage 2 pulls smoothly BACK OUT from the matching sea (2.15x -> 1.00x)
+      // 0.88 -> 1.00 : Calm architectural hold on the 360° Rooftop Terrace before releasing scroll
       // ─────────────────────────────────────────────────────────────────────────
 
-      // STAGE 1: Zooms straight into the turquoise sea & horizon (1.00 -> 2.85x), then culled once Stage 2 owns 100% of screen
-      const s1ZoomT = smoothstep(0.0, 0.36, p);
-      const s1Scale = 1 + s1ZoomT * 1.85;
-      // Steeper, crisper sea match-cut dissolve (0.27 -> 0.35) so architectural columns never ghost
-      const s1FadeOut = smoothstep(0.27, 0.35, p);
+      const s1ZoomT = smoothstep(0.0, 0.54, p);
+      const s1Scale = 1 + s1ZoomT * 1.45;
+      const s1FadeOut = smoothstep(0.4, 0.54, p);
       const s1Opacity = 1 - s1FadeOut;
+
       if (stage1Ref.current) {
         stage1Ref.current.style.visibility = s1Opacity <= 0.005 ? "hidden" : "visible";
         stage1Ref.current.style.opacity = s1Opacity.toFixed(4);
         stage1Ref.current.style.transform = `translate3d(0, 0, 0) scale(${s1Scale.toFixed(4)})`;
       }
 
-      // Metallic Gold AQUIA Emblem: smoothly expands past the viewport as you glide forward into the sea
+      // Metallic Gold AQUIA Emblem glides smoothly past the frame as you enter the sea
       if (logoPortalRef.current) {
-        const logoT = smoothstep(0.0, 0.24, p);
-        const logoScale = 1 + logoT * 2.4;
-        const logoOpacity = 1 - smoothstep(0.08, 0.23, p);
+        const logoT = smoothstep(0.0, 0.36, p);
+        const logoScale = 1 + logoT * 2.1;
+        const logoOpacity = 1 - smoothstep(0.14, 0.34, p);
         logoPortalRef.current.style.visibility = logoOpacity <= 0.005 ? "hidden" : "visible";
         logoPortalRef.current.style.opacity = logoOpacity.toFixed(4);
         logoPortalRef.current.style.transform = `translate3d(0, 0, 0) scale(${logoScale.toFixed(4)})`;
       }
 
-      // STAGE 2: Enters ALREADY full-bleed zoomed deep into its matching sea horizon (2.35x),
-      // pulls back (zooms OUT 2.35x -> 1.00x) to reveal the 300° Rooftop Terrace,
-      // then glides back INTO the sea (1.00x -> 2.75x) for the second match-cut!
-      const s2In = smoothstep(0.27, 0.35, p);
-      const s2Out = smoothstep(0.69, 0.77, p);
-      const s2Opacity = s2In * (1 - s2Out);
-      const s2PullBack = smoothstep(0.29, 0.5, p); // 2.35 -> 1.00
-      const s2PushIn = smoothstep(0.54, 0.78, p); // 1.00 -> 2.75
-      const s2Scale = 2.35 - s2PullBack * 1.35 + s2PushIn * 1.75;
+      // Subtle atmospheric golden sea-mist veil right at the match-cut apex (0.36 -> 0.47 -> 0.58)
+      if (shimmerRef.current) {
+        const veilIn = smoothstep(0.36, 0.47, p);
+        const veilOut = 1 - smoothstep(0.47, 0.58, p);
+        const veilAlpha = veilIn * veilOut * 0.22;
+        shimmerRef.current.style.opacity = veilAlpha.toFixed(4);
+      }
+
+      // Stage 2: Enters zoomed into matching sea horizon (2.15x) and pulls back smoothly to 1.00x
+      const s2In = smoothstep(0.4, 0.54, p);
+      const s2PullBack = smoothstep(0.44, 0.88, p);
+      const s2Scale = 2.15 - s2PullBack * 1.15;
 
       if (stage2Ref.current) {
-        stage2Ref.current.style.visibility = s2Opacity <= 0.005 ? "hidden" : "visible";
-        stage2Ref.current.style.opacity = s2Opacity.toFixed(4);
+        stage2Ref.current.style.visibility = s2In <= 0.005 ? "hidden" : "visible";
+        stage2Ref.current.style.opacity = s2In.toFixed(4);
         stage2Ref.current.style.transform = `translate3d(0, 0, 0) scale(${s2Scale.toFixed(4)})`;
       }
 
-      // STAGE 3: Enters ALREADY full-bleed zoomed into its matching sea horizon (2.35x),
-      // then pulls back (zooms OUT 2.35x -> 1.00x) to reveal the complete Oceanfront Sanctuary!
-      const s3In = smoothstep(0.69, 0.77, p);
-      const s3PullBack = smoothstep(0.71, 0.96, p); // 2.35 -> 1.00
-      const s3Scale = 2.35 - s3PullBack * 1.35;
-
-      if (stage3Ref.current) {
-        stage3Ref.current.style.visibility = s3In <= 0.005 ? "hidden" : "visible";
-        stage3Ref.current.style.opacity = s3In.toFixed(4);
-        stage3Ref.current.style.transform = `translate3d(0, 0, 0) scale(${s3Scale.toFixed(4)})`;
-      }
-
-      // Stage editorial captions appear ONLY when each space has zoomed out and settled into view
+      // Stage 1 bottom bar fades gently out as scroll begins
       if (caption1Ref.current) {
-        const c1 = 1 - smoothstep(0.04, 0.18, p);
+        const c1 = 1 - smoothstep(0.06, 0.24, p);
         caption1Ref.current.style.opacity = c1.toFixed(4);
-        caption1Ref.current.style.transform = `translate3d(0, ${(-p * 50).toFixed(1)}px, 0)`;
+        caption1Ref.current.style.transform = `translate3d(0, ${(-p * 42).toFixed(1)}px, 0)`;
         caption1Ref.current.style.pointerEvents = c1 > 0.2 ? "auto" : "none";
       }
+
+      // Stage 2 final editorial reveal settles cleanly as the 360° terrace comes into full view
       if (caption2Ref.current) {
-        const c2 = smoothstep(0.42, 0.5, p) * (1 - smoothstep(0.57, 0.65, p));
+        const c2 = smoothstep(0.7, 0.88, p);
         caption2Ref.current.style.opacity = c2.toFixed(4);
-        caption2Ref.current.style.transform = `translate3d(0, ${((1 - c2) * 16).toFixed(1)}px, 0)`;
-      }
-      if (caption3Ref.current) {
-        const c3 = smoothstep(0.84, 0.94, p);
-        caption3Ref.current.style.opacity = c3.toFixed(4);
-        caption3Ref.current.style.transform = `translate3d(0, ${((1 - c3) * 18).toFixed(1)}px, 0)`;
-        caption3Ref.current.style.pointerEvents = c3 > 0.2 ? "auto" : "none";
+        caption2Ref.current.style.transform = `translate3d(0, ${((1 - c2) * 18).toFixed(1)}px, 0)`;
+        caption2Ref.current.style.pointerEvents = c2 > 0.2 ? "auto" : "none";
       }
     };
 
@@ -227,7 +192,7 @@ export default function PortalZoomHero({ onOpenConcierge }: PortalZoomHeroProps)
         currentProgress = targetProgress;
       } else {
         const diff = targetProgress - currentProgress;
-        currentProgress = Math.abs(diff) < 0.0003 ? targetProgress : currentProgress + diff * 0.065;
+        currentProgress = Math.abs(diff) < 0.0003 ? targetProgress : currentProgress + diff * 0.075;
       }
       applyFrame(currentProgress);
       if (Math.abs(targetProgress - currentProgress) >= 0.0003) {
@@ -256,13 +221,13 @@ export default function PortalZoomHero({ onOpenConcierge }: PortalZoomHeroProps)
     };
   }, []);
 
-  const [s1, s2, s3] = PORTAL_STAGES;
+  const [s1, s2] = PORTAL_STAGES;
 
   return (
     <section
       ref={trackRef}
       aria-label="AQUIA Anguilla Horizon Match-Cut Fly-Through"
-      className="relative h-[520svh] w-full max-w-full bg-[#07080a]"
+      className="relative h-[320svh] w-full max-w-full bg-[#07080a]"
     >
       <div className="sticky top-0 h-[100svh] min-h-[600px] w-full max-w-full overflow-hidden bg-[#07080a]">
         {/* ── STAGE 1: WIDE ARRIVAL -> ZOOMS INTO CARIBBEAN SEA HORIZON ── */}
@@ -282,7 +247,7 @@ export default function PortalZoomHero({ onOpenConcierge }: PortalZoomHeroProps)
           <div className="absolute inset-0 bg-gradient-to-t from-[#07080a] via-[#07080a]/25 to-[#07080a]/45" />
         </div>
 
-        {/* ── STAGE 2: FULL-BLEED SEA MATCH-CUT -> ZOOMS OUT TO 300° ROOFTOP TERRACE ── */}
+        {/* ── STAGE 2: FULL-BLEED SEA MATCH-CUT -> ZOOMS OUT TO 360° ROOFTOP TERRACE ── */}
         <div
           ref={stage2Ref}
           className="absolute inset-0 will-change-transform"
@@ -290,7 +255,7 @@ export default function PortalZoomHero({ onOpenConcierge }: PortalZoomHeroProps)
             visibility: "hidden",
             opacity: 0,
             transformOrigin: `${s2.seaAnchorX * 100}% ${s2.seaAnchorY * 100}%`,
-            transform: "translate3d(0, 0, 0) scale(2.35)",
+            transform: "translate3d(0, 0, 0) scale(2.15)",
           }}
         >
           <img
@@ -298,27 +263,20 @@ export default function PortalZoomHero({ onOpenConcierge }: PortalZoomHeroProps)
             alt={s2.alt}
             className="h-full w-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#07080a]/85 via-[#07080a]/15 to-[#07080a]/40" />
-        </div>
-
-        {/* ── STAGE 3: FULL-BLEED SEA MATCH-CUT -> ZOOMS OUT TO EVENING SANCTUARY ── */}
-        <div
-          ref={stage3Ref}
-          className="absolute inset-0 will-change-transform"
-          style={{
-            visibility: "hidden",
-            opacity: 0,
-            transformOrigin: `${s3.seaAnchorX * 100}% ${s3.seaAnchorY * 100}%`,
-            transform: "translate3d(0, 0, 0) scale(2.35)",
-          }}
-        >
-          <img
-            src={s3.image}
-            alt={s3.alt}
-            className="h-full w-full object-cover object-center"
-          />
           <div className="absolute inset-0 bg-gradient-to-t from-[#07080a]/90 via-[#07080a]/20 to-[#07080a]/40" />
         </div>
+
+        {/* ── SUBTLE ATMOSPHERIC HORIZON VEIL AT THE MATCH-CUT APEX ── */}
+        <div
+          ref={shimmerRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[8]"
+          style={{
+            opacity: 0,
+            background:
+              "radial-gradient(ellipse 80% 55% at 56% 50%, rgba(222,194,142,0.45) 0%, rgba(10,24,36,0.35) 60%, transparent 100%)",
+          }}
+        />
 
         {/* ── STAGE 1 METALLIC GOLD AQUIA EMBLEM (LIFTED INTO CLEAN SKY WITH SEAMLESS FEATHERED SCRIM) ── */}
         <div
@@ -350,7 +308,7 @@ export default function PortalZoomHero({ onOpenConcierge }: PortalZoomHeroProps)
           </div>
         </div>
 
-        {/* ── STAGE 1 BOTTOM BAR & CTAs (0% SCROLL — UNIFIED PILL RADII, ZERO DUPLICATE MOBILE BAR) ── */}
+        {/* ── STAGE 1 BOTTOM BAR & CTAs (0% SCROLL) ── */}
         <div
           ref={caption1Ref}
           className="absolute inset-x-0 bottom-0 z-20 mx-auto max-w-7xl px-5 pb-10 sm:px-10 sm:pb-12"
@@ -388,30 +346,17 @@ export default function PortalZoomHero({ onOpenConcierge }: PortalZoomHeroProps)
           </div>
         </div>
 
-        {/* ── STAGE 2 EDITORIAL CAPTION (APPEARS ONCE STAGE 2 ZOOMS OUT INTO PLACE) ── */}
+        {/* ── STAGE 2 FINAL EDITORIAL REVEAL (360° CARIBBEAN HORIZON) ── */}
         <div
           ref={caption2Ref}
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 mx-auto max-w-7xl px-5 pb-20 sm:px-10 sm:pb-14"
-          style={{ opacity: 0 }}
-        >
-          <p className="text-[11px] uppercase tracking-[0.3em] text-[#dec28e]">{s2.eyebrow}</p>
-          <h2 className="mt-2 font-serif text-3xl sm:text-5xl font-light text-white tracking-tight">
-            {s2.title}
-          </h2>
-          <p className="mt-2 max-w-xl text-sm sm:text-base text-white/85">{s2.subtitle}</p>
-        </div>
-
-        {/* ── STAGE 3 EDITORIAL CAPTION & RELEASE CTAs (APPEARS ONCE STAGE 3 ZOOMS OUT INTO PLACE) ── */}
-        <div
-          ref={caption3Ref}
           className="absolute inset-x-0 bottom-0 z-20 mx-auto max-w-7xl px-5 pb-20 sm:px-10 sm:pb-14"
           style={{ opacity: 0, pointerEvents: "none" }}
         >
-          <p className="text-[11px] uppercase tracking-[0.3em] text-[#dec28e]">{s3.eyebrow}</p>
-          <h2 className="mt-2 font-serif text-3xl sm:text-5xl font-light text-white tracking-tight">
-            {s3.title}
+          <p className="text-[11px] uppercase tracking-[0.28em] text-[#dec28e]">{s2.eyebrow}</p>
+          <h2 className="mt-2 font-serif text-3xl sm:text-5xl text-white font-light tracking-tight">
+            {s2.title}
           </h2>
-          <p className="mt-2 max-w-xl text-sm sm:text-base text-white/85">{s3.subtitle}</p>
+          <p className="mt-2 max-w-xl text-sm sm:text-base text-white/85">{s2.subtitle}</p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <a
               href="#rates"
@@ -430,17 +375,20 @@ export default function PortalZoomHero({ onOpenConcierge }: PortalZoomHeroProps)
           </div>
         </div>
 
-        {/* ── SUBTLE STAGE RAIL INDICATOR (DESKTOP RIGHT EDGE) ── */}
-        <div className="pointer-events-none hidden sm:flex absolute right-8 top-1/2 z-20 -translate-y-1/2 flex-col items-center gap-3">
-          <div className="h-20 w-[2px] bg-white/20 overflow-hidden rounded-full">
+        {/* ── MINIMAL RIGHT-EDGE STAGE INDICATOR (01 / 02) ── */}
+        <div className="pointer-events-none absolute right-4 sm:right-8 top-1/2 z-30 -translate-y-1/2 flex flex-col items-center gap-3">
+          <div className="h-24 w-px bg-white/20 overflow-hidden">
             <div
               ref={progressBarRef}
-              className="h-full w-full origin-top bg-[#dec28e] will-change-transform"
+              className="h-full w-full origin-top bg-[#dec28e]"
               style={{ transform: "scaleY(0.06)" }}
             />
           </div>
-          <span className="text-[10px] font-medium tracking-[0.2em] text-[#dec28e]">
-            {PORTAL_STAGES[activeStage]?.indexLabel}
+          <span
+            ref={stageLabelRef}
+            className="font-mono text-[10px] tracking-[0.22em] text-[#dec28e]"
+          >
+            01
           </span>
         </div>
       </div>
