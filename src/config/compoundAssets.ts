@@ -66,7 +66,7 @@ export const COMPOUND_LEVELS: CompoundLevel[] = [
     title: "Fourth-Floor Rooftop Bar & 360° Sunset Dining Deck",
     elevationLabel: "+38 FT ABOVE WATERLINE",
     summary:
-      "Anguilla's most dramatic private elevated perch — covered open-air dining four stories above the sea with a full wet bar, sunset lounge, and uninterrupted horizon sightlines from Saba to St. Martin.",
+      "Anguilla's most dramatic private elevated perch — covered open-air dining four stories above the sea with a full wet bar, sunset lounge, and 360° ocean views across the water on 3 sides and across the island to the sea on the 4th.",
     highlights: [
       "Covered 360° sunrise-to-sunset dining pavilion & wet bar",
       "Dedicated Sonos rooftop acoustic zone & architectural night lighting",
@@ -98,7 +98,7 @@ export const COMPOUND_LEVELS: CompoundLevel[] = [
     title: "Heated Oceanfront Infinity Pool, Culinary Hub & 18-Seat Gazebo",
     elevationLabel: "+14 FT ABOVE WATERLINE",
     summary:
-      "The architectural heart of AQUIA — seamless indoor-outdoor flow from the chef's gourmet kitchen bar and outdoor living room straight onto the heated oceanfront infinity pool deck and 18-seat cliffside gazebo.",
+      "The architectural heart of AQUIA — seamless indoor-outdoor flow from the chef's gourmet kitchen bar and outdoor living room straight onto the heated oceanfront infinity pool deck and 18-seat waterfront gazebo on the point.",
     highlights: [
       "Heated oceanfront infinity pool & sun terrace overlooking the Caribbean",
       "18-seat louvered oceanfront dining gazebo + charcoal rotisserie & gas BBQ",

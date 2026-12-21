@@ -228,7 +228,7 @@ export default function HomePage() {
       <section ref={interludeRef} className="w-full max-w-full">
         <TiltPanImage
           src={SITE.photos.infinityHorizon}
-          alt="AQUIA Anguilla Uninterrupted 360-Degree Caribbean Horizon"
+          alt="AQUIA Anguilla Private Oceanfront Point — On the Water on 3 Sides with 360-Degree Ocean Views"
           overscan={1.58}
           className="h-[74svh] min-h-[460px] sm:h-[56vh] sm:min-h-[380px] w-full flex items-center justify-center"
         >
@@ -238,7 +238,7 @@ export default function HomePage() {
               5.0 · 22 Reviews · Top 1%
             </p>
             <h2 className="font-serif text-3xl sm:text-5xl text-[#F3EFE6] font-normal leading-tight">
-              Uninterrupted Caribbean Horizon From Sunrise to Sunset.
+              On the Water on 3 Sides — Ocean Views From Almost Everywhere.
             </h2>
           </div>
         </TiltPanImage>
@@ -249,7 +249,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
           <div className="grid grid-cols-2 gap-6 sm:grid-cols-4 text-center sm:text-left">
             {[
-              ["Direct Seafront", "Elevated West End reef cliffs directly below the infinity deck"],
+              ["Private Oceanfront Point", "Directly on the water on 3 sides, with ocean views across the island on the 4th"],
               ["4 Min · Meads Bay", "Powder-white beach, Blanchards, Straw Hat & Four Seasons"],
               ["5 Min · Shoal Bay West", "Secluded West End turquoise cove & Trattoria Tramonto"],
               ["6 Min · Maundays Bay", "Calm crescent swimming beach & Cap Juluca dining"],

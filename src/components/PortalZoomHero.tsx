@@ -31,9 +31,9 @@ export const PORTAL_STAGES: PortalStageConfig[] = [
   {
     id: "oceanfront",
     indexLabel: "02",
-    eyebrow: "360° OCEANFRONT LIVING · WEST END, ANGUILLA",
-    title: "360° Caribbean Horizon",
-    subtitle: "Heated Outdoor Infinity Pool · Indoor Spa Cold-Plunge & Sauna · Private Seafront Cliffs",
+    eyebrow: "PRIVATE OCEANFRONT POINT · 360° SEA VIEWS · WEST END, ANGUILLA",
+    title: "360° Oceanfront Point",
+    subtitle: "Directly on the Water on 3 Sides · Ocean Views Across the Island on the 4th · 2 Private Pools & Spa",
     image: SITE.photos.rooftopDining,
     alt: "AQUIA Anguilla 360-Degree Oceanfront Rooftop Terrace",
     seaAnchorX: 0.52,
