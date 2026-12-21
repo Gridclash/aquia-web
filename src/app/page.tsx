@@ -58,7 +58,7 @@ const DINING = [
   {
     name: "18-Seat Oceanfront Gazebo",
     desc: "Waterfront signature dining with automated roof louvers and retractable wind shades.",
-    image: p(3),
+    image: SITE.photos.diningGazebo,
   },
   {
     name: "4th-Floor Rooftop Sunset Deck",

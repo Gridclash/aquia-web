@@ -1,8 +1,8 @@
 {
   "property": "AQUIA Anguilla",
   "listing_id": "6a3072a20fd07e001ca156ce",
-  "total": 27,
-  "verified_200": 27,
+  "total": 32,
+  "verified_200": 32,
   "photos": [
     {
       "index": 1,
@@ -219,6 +219,46 @@
       "original_caption": "Roof Top Sunset Deck",
       "url": "https://assets.guesty.com/f/A1SU01M9KRXV31W4CQQYVZBG7KQX48/v1",
       "http_status": 200
+    },
+    {
+      "category": "Dining",
+      "label": "18-Seat Oceanfront Covered Dining Gazebo",
+      "original_caption": "Oceanfront Covered Dining Gazebo \u2014 Formal sunset dining right above the turquoise West End cliffs",
+      "url": "/photos/oceanfront-dining-gazebo.jpg",
+      "http_status": 200,
+      "index": 28
+    },
+    {
+      "category": "Pool Deck",
+      "label": "Oceanfront Sun Deck & Champagne Loungers",
+      "original_caption": "Oceanfront Sun Deck \u2014 Cliffside loungers with champagne service and unobstructed turquoise Caribbean views",
+      "url": "/photos/oceanfront-sun-deck.jpg",
+      "http_status": 200,
+      "index": 29
+    },
+    {
+      "category": "Wellness & Spa",
+      "label": "360\u00b0 Rooftop Oceanfront Yoga & Wellness Deck",
+      "original_caption": "360\u00b0 Oceanfront Rooftop Yoga Deck \u2014 Private sunrise yoga & wellness terrace overlooking turquoise West End reefs",
+      "url": "/photos/rooftop-oceanfront-yoga-deck.jpg",
+      "http_status": 200,
+      "index": 30
+    },
+    {
+      "category": "Wellness & Spa",
+      "label": "Indoor Spa Sanctuary, Cold-Plunge Pool & Zen Yoga Platform",
+      "original_caption": "Private Indoor Spa Sanctuary \u2014 Cold-plunge & waterfall spa pool, zen yoga platform, sauna & sunlit bonsai courtyard",
+      "url": "/photos/indoor-spa-yoga-plunge.jpg",
+      "http_status": 200,
+      "index": 31
+    },
+    {
+      "category": "Outdoor Living",
+      "label": "Shaded Coastal Hanging-Chair Lounge Terrace",
+      "original_caption": "Shaded Coastal Lounge Terrace \u2014 Twin hanging cocoon chairs framed by architectural timber privacy slats",
+      "url": "/photos/shaded-hanging-chair-terrace.jpg",
+      "http_status": 200,
+      "index": 32
     }
   ]
 }
