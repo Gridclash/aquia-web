@@ -170,13 +170,10 @@ export default function TiltPanImage({
       }
       const dt = Math.min(64, Math.max(4, now - lastTime));
       lastTime = now;
-      // Adaptive gimbal damping (1-Euro style):
-      // Rock-steady (0.06) on tiny hand tremor, immediately responsive (0.20) on deliberate wrist tilts
+      // Snappy, silky inertial lerp (~0.18 per 60Hz frame) paired with sensor pre-filter for zero-wobble responsiveness
       const diff = targetNormRef.current - currentNormRef.current;
       const absDiff = Math.abs(diff);
-      const speedFactor = clamp((absDiff - 0.015) / 0.14, 0, 1);
-      const baseLerp = 0.06 + speedFactor * 0.14;
-      const alpha = 1 - Math.pow(1 - baseLerp, dt / 16.6667);
+      const alpha = 1 - Math.pow(1 - 0.18, dt / 16.6667);
       currentNormRef.current =
         absDiff < 0.0008 ? targetNormRef.current : currentNormRef.current + diff * alpha;
 
@@ -197,12 +194,12 @@ export default function TiltPanImage({
       // Never fight the user's finger while dragging horizontally
       if (touchStateRef.current.active && touchStateRef.current.lockedAxis === "x") return;
 
-      // Low-pass sensor pre-filter strips high-frequency hand tremor before delta math
+      // Fast low-pass pre-filter strips hand tremor without introducing lag
       const rawGamma = ev.gamma;
       if (filteredGammaRef.current === null) {
         filteredGammaRef.current = rawGamma;
       } else {
-        filteredGammaRef.current += (rawGamma - filteredGammaRef.current) * 0.28;
+        filteredGammaRef.current += (rawGamma - filteredGammaRef.current) * 0.48;
       }
       const gamma = filteredGammaRef.current;
 
@@ -214,14 +211,18 @@ export default function TiltPanImage({
       if (Math.abs(rawOffset) > 18) {
         baselineGammaRef.current += rawOffset * 0.035;
       }
-      // Subtle ±0.45° micro-deadzone eliminates resting wobble while keeping ±6.5° full-sweep super responsive
-      const DEADZONE = 0.45;
-      const MAX_TILT = 6.5;
+      // Tiny ±0.35° deadzone kills resting tremor; ±7° sweeps the full left-to-right horizon
+      const DEADZONE = 0.35;
+      const MAX_TILT = 7;
       const signed = gamma - baselineGammaRef.current;
       const mag = Math.abs(signed);
       const activeDeg = mag <= DEADZONE ? 0 : Math.sign(signed) * Math.min(mag - DEADZONE, MAX_TILT - DEADZONE);
       const normDelta = activeDeg / (MAX_TILT - DEADZONE);
 
+      // Automatically mark granted the moment real sensor data flows (handles Android/Chrome without extra tap)
+      if (globalGyroState !== "granted") {
+        setGlobalGyroState("granted");
+      }
       gyroActiveRef.current = true;
       targetNormRef.current = clamp(touchOffsetRef.current + normDelta, -1, 1);
       startLoop();
@@ -254,9 +255,8 @@ export default function TiltPanImage({
       if (visible === inViewRef.current && (visible ? rafId !== 0 : rafId === 0)) return;
       inViewRef.current = visible;
       if (visible) {
-        if (gyroState === "granted") {
-          window.addEventListener("deviceorientation", onOrientation, { passive: true });
-        }
+        // Always attach deviceorientation so non-iOS browsers work immediately and iOS starts the instant permission is granted
+        window.addEventListener("deviceorientation", onOrientation, { passive: true });
         window.addEventListener("scroll", onScrollDrift, { passive: true });
         onScrollDrift();
         startLoop();
@@ -286,6 +286,7 @@ export default function TiltPanImage({
       setVisibleState(true);
     }
     return () => {
+      inViewRef.current = false;
       observer.disconnect();
       window.removeEventListener("deviceorientation", onOrientation);
       window.removeEventListener("scroll", onScrollDrift);
@@ -400,12 +401,12 @@ export default function TiltPanImage({
         </div>
       )}
 
-      {/* iOS Safari Permission Pill Badge (refined 1px obsidian/champagne stroke, minimal horizon-arc SVG, zero emojis) */}
+      {/* iOS Safari Permission Pill Badge (centered & gold-highlighted so it's unmistakable on first visit) */}
       {showIosBadge && (
         <button
           type="button"
           onClick={() => void requestGlobalGyroPermission()}
-          className="absolute bottom-6 right-3 z-30 inline-flex items-center gap-2 rounded-full border border-[#dec28e]/60 bg-[#090a0c]/70 px-3.5 py-1.5 text-[10px] uppercase tracking-[0.22em] text-[#f3efe6] backdrop-blur-md transition-opacity hover:border-[#dec28e]"
+          className="absolute bottom-7 left-1/2 -translate-x-1/2 z-30 inline-flex items-center gap-2 rounded-full border border-[#dec28e] bg-[#090a0c]/85 px-4 py-2 text-[10px] uppercase tracking-[0.22em] text-[#f3efe6] shadow-lg backdrop-blur-md transition-colors hover:bg-[#c9a96e] hover:text-[#090a0c]"
         >
           <svg
             width="14"
@@ -418,12 +419,12 @@ export default function TiltPanImage({
             <path
               d="M1 7.5C3 3.5 11 3.5 13 7.5"
               stroke="currentColor"
-              strokeWidth="1"
+              strokeWidth="1.2"
               strokeLinecap="round"
             />
-            <circle cx="7" cy="4.2" r="1.1" fill="currentColor" />
+            <circle cx="7" cy="4.2" r="1.2" fill="currentColor" />
           </svg>
-          <span>Tilt to Explore</span>
+          <span>Tap to Enable Tilt</span>
         </button>
       )}
     </div>
