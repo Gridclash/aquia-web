@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --aq-bg: #f5f2eb;
+  --aq-surface: #eae4d8;
+  --aq-surface-elevated: #fbf9f4;
+  --aq-ink: #141517;
+  --aq-muted: #525760;
+  --aq-silver: #9aa2aa;
+  --aq-accent: #9c7a3c;
+  --aq-accent-bright: #b89658;
+  --aq-border: rgba(20, 21, 23, 0.13);
+  --aq-nav-bg: rgba(245, 242, 235, 0.88);
+}
+
+html[data-theme="obsidian"] {
+  --aq-bg: #090a0c;
+  --aq-surface: #121418;
+  --aq-surface-elevated: #171a20;
+  --aq-ink: #f3efe6;
+  --aq-muted: #a6acb5;
+  --aq-silver: #8e959e;
+  --aq-accent: #c9a96e;
+  --aq-accent-bright: #dec28e;
+  --aq-border: rgba(243, 239, 230, 0.13);
+  --aq-nav-bg: rgba(9, 10, 12, 0.88);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    max-width: 100%;
+    background-color: var(--aq-bg);
+    color: var(--aq-ink);
+    transition: background-color 420ms ease, color 420ms ease;
+  }
+
+  body {
+    overflow-x: clip;
+    max-width: 100%;
+    font-feature-settings: "kern" 1, "liga" 1;
+    -webkit-font-smoothing: antialiased;
+    background-color: var(--aq-bg);
+    color: var(--aq-ink);
+    transition: background-color 420ms ease, color 420ms ease;
+  }
+}
+
+.aq-bg {
+  background-color: var(--aq-bg);
+}
+.aq-surface {
+  background-color: var(--aq-surface);
+}
+.aq-elevated {
+  background-color: var(--aq-surface-elevated);
+}
+.aq-ink {
+  color: var(--aq-ink);
+}
+.aq-muted {
+  color: var(--aq-muted);
+}
+
+@keyframes aqHeroZoomIn {
+  0% {
+    transform: scale(1.16);
+  }
+  100% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes aqHeroReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.aq-hero-intro-zoom {
+  animation: aqHeroZoomIn 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.aq-hero-reveal {
+  animation: aqHeroReveal 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+.aq-accent {
+  color: var(--aq-accent);
+}
+.aq-border {
+  border-color: var(--aq-border);
+}
+
+.gold-divider {
+  background: linear-gradient(90deg, transparent, rgba(184, 150, 88, 0.55), transparent);
+  height: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #141517 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "brand": "AQUIA Anguilla",
+  "operator": "Vastward Ltd",
+  "location": "The Arch 2640, West End, Anguilla",
+  "specs": {
+    "bedrooms": 7,
+    "bedType": "7 bedrooms: 6 Super-King en-suite suites + 1 private single bedroom (ideal for a solo traveler, teen, nanny, or private assistant)",
+    "bathrooms": 9.5,
+    "maxGuests": 13,
+    "petsAllowed": true,
+    "petPolicy": "Pets are welcome with prior approval (guests must arrange Anguilla Department of Agriculture pet import permits ahead of arrival).",
+    "diningVenues": [
+      "18-Seat Oceanfront Gazebo",
+      "6-Seat Rooftop Dining Table (4 floors up)",
+      "Outdoor Living Room Dining Table",
+      "Kitchen Bar / Banquette"
+    ],
+    "pools": "2 Private Pools & Wellness Spa: 1 outdoor heated oceanfront infinity pool + 1 indoor spa cold-plunge pool paired with a private sauna, Couples Massage Suite & Large Ocean-View Balcony",
+    "amenities": "Complimentary Daily Breakfast Included, 15,000 sq. ft. Two-Building Smart-Estate Compound (4-Level Main Oceanfront Residence + 2-Level Amenities Building), 360-Degree Panoramic Ocean Views (West End / Anguilla Arch), Dedicated Custom Smart Tablet in Every Room (lighting, AC, shades, audio + one-tap in-villa room service, dining, boutique & concierge ordering), 14 Sonos Multi-Room Sound Zones (Spotify & Apple Music), State-of-the-Art Gourmet Appliances, Japanese Smart Bidet Toilets (Washlets), Resort-Caliber Luxury Bedding & Fine Linens, 5-Star Dedicated Concierge & Private Chef Services on Request, In-Villa Massage & Beauty Treatments (Couples Massage Suite + licensed therapists), Direct Coastal Snorkeling & Fishing + Private Fishing/Snorkeling Boat Charters, 4 Living Rooms, 2 Private Pools & Wellness Spa (1 outdoor heated oceanfront infinity pool + 1 indoor spa cold-plunge pool paired with a private sauna, Couples Massage Suite & Large Ocean-View Balcony), Private Gym with Pilates Reformer, Private Cinema, Full Arcade Room, Private Bar & Pool Table, 4th-Floor Rooftop Bar & Sunset Dining Deck, 18-Seat Oceanfront Dining Gazebo, Charcoal Rotisserie & Gas BBQ Area, Pets Welcome with Prior Approval",
+    "smartEstate": "Dedicated custom smart tablet in every room controlling lighting, climate/AC, shades, and audio plus one-tap in-villa room service, dining, boutique, and 5-star concierge ordering; 14 Sonos multi-room sound zones (Spotify & Apple Music); Japanese smart bidet toilets (washlets); state-of-the-art gourmet appliances; resort-caliber luxury bedding & fine linens.",
+    "experiences": "5-star dedicated concierge, Private Chef services on request (+ Complimentary Daily Breakfast Included), in-villa massage & beauty treatments in the Couples Massage Suite by licensed therapists, direct coastal snorkeling & fishing right off the West End coastline, and private fishing/snorkeling boat charters.",
+    "policies": "48-hour advance notice, 4\u20137 night minimums by season, Firm 30-day cancellation, $0 cleaning fee, $3,000 refundable security deposit, 13% Anguilla GST. Pets are welcome with prior approval (guests must arrange Anguilla Department of Agriculture pet import permits ahead of arrival).",
+    "transfers": "Private jet arrival at AXA (Clayton J. Lloyd Airport, 15 min) or SXM \u2192 AXA VIP Sea Shuttle (25 min via Calypso Charters, Funtime Charters, or GB Express)",
+    "beachesAndDining": "Minutes from Shoal Bay West, Maundays Bay, Meads Bay, Blanchards, Savi Beach Club, Celeste & Leon's Bar at Malliouhana, and Sandbar",
+    "squareFeet": 15000,
+    "livingRooms": "4 distinct indoor/outdoor living rooms giving groups of up to 13 generous private gathering space",
+    "breakfast": "Complimentary Daily Breakfast Included every morning of your stay at AQUIA",
+    "gym": "Dedicated private on-site fitness gym",
+    "entertainment": "Private Home Cinema, Arcade Room, Private Bar & Full Pool Table",
+    "rooftop": "4th-floor Rooftop Bar & Sunset Dining Deck with panoramic Caribbean views",
+    "grillAndDining": "4 Total Dining Venues including an 18-seat oceanfront dining gazebo, 4th-floor rooftop sunset dining deck, formal indoor/terrace dining, and a dedicated Charcoal Rotisserie & Gas BBQ Area"
+  },
+  "markups": {
+    "airbnb": 0.1834,
+    "bookingCom": 0.1765,
+    "vrbo": 0.1364,
+    "gst": 0.13
+  }
+}
