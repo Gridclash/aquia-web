@@ -11,7 +11,12 @@ type Photo = {
   url: string;
 };
 
-const ALL_PHOTOS = photosData.photos as Photo[];
+const RAW_PHOTOS = photosData.photos as Photo[];
+// Lead the gallery with our 5 newest architectural showstoppers while keeping photos.json indices intact
+const ALL_PHOTOS: Photo[] = [
+  ...RAW_PHOTOS.filter((p) => p.url.startsWith("/photos/")),
+  ...RAW_PHOTOS.filter((p) => !p.url.startsWith("/photos/")),
+];
 const TABS = [
   "All",
   "Pool & Oceanfront",
@@ -23,10 +28,10 @@ const TABS = [
 function matchesTab(p: Photo, tab: (typeof TABS)[number]) {
   if (tab === "All") return true;
   if (tab === "Pool & Oceanfront")
-    return ["Hero / Pool", "Pool Deck", "Oceanfront Balcony", "Outdoor Living"].includes(p.category);
+    return ["Hero / Pool", "Pool Deck", "Oceanfront Balcony", "Oceanfront Terrace", "Outdoor Living"].includes(p.category);
   if (tab === "Suites") return p.category === "Suites";
   if (tab === "Dining & Rooftop")
-    return ["Hero / Rooftop Dining", "Kitchen & Dining", "Rooftop", "Living Spaces"].includes(
+    return ["Dining", "Rooftop Dining", "Hero / Rooftop Dining", "Kitchen & Dining", "Rooftop", "Living Spaces"].includes(
       p.category
     );
   return ["Wellness & Spa", "Cinema", "Entertainment"].includes(p.category);
@@ -71,12 +76,12 @@ export default function PhotoGallery() {
               loading="lazy"
               className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-obsidian-950/85 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#07080a]/92 via-[#07080a]/30 to-transparent opacity-90 group-hover:opacity-100 transition" />
             <div className="absolute bottom-0 left-0 right-0 p-4">
-              <p className="text-[10px] uppercase tracking-[0.2em] text-champagne-300">
+              <p className="text-[10px] uppercase tracking-[0.2em] text-champagne-300 drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
                 {p.category}
               </p>
-              <p className="font-serif text-lg text-ivory">{p.label}</p>
+              <p className="font-serif text-lg text-ivory drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">{p.label}</p>
             </div>
           </button>
         ))}

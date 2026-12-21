@@ -278,19 +278,19 @@ export default function PortalZoomHero({ onOpenConcierge }: PortalZoomHeroProps)
           }}
         />
 
-        {/* ── STAGE 1 METALLIC GOLD AQUIA EMBLEM (LIFTED INTO CLEAN SKY WITH SEAMLESS FEATHERED SCRIM) ── */}
+        {/* ── STAGE 1 METALLIC GOLD AQUIA EMBLEM (LIFTED INTO CLEAN BLUE SKY WITH SEAMLESS FEATHERED SCRIM) ── */}
         <div
           ref={logoPortalRef}
-          className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-6 pb-48 sm:pb-52 text-center will-change-transform"
-          style={{ transformOrigin: "50% 38%", transform: "translate3d(0, 0, 0) scale(1)" }}
+          className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-6 pb-64 sm:pb-64 text-center will-change-transform"
+          style={{ transformOrigin: "50% 34%", transform: "translate3d(0, 0, 0) scale(1)" }}
         >
-          <div className="relative flex flex-col items-center px-8 py-6">
+          <div className="relative flex flex-col items-center px-8 py-5">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-28"
+              className="pointer-events-none absolute -inset-32"
               style={{
                 background:
-                  "radial-gradient(ellipse 62% 54% at center, rgba(7,8,10,0.28) 0%, rgba(7,8,10,0.10) 42%, transparent 70%)",
+                  "radial-gradient(ellipse 68% 58% at center, rgba(7,8,10,0.34) 0%, rgba(7,8,10,0.14) 44%, transparent 72%)",
               }}
             />
             <p className="relative z-10 mb-3 text-[10px] sm:text-[11px] uppercase tracking-[0.36em] text-[#dec28e] drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">

@@ -87,13 +87,13 @@ export default function RateExplorer({
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="space-y-2.5 max-w-2xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#C9A96E]/45 bg-[#C9A96E]/10 px-3.5 py-1 font-mono text-[10px] uppercase tracking-[0.22em] aq-accent">
-              Save up to 20% by Booking Direct · Soft Opening Up to 50% Off
+              Direct Estate Privilege · Save up to 20% by Booking Direct
             </div>
             <h3 className="font-serif text-2xl md:text-4xl aq-ink">
               Per-Night Direct Estate Rates — From $4,200 / Night
             </h3>
             <p className="text-sm aq-muted leading-relaxed">
-              Booking direct through Aquia.ai eliminates OTA commission markups (+13.64% to +18.34% before tax &amp; service charge), saving you up to 20% every night. First bookable check-in is January 2, 2027 with transparent per-night rates through January 2029 (+13% Anguilla GenST &amp; +10% Service Charge, $0 cleaning fee).
+              Reserve directly through Aquia.ai with zero OTA commission markups — transparent per-night rates from January 2, 2027 through January 2029 (+13% GenST &amp; +10% Service Charge, $0 cleaning fee).
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -335,7 +335,7 @@ export default function RateExplorer({
             </div>
           </div>
 
-          <div className="overflow-x-auto max-h-[470px] overflow-y-auto">
+          <div className="aq-scroll overflow-x-auto max-h-[470px] overflow-y-auto pr-1">
             <table className="w-full text-left text-xs">
               <thead className="sticky top-0 aq-surface font-mono text-[10px] uppercase tracking-[0.14em] aq-muted">
                 <tr>

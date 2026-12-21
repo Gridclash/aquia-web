@@ -104,6 +104,26 @@ html[data-theme="obsidian"] {
   height: 1px;
 }
 
+.aq-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201, 169, 110, 0.45) rgba(255, 255, 255, 0.04);
+}
+.aq-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.aq-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 9999px;
+}
+.aq-scroll::-webkit-scrollbar-thumb {
+  background: rgba(201, 169, 110, 0.45);
+  border-radius: 9999px;
+}
+.aq-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(222, 194, 142, 0.75);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

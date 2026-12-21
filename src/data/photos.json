@@ -6,16 +6,16 @@
   "photos": [
     {
       "index": 1,
-      "category": "Hero / Rooftop Dining",
-      "label": "Roof Top Dining",
+      "category": "Rooftop Dining",
+      "label": "4th-Floor Rooftop Sunset Deck",
       "original_caption": "Roof Top Dining",
       "url": "https://assets.guesty.com/f/A1SU01M9KQDCXK00A4M3P6SMBS79PF/v1",
       "http_status": 200
     },
     {
       "index": 2,
-      "category": "Oceanfront Balcony",
-      "label": "Oceanfront Balcony",
+      "category": "Oceanfront Terrace",
+      "label": "Oceanfront Sunset Balcony",
       "original_caption": "Balcony",
       "url": "https://assets.guesty.com/f/A1SU01M9KQDDHSPWJ1GHF2DK9658J8/v1",
       "http_status": 200

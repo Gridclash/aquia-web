@@ -72,7 +72,7 @@ export const COMPOUND_LEVELS: CompoundLevel[] = [
       "Dedicated Sonos rooftop acoustic zone & architectural night lighting",
       "Direct sightlines over The Arch and West End turquoise reefs",
     ],
-    image: SITE.photos.rooftopDining,
+    image: SITE.photos.roofYoga,
   },
   {
     id: "main-l3",
@@ -104,7 +104,7 @@ export const COMPOUND_LEVELS: CompoundLevel[] = [
       "18-seat louvered oceanfront dining gazebo + charcoal rotisserie & gas BBQ",
       "Chef's kitchen bar, shaded outdoor living lounge & walk-out King suite",
     ],
-    image: SITE.photos.infinityHero,
+    image: SITE.photos.sunDeck,
   },
   {
     id: "main-l1",

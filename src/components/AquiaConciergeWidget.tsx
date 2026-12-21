@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import ratesData from "@/data/rates.json";
 import kb from "@/data/concierge_kb.json";
@@ -179,6 +179,7 @@ function answerQuery(raw: string): ChatMsg {
 
 export default function AquiaConciergeWidget() {
   const [open, setOpen] = useState(false);
+  const [visible, setVisible] = useState(false);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<ChatMsg[]>([
     {
@@ -186,6 +187,13 @@ export default function AquiaConciergeWidget() {
       text: "Welcome to AQUIA Anguilla. Ask me for live 2027–2029 per-night direct rates (save up to 20% vs. OTAs), our 7-bedroom layout (6 Super-King suites + 1 single, sleeps 13), our pet policy, or SXM→AXA VIP sea shuttles.",
     },
   ]);
+
+  useEffect(() => {
+    const onScroll = () => setVisible(window.scrollY > window.innerHeight * 0.75);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const send = (text: string) => {
     const trimmed = text.trim();
@@ -196,7 +204,11 @@ export default function AquiaConciergeWidget() {
   };
 
   return (
-    <div className="hidden md:block no-print fixed bottom-5 right-5 z-50">
+    <div
+      className={`hidden md:block no-print fixed bottom-5 right-5 z-50 transition-all duration-300 ${
+        visible || open ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"
+      }`}
+    >
       {open && (
         <div
           data-testid="aquia-concierge-drawer"

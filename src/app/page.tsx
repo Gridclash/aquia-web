@@ -300,7 +300,7 @@ export default function HomePage() {
       </section>
 
       {/* Four Oceanfront Dining Venues */}
-      <section id="dining" className="border-t aq-border py-20 md:py-28">
+      <section id="dining" className="border-t aq-border py-14 md:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
           <div className="mx-auto max-w-2xl text-center space-y-3 mb-12">
             <p className="font-mono text-[11px] uppercase tracking-[0.26em] aq-accent">
@@ -341,7 +341,7 @@ export default function HomePage() {
       </section>
 
       {/* Curated Gallery */}
-      <section id="gallery" className="border-t aq-border py-20 md:py-28">
+      <section id="gallery" className="border-t aq-border py-14 md:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
           <div className="mx-auto max-w-2xl text-center space-y-3 mb-12">
             <p className="font-mono text-[11px] uppercase tracking-[0.26em] aq-accent">
