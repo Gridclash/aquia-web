@@ -27,7 +27,7 @@ export default function FestivePage() {
       faqs={[
         { q: "What are AQUIA's minimum stay requirements for Soft Opening and Festive?", a: "First bookable check-in is January 2, 2027. Soft Opening January stays carry a 4-night minimum (from $4,200/nt Net Direct, MLK Weekend 3n min), High Winter 4–5 nights ($5,600/nt), and Festive 2027/28 & 2028/29 carry a 7-night minimum ($18,500/nt Net Direct). Private chef & in-villa room service are available always." },
         { q: "How much do I save booking AQUIA direct vs. Airbnb or Booking.com?", a: "Booking directly via Aquia.ai carries 0% OTA commission markup — saving up to 20% compared to Airbnb (+18.34% markup), Booking.com (+17.65%), and Vrbo (+13.64%)." },
-        { q: "Does AQUIA accommodate multi-generational Festive gatherings?", a: "Yes — AQUIA sleeps 13 guests across 7 Bedrooms (6 Super-King En-Suites + 1 Private Single Bedroom), 9.5 bathrooms, an 18-seat oceanfront dining gazebo, rooftop dining four floors up, private spa, and cinema." },
+        { q: "Does AQUIA accommodate multi-generational Festive gatherings?", a: "Yes — AQUIA sleeps 13 guests across 7 Bedrooms (6 Super-King En-Suites + 1 Private Single Bedroom), 9.5 bathrooms, a 14-seat oceanfront dining gazebo, rooftop dining four floors up, private spa, and cinema." },
       ]}
     >
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

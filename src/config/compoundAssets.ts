@@ -95,13 +95,13 @@ export const COMPOUND_LEVELS: CompoundLevel[] = [
     buildingId: "main-residence",
     levelNumber: 2,
     shortLabel: "L2 · Infinity Pool & Great Room",
-    title: "Heated Oceanfront Infinity Pool, Culinary Hub & 18-Seat Gazebo",
+    title: "Heated Oceanfront Infinity Pool, Culinary Hub & 14-Seat Gazebo",
     elevationLabel: "+14 FT ABOVE WATERLINE",
     summary:
-      "The architectural heart of AQUIA — seamless indoor-outdoor flow from the chef's gourmet kitchen bar and outdoor living room straight onto the heated oceanfront infinity pool deck and 18-seat waterfront gazebo on the point.",
+      "The architectural heart of AQUIA — seamless indoor-outdoor flow from the chef's gourmet kitchen bar and outdoor living room straight onto the heated oceanfront infinity pool deck and 14-seat waterfront gazebo on the point.",
     highlights: [
       "Heated oceanfront infinity pool & sun terrace overlooking the Caribbean",
-      "18-seat louvered oceanfront dining gazebo + charcoal rotisserie & gas BBQ",
+      "14-seat louvered oceanfront dining gazebo + charcoal rotisserie & gas BBQ",
       "Chef's kitchen bar, shaded outdoor living lounge & walk-out King suite",
     ],
     image: SITE.photos.sunDeck,

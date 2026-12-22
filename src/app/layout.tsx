@@ -122,7 +122,7 @@ const jsonLd = {
       { "@type": "LocationFeatureSpecification", name: "Home Cinema, Full Arcade Room, Bar & Pool Table", value: true },
       { "@type": "LocationFeatureSpecification", name: "4th-Floor Rooftop Bar & Sunset Dining Deck", value: true },
       { "@type": "LocationFeatureSpecification", name: "Charcoal Rotisserie & Gas BBQ Area", value: true },
-      { "@type": "LocationFeatureSpecification", name: "18-Seat Oceanfront Dining Gazebo", value: true },
+      { "@type": "LocationFeatureSpecification", name: "14-Seat Oceanfront Dining Gazebo", value: true },
       { "@type": "LocationFeatureSpecification", name: "hotTub", value: true },
       { "@type": "LocationFeatureSpecification", name: "gymFitnessEquipment", value: true },
       { "@type": "LocationFeatureSpecification", name: "ac", value: true },

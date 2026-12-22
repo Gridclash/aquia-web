@@ -95,7 +95,7 @@ function answerQuery(raw: string): ChatMsg {
   if (q.includes("breakfast") || q.includes("morning") || q.includes("meal")) {
     return {
       role: "assistant",
-      text: `${kb.specs.breakfast}. We also offer 4 dining venues including our 18-seat oceanfront gazebo, 4th-floor rooftop sunset deck, and dedicated Charcoal Rotisserie & Gas BBQ Area, plus optional private chef lunch and dinner service.`,
+      text: `${kb.specs.breakfast}. We also offer 4 dining venues including our 14-seat oceanfront gazebo, 4th-floor rooftop sunset deck, and dedicated Charcoal Rotisserie & Gas BBQ Area, plus optional private chef lunch and dinner service.`,
       internalHref: "/concierge",
       internalLabel: "Plan Breakfast & Private Chef Dining",
     };

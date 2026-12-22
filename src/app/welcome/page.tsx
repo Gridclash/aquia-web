@@ -80,7 +80,7 @@ export default function WelcomePage() {
           <h2 className="text-2xl font-serif text-[#D4B475]">Estate Spaces &amp; Four Distinct Dining Venues</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
             {[
-              ["18-Seat Oceanfront Gazebo", "AQUIA's signature celebratory dining pavilion set directly above West End waters for private-chef sunset feasts."],
+              ["14-Seat Oceanfront Gazebo", "AQUIA's signature celebratory dining pavilion set directly above West End waters for private-chef sunset feasts."],
               ["Rooftop Dining (4 Floors Up)", "Elevated 360-degree sunrise-to-sunset dining table & cocktail lounge four stories above the Caribbean Sea."],
               ["Kitchen Bar & Chef's Kitchen", "Expansive marble island & breakfast bar opening directly onto the 2 Private Pools & Wellness Spa: 1 outdoor heated oceanfront infinity pool + 1 indoor spa cold-plunge pool paired with a private sauna, Couples Massage Suite & Large Ocean-View Balcony terrace."],
               ["Outdoor Living Room Dining Table", "Shaded sea-breeze lounge & al fresco dining table steps from the infinity pool."],

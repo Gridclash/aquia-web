@@ -5,7 +5,7 @@ import { SITE } from "@/config/site";
 export const metadata: Metadata = {
   title: "West End Anguilla Dining, Beaches & Private Chef Concierge | AQUIA",
   description:
-    "Explore AQUIA's 4 private oceanfront dining venues (18-seat gazebo, rooftop dining 4 floors up, kitchen bar & outdoor living) plus Meads Bay, Blanchards, Savi Beach Club & Malliouhana.",
+    "Explore AQUIA's 4 private oceanfront dining venues (14-seat gazebo, rooftop dining 4 floors up, kitchen bar & outdoor living) plus Meads Bay, Blanchards, Savi Beach Club & Malliouhana.",
   openGraph: {
     title: "West End Anguilla Dining, Beaches & Concierge — AQUIA",
     description: "Four distinct private-chef dining venues at AQUIA plus Anguilla's best West End beaches.",
@@ -31,7 +31,7 @@ export default function DiningBeachesPage() {
     >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-[#CFC7BA]">
         {[
-          ["18-Seat Oceanfront Gazebo", "Dramatic seaside pavilion hosting full-estate celebrations, sommelier tastings, and sunset feasts above West End waters."],
+          ["14-Seat Oceanfront Gazebo", "Dramatic seaside pavilion hosting full-estate celebrations, sommelier tastings, and sunset feasts above West End waters."],
           ["Rooftop Dining Four Floors Up", "Elevated 360-degree sunrise-to-sunset dining & cocktail terrace overlooking passing yachts and Anguilla boat races."],
           ["Kitchen Bar & Pool Deck", "Seamless indoor-outdoor culinary theater opening straight onto the Complimentary Daily Breakfast Included • 4 Living Rooms • 2 Private Pools & Wellness Spa: 1 outdoor heated oceanfront infinity pool + 1 indoor spa cold-plunge pool paired with a private sauna • Private Gym • Cinema, Arcade Room, Bar & Pool Table • 4th-Floor Rooftop Bar & Sunset Dining Deck • Charcoal Rotisserie & Gas BBQ Area terrace."],
           ["Meads Bay & West End Icons", "Minutes to Blanchards, Savi Beach Club, Celeste & Leon's Bar at Malliouhana, and powder-white Meads Bay."],

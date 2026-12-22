@@ -12,7 +12,7 @@ const TRANSFER_OPTIONS = [
 ];
 
 const DINING_VENUES = [
-  { id: "gazebo", name: "18-Seat Oceanfront Gazebo", desc: "Flagship sunset welcome & celebration dining directly above the Caribbean Sea" },
+  { id: "gazebo", name: "14-Seat Oceanfront Gazebo", desc: "Flagship sunset welcome & celebration dining directly above the Caribbean Sea" },
   { id: "rooftop", name: "Rooftop Dining Table (4 Floors Up)", desc: "6-seat panoramic 360° horizon sunset table" },
   { id: "outdoor_living", name: "Outdoor Living Room Dining Table", desc: "Breezy poolside lunch & evening al fresco table" },
   { id: "kitchen_bar", name: "Kitchen Bar / Banquette", desc: "Casual morning espresso & family breakfast service" },
@@ -20,7 +20,7 @@ const DINING_VENUES = [
 
 const CHEF_OPTIONS = [
   { id: "breakfast_incl", label: "Daily Chef-Prepared Breakfast (Included in Stay)", est: 0 },
-  { id: "welcome_dinner", label: "Private Chef Welcome Dinner in 18-Seat Gazebo", est: 1450 },
+  { id: "welcome_dinner", label: "Private Chef Welcome Dinner in 14-Seat Gazebo", est: 1450 },
   { id: "multi_dinners", label: "Private Chef Dinners (3 Evenings, Custom Menu)", est: 3900 },
   { id: "full_week_chef", label: "Dedicated Private Chef (Full Stay — Lunch & Dinner)", est: 6800 },
 ];

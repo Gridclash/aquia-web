@@ -178,7 +178,7 @@ export default function EstateDossierPage() {
               <li>— 2 Private Pools &amp; Wellness Spa: heated outdoor infinity pool + indoor spa cold-plunge pool paired with a private Finnish sauna</li>
               <li>— Couples massage suite, Technogym fitness studio &amp; Pilates reformer</li>
               <li>— Private tiered home cinema, full arcade room, bar &amp; pool table</li>
-              <li>— 4 dining venues including 18-seat oceanfront gazebo &amp; 4th-floor rooftop deck</li>
+              <li>— 4 dining venues including 14-seat oceanfront gazebo &amp; 4th-floor rooftop deck</li>
               <li>— Daily housekeeping, complimentary daily breakfast &amp; dedicated concierge</li>
               <li>— Private chef, SXM boat charter &amp; AXA FBO aviation transfers on request</li>
             </ul>
