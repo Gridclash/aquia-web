@@ -82,7 +82,7 @@ export default function WelcomePage() {
             {[
               ["14-Seat Oceanfront Gazebo", "AQUIA's signature celebratory dining pavilion set directly above West End waters for private-chef sunset feasts."],
               ["Rooftop Dining (4 Floors Up)", "Elevated 360-degree sunrise-to-sunset dining table & cocktail lounge four stories above the Caribbean Sea."],
-              ["Kitchen Bar & Chef's Kitchen", "Expansive marble island & breakfast bar opening directly onto the 2 Private Pools & Wellness Spa: 1 outdoor heated oceanfront infinity pool + 1 indoor spa cold-plunge pool paired with a private sauna, Couples Massage Suite & Large Ocean-View Balcony terrace."],
+              ["Ocean-View Guest Kitchen & Bar", "Fully appointed ocean-view guest kitchen, marble island & breakfast bar opening onto the infinity pool terrace — supported by a separate back-of-house commercial-grade chef's kitchen for private-chef service."],
               ["Outdoor Living Room Dining Table", "Shaded sea-breeze lounge & al fresco dining table steps from the infinity pool."],
               ["Private Wellness Spa & Gym", "Dedicated cold plunge pool, Scandinavian sauna, couples massage suite, and commercial-grade ocean-view gym."],
               ["Private Cinema & Entertainment", "Tiered velvet cinema room, billiard lounge with wet bar, classic arcade & 14-zone Sonos audio."],

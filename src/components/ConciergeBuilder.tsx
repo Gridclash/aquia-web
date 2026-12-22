@@ -15,7 +15,7 @@ const DINING_VENUES = [
   { id: "gazebo", name: "14-Seat Oceanfront Gazebo", desc: "Flagship sunset welcome & celebration dining directly above the Caribbean Sea" },
   { id: "rooftop", name: "Rooftop Dining Table (4 Floors Up)", desc: "6-seat panoramic 360° horizon sunset table" },
   { id: "outdoor_living", name: "Outdoor Living Room Dining Table", desc: "Breezy poolside lunch & evening al fresco table" },
-  { id: "kitchen_bar", name: "Kitchen Bar / Banquette", desc: "Casual morning espresso & family breakfast service" },
+  { id: "kitchen_bar", name: "Ocean-View Guest Kitchen & Bar", desc: "Guest-ready oceanfront kitchen & morning espresso bar (backed by separate back-of-house commercial chef's kitchen)" },
 ];
 
 const CHEF_OPTIONS = [

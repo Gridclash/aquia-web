@@ -71,8 +71,8 @@ const DINING = [
     image: p(6),
   },
   {
-    name: "Ocean-View Chef's Kitchen Bar",
-    desc: "Morning espresso, private chef tastings, and evening cocktails overlooking the reef.",
+    name: "Ocean-View Guest Kitchen & Bar",
+    desc: "Guest-ready oceanfront kitchen & espresso bar — backed by a separate back-of-house commercial-grade chef's kitchen.",
     image: p(7),
   },
 ];

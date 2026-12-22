@@ -44,7 +44,7 @@ const BEDROOMS: BedroomSpec[] = [
     name: "Upper Residence King Suite",
     bed: "Super-King · Walk-In Dressing Room",
     floor: "Main Residence · Level 2",
-    access: "Steps to main living & chef's kitchen",
+    access: "Steps to main living & ocean-view guest kitchen",
   },
   {
     id: "coastal",

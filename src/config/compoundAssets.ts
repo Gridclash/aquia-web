@@ -98,11 +98,11 @@ export const COMPOUND_LEVELS: CompoundLevel[] = [
     title: "Heated Oceanfront Infinity Pool, Culinary Hub & 14-Seat Gazebo",
     elevationLabel: "+14 FT ABOVE WATERLINE",
     summary:
-      "The architectural heart of AQUIA — seamless indoor-outdoor flow from the chef's gourmet kitchen bar and outdoor living room straight onto the heated oceanfront infinity pool deck and 14-seat waterfront gazebo on the point.",
+      "The architectural heart of AQUIA — seamless indoor-outdoor flow from the fully appointed ocean-view guest kitchen & bar and outdoor living room onto the heated infinity pool deck and 14-seat waterfront gazebo, backed by a separate back-of-house commercial-grade chef's kitchen.",
     highlights: [
       "Heated oceanfront infinity pool & sun terrace overlooking the Caribbean",
       "14-seat louvered oceanfront dining gazebo + charcoal rotisserie & gas BBQ",
-      "Chef's kitchen bar, shaded outdoor living lounge & walk-out King suite",
+      "Ocean-view guest kitchen & bar + separate back-of-house commercial-grade chef's kitchen",
     ],
     image: SITE.photos.sunDeck,
   },

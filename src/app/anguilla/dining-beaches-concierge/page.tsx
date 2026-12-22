@@ -33,7 +33,7 @@ export default function DiningBeachesPage() {
         {[
           ["14-Seat Oceanfront Gazebo", "Dramatic seaside pavilion hosting full-estate celebrations, sommelier tastings, and sunset feasts above West End waters."],
           ["Rooftop Dining Four Floors Up", "Elevated 360-degree sunrise-to-sunset dining & cocktail terrace overlooking passing yachts and Anguilla boat races."],
-          ["Kitchen Bar & Pool Deck", "Seamless indoor-outdoor culinary theater opening straight onto the Complimentary Daily Breakfast Included • 4 Living Rooms • 2 Private Pools & Wellness Spa: 1 outdoor heated oceanfront infinity pool + 1 indoor spa cold-plunge pool paired with a private sauna • Private Gym • Cinema, Arcade Room, Bar & Pool Table • 4th-Floor Rooftop Bar & Sunset Dining Deck • Charcoal Rotisserie & Gas BBQ Area terrace."],
+          ["Ocean-View Guest Kitchen & Bar", "Fully appointed guest kitchen & espresso bar opening directly onto the heated infinity pool terrace — backed by a separate, comprehensive commercial-grade chef's kitchen in the back of house."],
           ["Meads Bay & West End Icons", "Minutes to Blanchards, Savi Beach Club, Celeste & Leon's Bar at Malliouhana, and powder-white Meads Bay."],
         ].map(([t, d]) => (
           <div key={t} className="rounded-xl bg-[#131720] border border-white/10 p-5">

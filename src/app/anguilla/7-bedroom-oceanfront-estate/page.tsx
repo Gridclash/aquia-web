@@ -33,7 +33,7 @@ export default function SevenBedroomPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-[#CFC7BA]">
         <div className="rounded-xl bg-[#131720] border border-white/10 p-5">
           <h2 className="font-serif text-xl text-[#D4B475] mb-2">Four-Story Main Oceanfront Residence</h2>
-          <p>Panoramic sunrise-to-sunset Caribbean exposures, chef&apos;s kitchen opening to the 2 Private Pools & Wellness Spa: 1 outdoor heated oceanfront infinity pool + 1 indoor spa cold-plunge pool paired with a private sauna, Couples Massage Suite & Large Ocean-View Balcony terrace, rooftop dining four floors above the water, and multiple oceanfront suites.</p>
+          <p>Panoramic sunrise-to-sunset Caribbean exposures, an ocean-view guest kitchen opening directly to the heated infinity pool terrace (supported by a separate back-of-house commercial-grade chef&apos;s kitchen), rooftop dining four floors above the water, and multiple oceanfront suites.</p>
         </div>
         <div className="rounded-xl bg-[#131720] border border-white/10 p-5">
           <h2 className="font-serif text-xl text-[#D4B475] mb-2">Two-Story Wellness &amp; Entertainment Pavilion</h2>
