@@ -279,13 +279,13 @@ export default function HomePage() {
             </h2>
           </div>
 
-          <div className="flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:overflow-visible">
+          <div className="-mx-5 sm:mx-0 flex gap-3 sm:gap-5 overflow-x-auto pb-4 snap-x snap-mandatory aq-no-scrollbar sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:overflow-visible">
             {SUITES.map((s) => (
               <div
                 key={s.title}
-                className="w-[82vw] max-w-[320px] sm:w-auto sm:max-w-none shrink-0 snap-center overflow-hidden rounded-2xl border aq-border aq-elevated"
+                className="w-[94vw] sm:w-auto sm:max-w-none shrink-0 snap-center overflow-hidden rounded-none sm:rounded-2xl border-y sm:border aq-border aq-elevated"
               >
-                <div className="h-56 overflow-hidden">
+                <div className="h-64 sm:h-56 overflow-hidden">
                   <img src={s.image} alt={s.title} className="h-full w-full object-cover" />
                 </div>
                 <div className="p-5 space-y-1.5">
@@ -315,9 +315,9 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2">
+          <div className="-mx-5 sm:mx-0 grid gap-6 sm:grid-cols-2">
             {DINING.map((d) => (
-              <div key={d.name} className="min-w-0 overflow-hidden rounded-2xl border aq-border aq-elevated">
+              <div key={d.name} className="min-w-0 overflow-hidden rounded-none sm:rounded-2xl border-y sm:border aq-border aq-elevated">
                 <TiltPanImage
                   src={d.image}
                   alt={d.name}

@@ -62,13 +62,13 @@ export default function PhotoGallery() {
         ))}
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="-mx-5 sm:mx-0 grid gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {visible.map((p, idx) => (
           <button
             key={p.index}
             type="button"
             onClick={() => setLightboxIdx(idx)}
-            className="group relative aspect-[4/3] overflow-hidden rounded-xl border aq-border aq-surface text-left focus:outline-none focus:ring-2 focus:ring-[#C9A96E]"
+            className="group relative aspect-[4/3] overflow-hidden rounded-none sm:rounded-xl border-y sm:border aq-border aq-surface text-left focus:outline-none focus:ring-2 focus:ring-[#C9A96E]"
           >
             <img
               src={p.url}

@@ -352,8 +352,8 @@ export default function ElevationExplorer() {
           ))}
         </div>
 
-        {/* Interactive Native-Swipe + Gyroscope Tilt-to-Pan Showcase Card */}
-        <div className="mt-6 overflow-hidden rounded-3xl border aq-border aq-elevated">
+        {/* Interactive Native-Swipe + Gyroscope Tilt-to-Pan Showcase Card (Full-Bleed Edge-to-Edge on Mobile) */}
+        <div className="mt-6 -mx-5 sm:mx-0 overflow-hidden rounded-none sm:rounded-3xl border-y sm:border aq-border aq-elevated">
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* Native Horizontal Scroll-Snap Stage (Swipe left/right to flick photos & areas; tilt phone to pan full width) */}
             <div className="relative min-w-0 w-full aspect-[4/5] sm:aspect-auto sm:h-[440px] lg:h-full lg:min-h-[480px] lg:col-span-7 overflow-hidden bg-[#141413]">
