@@ -104,7 +104,7 @@ export function AquiaBrassSign({ variant = "hero", className = "" }: AquiaBrassS
         const hi = beamCenter.toFixed(1);
         const d3 = (beamCenter + 7).toFixed(1);
         const d4 = (beamCenter + 20).toFixed(1);
-        chromeContrastRef.current.style.backgroundImage = `linear-gradient(${angle.toFixed(1)}deg, rgba(128,128,128,0) ${d1}%, rgba(36,28,18,0.58) ${d2}%, rgba(255,250,236,0.92) ${hi}%, rgba(44,35,22,0.52) ${d3}%, rgba(128,128,128,0) ${d4}%)`;
+        chromeContrastRef.current.style.backgroundImage = `linear-gradient(${angle.toFixed(1)}deg, rgba(128,128,128,0) ${d1}%, rgba(30,28,24,0.62) ${d2}%, rgba(252,250,245,0.96) ${hi}%, rgba(38,35,30,0.56) ${d3}%, rgba(128,128,128,0) ${d4}%)`;
       }
 
       // 3. Razor-sharp liquid-white specular knife flash
@@ -113,7 +113,7 @@ export function AquiaBrassSign({ variant = "hero", className = "" }: AquiaBrassS
         const k2 = (beamCenter - 1.2).toFixed(1);
         const k3 = (beamCenter + 1.2).toFixed(1);
         const k4 = (beamCenter + 5.5).toFixed(1);
-        glintKnifeRef.current.style.backgroundImage = `linear-gradient(${(angle + 4).toFixed(1)}deg, transparent ${k1}%, rgba(255,248,224,0.72) ${k2}%, rgba(255,255,252,1) ${k3}%, transparent ${k4}%)`;
+        glintKnifeRef.current.style.backgroundImage = `linear-gradient(${(angle + 4).toFixed(1)}deg, transparent ${k1}%, rgba(246,242,232,0.78) ${k2}%, rgba(255,255,255,1) ${k3}%, transparent ${k4}%)`;
         const speedBoost = Math.min(0.28, Math.abs(tx - curX) * 1.4);
         glintKnifeRef.current.style.opacity = (0.72 + speedBoost).toFixed(2);
       }
@@ -192,7 +192,7 @@ export function AquiaBrassSign({ variant = "hero", className = "" }: AquiaBrassS
         className="pointer-events-none absolute inset-0 -z-10 blur-xl opacity-55 will-change-transform"
         style={{
           background:
-            "radial-gradient(ellipse 68% 48% at 50% 48%, rgba(252, 232, 186, 0.58) 0%, rgba(210, 186, 138, 0.16) 58%, transparent 80%)",
+            "radial-gradient(ellipse 68% 48% at 50% 48%, rgba(246, 240, 226, 0.52) 0%, rgba(208, 198, 178, 0.14) 58%, transparent 80%)",
         }}
       />
 
