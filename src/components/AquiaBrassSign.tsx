@@ -8,18 +8,23 @@ interface AquiaBrassSignProps {
 }
 
 /**
- * Interactive 3D mirror-polished Champagne Gold AQUIA sign matching the physical
- * backlit metal & Roman travertine sign in Anguilla.
+ * Physically inspired 3D mirror-polished Champagne Gold AQUIA sign.
  *
- * Sweeps dual-axis liquid-metal specular glints + 3D standoff parallax in real time
- * with phone tilt (deviceorientation), scrolling, and desktop pointer movement.
+ * Features:
+ * - Dynamic incidence-angle rotation + dark-beside-bright chrome reflection contrast
+ * - Razor-sharp knife-edge champagne specular flash masked strictly to letterfaces
+ * - Subtle bevel catch-light flares that bloom only when the specular beam crosses them
+ * - 3D perspective tilt + opposing warm 2900K LED standoff halo parallax
+ * - Responds to phone tilt (deviceorientation), scroll, desktop pointer, and ambient sun drift
  */
 export function AquiaBrassSign({ variant = "hero", className = "" }: AquiaBrassSignProps) {
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const signRef = useRef<HTMLDivElement | null>(null);
-  const glintPrimaryRef = useRef<HTMLDivElement | null>(null);
-  const glintSecondaryRef = useRef<HTMLDivElement | null>(null);
+  const chromeContrastRef = useRef<HTMLDivElement | null>(null);
+  const glintKnifeRef = useRef<HTMLDivElement | null>(null);
   const haloRef = useRef<HTMLDivElement | null>(null);
+  const sparkle1Ref = useRef<HTMLDivElement | null>(null);
+  const sparkle2Ref = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const prefersReduced =
@@ -42,13 +47,12 @@ export function AquiaBrassSign({ variant = "hero", className = "" }: AquiaBrassS
       if (typeof ev.gamma !== "number" || typeof ev.beta !== "number") return;
       if (baseGamma === null) baseGamma = ev.gamma;
       if (baseBeta === null) baseBeta = ev.beta;
-      baseGamma += (ev.gamma - baseGamma) * 0.012;
-      baseBeta += (ev.beta - baseBeta) * 0.012;
+      baseGamma += (ev.gamma - baseGamma) * 0.01;
+      baseBeta += (ev.beta - baseBeta) * 0.01;
       const dg = ev.gamma - baseGamma;
       const db = ev.beta - baseBeta;
-      // High sensitivity: even a subtle ±9° wrist tilt sweeps full liquid-metal glint
-      targetX = Math.max(-1, Math.min(1, dg / 9.5));
-      targetY = Math.max(-1, Math.min(1, db / 11));
+      targetX = Math.max(-1, Math.min(1, dg / 8.5));
+      targetY = Math.max(-1, Math.min(1, db / 10));
       hasInput = true;
       lastInputTime = performance.now();
     };
@@ -64,55 +68,74 @@ export function AquiaBrassSign({ variant = "hero", className = "" }: AquiaBrassS
     };
 
     const onScroll = () => {
-      // Sweeps metallic reflection smoothly as you scroll past the hero or plaque
       const y = window.scrollY;
-      scrollBias = Math.sin(y * 0.0085) * 0.72;
+      scrollBias = Math.sin(y * 0.009) * 0.85;
       lastInputTime = performance.now();
       hasInput = true;
     };
 
     const tick = (now: number) => {
-      // Gentle ambient Caribbean sun glint when completely still
       let tx = targetX;
       let ty = targetY;
-      if (!hasInput || now - lastInputTime > 2600) {
-        const t = now * 0.00075;
-        tx = Math.sin(t) * 0.72;
-        ty = Math.cos(t * 0.85) * 0.35;
+      if (!hasInput || now - lastInputTime > 2800) {
+        const t = now * 0.0008;
+        tx = Math.sin(t) * 0.78;
+        ty = Math.cos(t * 0.72) * 0.36;
       } else {
         tx = Math.max(-1, Math.min(1, targetX + scrollBias * 0.55));
       }
 
-      // Snappy liquid-metal response
-      curX += (tx - curX) * 0.16;
-      curY += (ty - curY) * 0.16;
+      curX += (tx - curX) * 0.17;
+      curY += (ty - curY) * 0.17;
 
+      // 1. 3D perspective tilt of the physical raised sign
       if (signRef.current) {
-        const rotY = curX * (variant === "hero" ? 7.5 : 6.0);
-        const rotX = -curY * (variant === "hero" ? 4.5 : 3.8);
+        const rotY = curX * (variant === "hero" ? 8.0 : 6.5);
+        const rotX = -curY * (variant === "hero" ? 4.8 : 4.0);
         signRef.current.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
       }
 
-      if (glintPrimaryRef.current) {
-        // Primary razor-sharp knife-edge mirror-champagne specular sweep
-        const posX = 50 + curX * 82;
-        const posY = 50 + curY * 38;
-        glintPrimaryRef.current.style.backgroundPosition = `${posX.toFixed(1)}% ${posY.toFixed(1)}%`;
-        const intensity = 0.72 + Math.min(0.28, Math.abs(curX) * 0.35);
-        glintPrimaryRef.current.style.opacity = intensity.toFixed(2);
+      // 2. Dynamic rotating mirror-chrome contrast band (dark reflection right beside bright flash)
+      const angle = 114 + curX * 18;
+      const beamCenter = 50 + curX * 44; // sweeps from 6% to 94% across the sign width!
+      if (chromeContrastRef.current) {
+        const d1 = (beamCenter - 16).toFixed(1);
+        const d2 = (beamCenter - 6).toFixed(1);
+        const hi = beamCenter.toFixed(1);
+        const d3 = (beamCenter + 7).toFixed(1);
+        const d4 = (beamCenter + 20).toFixed(1);
+        chromeContrastRef.current.style.backgroundImage = `linear-gradient(${angle.toFixed(1)}deg, rgba(128,128,128,0) ${d1}%, rgba(36,28,18,0.58) ${d2}%, rgba(255,250,236,0.92) ${hi}%, rgba(44,35,22,0.52) ${d3}%, rgba(128,128,128,0) ${d4}%)`;
       }
 
-      if (glintSecondaryRef.current) {
-        // Counter-moving cool-champagne sky/horizon chrome reflection for true 3D metallic depth
-        const posX2 = 50 - curX * 64;
-        const posY2 = 50 + curY * 54;
-        glintSecondaryRef.current.style.backgroundPosition = `${posX2.toFixed(1)}% ${posY2.toFixed(1)}%`;
+      // 3. Razor-sharp liquid-white specular knife flash
+      if (glintKnifeRef.current) {
+        const k1 = (beamCenter - 5).toFixed(1);
+        const k2 = (beamCenter - 1.2).toFixed(1);
+        const k3 = (beamCenter + 1.2).toFixed(1);
+        const k4 = (beamCenter + 5.5).toFixed(1);
+        glintKnifeRef.current.style.backgroundImage = `linear-gradient(${(angle + 4).toFixed(1)}deg, transparent ${k1}%, rgba(255,248,224,0.72) ${k2}%, rgba(255,255,252,1) ${k3}%, transparent ${k4}%)`;
+        const speedBoost = Math.min(0.28, Math.abs(tx - curX) * 1.4);
+        glintKnifeRef.current.style.opacity = (0.72 + speedBoost).toFixed(2);
       }
 
+      // 4. Subtle diamond-cut bevel catch-light flares (bloom briefly when beam crosses A & Q bevels)
+      if (sparkle1Ref.current) {
+        // Upper bevel of 'A' around ~16% across
+        const prox1 = Math.exp(-(((beamCenter - 22) / 11) ** 2));
+        sparkle1Ref.current.style.opacity = (prox1 * 0.88).toFixed(2);
+        sparkle1Ref.current.style.transform = `scale(${(0.55 + prox1 * 0.7).toFixed(2)}) rotate(${(curX * 32).toFixed(1)}deg)`;
+      }
+      if (sparkle2Ref.current) {
+        // Sweeping curve of 'Q' / 'U' around ~62% across
+        const prox2 = Math.exp(-(((beamCenter - 66) / 12) ** 2));
+        sparkle2Ref.current.style.opacity = (prox2 * 0.82).toFixed(2);
+        sparkle2Ref.current.style.transform = `scale(${(0.5 + prox2 * 0.68).toFixed(2)}) rotate(${(-curX * 28).toFixed(1)}deg)`;
+      }
+
+      // 5. Opposing 3D standoff parallax on the warm LED backlight halo
       if (haloRef.current) {
-        // 3D standoff backlight parallax
-        const hx = -curX * 5.5;
-        const hy = -curY * 3.5;
+        const hx = -curX * 6.5;
+        const hy = -curY * 4.0;
         haloRef.current.style.transform = `translate3d(${hx.toFixed(2)}px, ${hy.toFixed(2)}px, 0)`;
       }
 
@@ -131,6 +154,13 @@ export function AquiaBrassSign({ variant = "hero", className = "" }: AquiaBrassS
       if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, [variant]);
+
+  const requestIosGyro = () => {
+    const doe = typeof window !== "undefined" ? (window.DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> }) : null;
+    if (doe && typeof doe.requestPermission === "function") {
+      doe.requestPermission().catch(() => {});
+    }
+  };
 
   const logoSrc =
     variant === "plaque" ? "/brand/aquia-logo-gold-lightbg.png" : "/brand/aquia-logo-gold.png";
@@ -151,17 +181,18 @@ export function AquiaBrassSign({ variant = "hero", className = "" }: AquiaBrassS
   const signContent = (
     <div
       ref={signRef}
+      onClick={requestIosGyro}
       className="relative inline-block will-change-transform"
       style={{ transformStyle: "preserve-3d" }}
     >
-      {/* Subtle 3D Standoff Warm Champagne-Ivory LED Backlight Halo */}
+      {/* Warm 2900K Champagne LED Standoff Backlight Halo */}
       <div
         ref={haloRef}
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 blur-xl opacity-55 will-change-transform"
         style={{
           background:
-            "radial-gradient(ellipse 68% 48% at 50% 48%, rgba(252, 232, 186, 0.56) 0%, rgba(210, 186, 138, 0.16) 58%, transparent 80%)",
+            "radial-gradient(ellipse 68% 48% at 50% 48%, rgba(252, 232, 186, 0.58) 0%, rgba(210, 186, 138, 0.16) 58%, transparent 80%)",
         }}
       />
 
@@ -177,33 +208,45 @@ export function AquiaBrassSign({ variant = "hero", className = "" }: AquiaBrassS
         }
       />
 
-      {/* Layer 1: Razor-Sharp Primary Mirror-Champagne Specular Glint */}
+      {/* Layer 1: Moving Dark-Beside-Bright Mirror Chrome Contrast Sweep */}
       <div
-        ref={glintPrimaryRef}
+        ref={chromeContrastRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 mix-blend-screen will-change-[background-position,opacity]"
+        className="pointer-events-none absolute inset-0 mix-blend-hard-light will-change-[background-image]"
         style={{
           ...maskStyles,
-          backgroundImage:
-            "linear-gradient(114deg, transparent 26%, rgba(246,236,210,0.22) 41%, rgba(255,253,246,0.95) 48%, rgba(255,255,255,1) 50%, rgba(246,236,210,0.38) 54%, transparent 66%)",
-          backgroundSize: "260% 260%",
-          backgroundPosition: "50% 50%",
           opacity: 0.78,
         }}
       />
 
-      {/* Layer 2: Counter-Moving Chrome-Champagne Secondary Reflection Band */}
+      {/* Layer 2: Razor-Sharp Specular Liquid-White Knife Flash */}
       <div
-        ref={glintSecondaryRef}
+        ref={glintKnifeRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 mix-blend-overlay will-change-[background-position]"
+        className="pointer-events-none absolute inset-0 mix-blend-screen will-change-[background-image,opacity]"
         style={{
           ...maskStyles,
-          backgroundImage:
-            "linear-gradient(164deg, rgba(255,252,242,0.55) 18%, rgba(40,34,24,0.45) 46%, rgba(255,250,236,0.75) 56%, rgba(226,210,174,0.2) 78%)",
-          backgroundSize: "220% 220%",
-          backgroundPosition: "50% 50%",
-          opacity: 0.72,
+          opacity: 0.78,
+        }}
+      />
+
+      {/* Layer 3: Subtle Bevel Catch-Light Sparkles (bloom only when specular beam crosses edge) */}
+      <div
+        ref={sparkle1Ref}
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[14.5%] top-[13%] h-5 w-5 sm:h-6 sm:w-6 opacity-0 will-change-transform"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(255,255,250,0.98) 0%, rgba(252,238,196,0.55) 22%, transparent 62%), linear-gradient(90deg, transparent 46%, rgba(255,255,250,0.92) 50%, transparent 54%), linear-gradient(0deg, transparent 46%, rgba(255,255,250,0.92) 50%, transparent 54%)",
+        }}
+      />
+      <div
+        ref={sparkle2Ref}
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[65%] top-[14%] h-4 w-4 sm:h-5 sm:w-5 opacity-0 will-change-transform"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(255,255,250,0.96) 0%, rgba(252,238,196,0.5) 22%, transparent 62%), linear-gradient(90deg, transparent 46%, rgba(255,255,250,0.9) 50%, transparent 54%), linear-gradient(0deg, transparent 46%, rgba(255,255,250,0.9) 50%, transparent 54%)",
         }}
       />
     </div>
