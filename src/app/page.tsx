@@ -355,9 +355,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Minimal Editorial Footer */}
-      <footer className="border-t aq-border py-12">
-        <div className="mx-auto max-w-6xl px-5 sm:px-6 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+      {/* Minimal Editorial Footer with Signature Travertine & 3D Brass Plaque */}
+      <footer className="border-t aq-border py-14">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6 space-y-10">
+          <div className="flex justify-center">
+            <div className="aq-travertine-plaque rounded-md px-10 py-6 sm:px-14 sm:py-7">
+              <img
+                src="/brand/aquia-logo-gold-lightbg.png"
+                alt="AQUIA Ocean Villa & Spa"
+                className="h-14 sm:h-16 w-auto object-contain"
+              />
+            </div>
+          </div>
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between border-t aq-border pt-7">
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] aq-muted">
             {advisorMode
               ? "AQUIA · West End, Anguilla"
@@ -380,6 +390,7 @@ export default function HomePage() {
                 </a>
               </>
             )}
+          </div>
           </div>
         </div>
       </footer>
