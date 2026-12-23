@@ -1,4 +1,13 @@
 import { SITE } from "./site";
+import photosData from "@/data/photos.json";
+
+const photoUrl = (idx1Based: number) =>
+  photosData.photos[idx1Based - 1]?.url || photosData.photos[0].url;
+
+export type LevelGalleryItem = {
+  url: string;
+  caption: string;
+};
 
 export type CompoundLevel = {
   id: string;
@@ -10,6 +19,7 @@ export type CompoundLevel = {
   summary: string;
   highlights: string[];
   image: string;
+  gallery: LevelGalleryItem[];
   floorplanImage?: string;
   floorplanPdf?: string;
   tour360SceneId?: string;
@@ -73,6 +83,13 @@ export const COMPOUND_LEVELS: CompoundLevel[] = [
       "Direct sightlines over The Arch and West End turquoise reefs",
     ],
     image: SITE.photos.roofYoga,
+    gallery: [
+      { url: SITE.photos.roofYoga, caption: "360° Rooftop Yoga & Wellness Deck" },
+      { url: photoUrl(1), caption: "4th-Floor Covered Rooftop Sunset Dining" },
+      { url: photoUrl(21), caption: "Fourth-Floor Rooftop Living Room" },
+      { url: photoUrl(22), caption: "Rooftop Wet Bar with 360° Sea Views" },
+      { url: photoUrl(27), caption: "Rooftop Sunset Lounge Deck" },
+    ],
   },
   {
     id: "main-l3",
@@ -89,6 +106,13 @@ export const COMPOUND_LEVELS: CompoundLevel[] = [
       "In-room portrait smart tablet for lighting, climate, shades & room service",
     ],
     image: SITE.photos.primarySuite,
+    gallery: [
+      { url: photoUrl(4), caption: "Primary Oceanfront Suite & Private Salon" },
+      { url: photoUrl(5), caption: "Primary Suite Double-Bathtub En-Suite" },
+      { url: photoUrl(12), caption: "Ocean-View King Suite with Stone Bathtub" },
+      { url: photoUrl(13), caption: "King Suite with Private Ocean Balcony" },
+      { url: photoUrl(16), caption: "En-Suite Dressing Suite & Bath" },
+    ],
   },
   {
     id: "main-l2",
@@ -105,6 +129,14 @@ export const COMPOUND_LEVELS: CompoundLevel[] = [
       "Ocean-view guest kitchen & bar + separate back-of-house commercial-grade chef's kitchen",
     ],
     image: SITE.photos.sunDeck,
+    gallery: [
+      { url: SITE.photos.sunDeck, caption: "Oceanfront Sun Deck & Champagne Loungers" },
+      { url: SITE.photos.diningGazebo, caption: "14-Seat Oceanfront Covered Dining Gazebo" },
+      { url: photoUrl(9), caption: "Heated Oceanfront Infinity Pool & Terrace" },
+      { url: photoUrl(6), caption: "Outdoor Living Room & Poolside Lounge" },
+      { url: photoUrl(7), caption: "Ocean-View Guest Kitchen Opening to Pool Deck" },
+      { url: photoUrl(32), caption: "Shaded Coastal Hanging-Chair Terrace" },
+    ],
   },
   {
     id: "main-l1",
@@ -116,11 +148,17 @@ export const COMPOUND_LEVELS: CompoundLevel[] = [
     summary:
       "Quiet coastal-level bedroom retreats including Super-King en-suites and AQUIA's dedicated private single bedroom, plus direct access toward West End snorkeling and coastal fishing rocks.",
     highlights: [
-      "Super-King coastal en-suites + 1 private single bedroom (7 BR / 9.5 BA total)",
+      "Super-King coastal en-suites + 1 private single bedroom (7 Bedrooms / 9.5 Bathrooms total)",
       "Whisper-quiet central climate control & resort-caliber fine linens",
       "Direct coastal snorkeling & fishing access with outdoor rinse terrace",
     ],
     image: SITE.photos.suite4,
+    gallery: [
+      { url: photoUrl(14), caption: "Poolside King Suite Opening to Deck" },
+      { url: photoUrl(15), caption: "Coastal En-Suite King Bedroom" },
+      { url: photoUrl(25), caption: "Ground Floor Coastal Living Room" },
+      { url: photoUrl(20), caption: "Panoramic Oceanfront Sea-Level Terrace" },
+    ],
   },
   {
     id: "wellness-l2",
@@ -137,6 +175,12 @@ export const COMPOUND_LEVELS: CompoundLevel[] = [
       "Dedicated recovery lounge & ocean-breeze wellness balcony",
     ],
     image: SITE.photos.spaPlunge,
+    gallery: [
+      { url: SITE.photos.spaPlunge, caption: "Indoor Spa Sanctuary, Cold-Plunge Pool & Zen Yoga" },
+      { url: photoUrl(10), caption: "Private Spa Plunge Pool & Couples Massage" },
+      { url: photoUrl(11), caption: "Private Finnish Sauna & Cold Plunge" },
+      { url: photoUrl(24), caption: "Air-Conditioned Technogym & Pilates Studio" },
+    ],
   },
   {
     id: "wellness-l1",
@@ -153,6 +197,12 @@ export const COMPOUND_LEVELS: CompoundLevel[] = [
       "Independent Sonos zones & Obsidian Night lighting scenes",
     ],
     image: SITE.photos.cinema,
+    gallery: [
+      { url: photoUrl(18), caption: "Private Tiered Cinema with Electric Recliners" },
+      { url: photoUrl(26), caption: "Private Arcade & Games Lounge" },
+      { url: photoUrl(17), caption: "Championship Billiard Table & Evening Wet Bar" },
+      { url: photoUrl(23), caption: "Private Two-Story Pavilion Guest Suite" },
+    ],
   },
 ];
 

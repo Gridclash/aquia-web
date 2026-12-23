@@ -3,19 +3,21 @@
 @tailwind utilities;
 
 :root {
+  color-scheme: light;
   --aq-bg: #ece6db;
   --aq-surface: #e3dbcd;
-  --aq-surface-elevated: rgba(249, 246, 240, 0.88);
+  --aq-surface-elevated: rgba(249, 246, 240, 0.9);
   --aq-ink: #1f1d1a;
   --aq-muted: #625b51;
   --aq-silver: #968e82;
   --aq-accent: #8f6d34;
   --aq-accent-bright: #b89658;
   --aq-border: rgba(31, 29, 26, 0.13);
-  --aq-nav-bg: rgba(236, 230, 219, 0.9);
+  --aq-nav-bg: rgba(236, 230, 219, 0.92);
 }
 
 html[data-theme="obsidian"] {
+  color-scheme: dark;
   --aq-bg: #090a0c;
   --aq-surface: #121418;
   --aq-surface-elevated: #171a20;
