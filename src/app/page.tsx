@@ -10,6 +10,7 @@ import RateExplorer from "@/components/RateExplorer";
 import PhotoGallery from "@/components/PhotoGallery";
 import ConciergeDrawer from "@/components/ConciergeDrawer";
 import PortalZoomHero from "@/components/PortalZoomHero";
+import { AquiaBrassSign } from "@/components/AquiaBrassSign";
 import TiltPanImage from "@/components/TiltPanImage";
 import BedroomPlanner from "@/components/BedroomPlanner";
 
@@ -359,13 +360,7 @@ export default function HomePage() {
       <footer className="border-t aq-border py-14">
         <div className="mx-auto max-w-6xl px-5 sm:px-6 space-y-10">
           <div className="flex justify-center">
-            <div className="aq-travertine-plaque rounded-md px-10 py-6 sm:px-14 sm:py-7">
-              <img
-                src="/brand/aquia-logo-gold-lightbg.png"
-                alt="AQUIA Ocean Villa & Spa"
-                className="h-14 sm:h-16 w-auto object-contain"
-              />
-            </div>
+            <AquiaBrassSign variant="plaque" />
           </div>
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between border-t aq-border pt-7">
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] aq-muted">

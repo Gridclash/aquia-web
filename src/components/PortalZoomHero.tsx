@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { SITE } from "@/config/site";
+import { AquiaBrassSign } from "@/components/AquiaBrassSign";
 
 export interface PortalStageConfig {
   id: string;
@@ -296,11 +297,7 @@ export default function PortalZoomHero({ onOpenConcierge }: PortalZoomHeroProps)
             <p className="relative z-10 mb-3 text-[10px] sm:text-[11px] uppercase tracking-[0.36em] text-[#dec28e] drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
               West End · Anguilla
             </p>
-            <img
-              src="/brand/aquia-logo-gold.png"
-              alt="AQUIA Ocean Villa & Spa"
-              className="relative z-10 h-28 sm:h-36 md:h-40 w-auto max-w-[82vw] object-contain drop-shadow-[0_12px_40px_rgba(0,0,0,0.88)]"
-            />
+            <AquiaBrassSign variant="hero" className="relative z-10" />
             <div className="relative z-10 mt-4 h-px w-16 bg-gradient-to-r from-transparent via-[#dec28e]/85 to-transparent" />
             <p className="relative z-10 mt-3 text-[10px] sm:text-[11px] uppercase tracking-[0.3em] text-white/95 drop-shadow-[0_2px_14px_rgba(0,0,0,0.92)]">
               15,000 sq. ft. Oceanfront Estate
