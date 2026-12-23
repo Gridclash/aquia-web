@@ -90,7 +90,7 @@ export default function RateExplorer({
               Direct Estate Privilege · Save up to 20% by Booking Direct
             </div>
             <h3 className="font-serif text-2xl md:text-4xl aq-ink">
-              Per-Night Direct Estate Rates — From $4,200 / Night
+              Per-Night Direct Estate Rates — From $5,800 / Night
             </h3>
             <p className="text-sm aq-muted leading-relaxed">
               Reserve directly through Aquia.ai with zero OTA commission markups — transparent per-night rates from January 2, 2027 through January 2029 (+13% GenST &amp; +10% Service Charge, $0 cleaning fee).

@@ -23,7 +23,7 @@ export default function SevenBedroomPage() {
       heroImage={SITE.photos.primarySuite}
       ctaCheckIn="2027-02-01"
       ctaCheckOut="2027-02-06"
-      ctaLabel="Book Peak Winter 2027 Direct (From $5,100/nt — Save up to 20% Direct)"
+      ctaLabel="Book High Winter 2027 Direct (From $7,500/nt — Save up to 20% Direct)"
       faqs={[
         { q: "What is the exact bedroom and bed configuration at AQUIA?", a: "AQUIA features 7 bedrooms and 9.5 bathrooms for up to 13 guests: 6 Super-King en-suite bedrooms plus 1 private single bedroom ideal for a solo guest, teen, nanny, or private assistant." },
         { q: "Are pets allowed at AQUIA Anguilla?", a: "Pets are welcome with prior approval (guests must arrange Anguilla Department of Agriculture pet import permits ahead of arrival)." },

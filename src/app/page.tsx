@@ -395,7 +395,7 @@ export default function HomePage() {
           style={{ backgroundColor: "var(--aq-nav-bg)" }}
         >
           <div>
-            <p className="font-serif text-base aq-ink leading-none">From $4,200 / night</p>
+            <p className="font-serif text-base aq-ink leading-none">From $5,800 / night</p>
             <p className="font-mono text-[9px] uppercase tracking-[0.16em] aq-accent mt-1">
               Save up to 20% Direct
             </p>

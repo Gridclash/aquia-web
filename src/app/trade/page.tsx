@@ -52,18 +52,18 @@ export default function TradePage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
             <div className="rounded-xl bg-[#0B0D10]/80 border border-[#D4B475]/40 p-4">
               <div className="text-xs uppercase tracking-widest text-[#D4B475]">Early Jan Soft Opening (Jan 5–14)</div>
-              <div className="text-2xl font-serif text-white mt-1">$4,200 <span className="text-xs text-[#A6A095]">/ nt Net (4n min)</span></div>
-              <div className="text-xs text-[#D4B475] font-semibold mt-1">All-In Direct: $5,166/nt (+23%)</div>
+              <div className="text-2xl font-serif text-white mt-1">$5,800 <span className="text-xs text-[#A6A095]">/ nt Net (4n min)</span></div>
+              <div className="text-xs text-[#D4B475] font-semibold mt-1">All-In Direct: $7,134/nt (+23%)</div>
             </div>
             <div className="rounded-xl bg-[#0B0D10]/80 border border-[#D4B475]/40 p-4">
               <div className="text-xs uppercase tracking-widest text-[#D4B475]">High Winter (2027 &amp; 2028)</div>
-              <div className="text-2xl font-serif text-white mt-1">$5,600 <span className="text-xs text-[#A6A095]">/ nt Net (4n–5n min)</span></div>
-              <div className="text-xs text-[#D4B475] font-semibold mt-1">All-In Direct: $6,888/nt (+23%)</div>
+              <div className="text-2xl font-serif text-white mt-1">$8,500 <span className="text-xs text-[#A6A095]">/ nt Net (4n–5n min)</span></div>
+              <div className="text-xs text-[#D4B475] font-semibold mt-1">All-In Direct: $10,455/nt (+23%)</div>
             </div>
             <div className="rounded-xl bg-[#0B0D10]/80 border border-[#D4B475]/40 p-4">
               <div className="text-xs uppercase tracking-widest text-[#D4B475]">Festive (Dec 18 – Jan 4)</div>
-              <div className="text-2xl font-serif text-white mt-1">$18,500 <span className="text-xs text-[#A6A095]">/ nt Net (7n min)</span></div>
-              <div className="text-xs text-[#D4B475] font-semibold mt-1">All-In Direct: $22,755/nt (+23%)</div>
+              <div className="text-2xl font-serif text-white mt-1">$22,000 <span className="text-xs text-[#A6A095]">/ nt Net (7n min)</span></div>
+              <div className="text-xs text-[#D4B475] font-semibold mt-1">All-In Direct: $27,060/nt (+23%)</div>
             </div>
           </div>
           <div className="mt-5 rounded-xl border border-[#D4B475]/40 bg-[#0B0D10]/90 p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">

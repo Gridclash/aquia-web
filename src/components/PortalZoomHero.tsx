@@ -319,7 +319,7 @@ export default function PortalZoomHero({ onOpenConcierge }: PortalZoomHeroProps)
                 {SITE.directSavingsHeadline}
               </p>
               <p className="mt-1.5 text-sm sm:text-base text-white/90">
-                7 Bedrooms · 9.5 Bathrooms · 2 Private Pools, Spa &amp; Hot Tub · From $4,200 / night
+                7 Bedrooms · 9.5 Bathrooms · 2 Private Pools, Spa &amp; Hot Tub · From $5,800 / night
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
