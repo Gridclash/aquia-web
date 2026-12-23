@@ -3,16 +3,16 @@
 @tailwind utilities;
 
 :root {
-  --aq-bg: #f5f2eb;
-  --aq-surface: #eae4d8;
-  --aq-surface-elevated: #fbf9f4;
-  --aq-ink: #141517;
-  --aq-muted: #525760;
-  --aq-silver: #9aa2aa;
-  --aq-accent: #9c7a3c;
+  --aq-bg: #efece6;
+  --aq-surface: #e5e0d7;
+  --aq-surface-elevated: #f7f5f0;
+  --aq-ink: #1f1e1b;
+  --aq-muted: #655f56;
+  --aq-silver: #9a9389;
+  --aq-accent: #95743a;
   --aq-accent-bright: #b89658;
-  --aq-border: rgba(20, 21, 23, 0.13);
-  --aq-nav-bg: rgba(245, 242, 235, 0.88);
+  --aq-border: rgba(31, 30, 27, 0.12);
+  --aq-nav-bg: rgba(239, 236, 230, 0.92);
 }
 
 html[data-theme="obsidian"] {
@@ -106,22 +106,31 @@ html[data-theme="obsidian"] {
 
 .aq-scroll {
   scrollbar-width: thin;
-  scrollbar-color: rgba(201, 169, 110, 0.45) rgba(255, 255, 255, 0.04);
+  scrollbar-color: rgba(149, 116, 58, 0.45) rgba(31, 30, 27, 0.06);
 }
 .aq-scroll::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 .aq-scroll::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(31, 30, 27, 0.06);
   border-radius: 9999px;
 }
 .aq-scroll::-webkit-scrollbar-thumb {
-  background: rgba(201, 169, 110, 0.45);
+  background: rgba(149, 116, 58, 0.45);
   border-radius: 9999px;
 }
 .aq-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(222, 194, 142, 0.75);
+  background: rgba(149, 116, 58, 0.72);
+}
+html[data-theme="obsidian"] .aq-scroll {
+  scrollbar-color: rgba(201, 169, 110, 0.45) rgba(255, 255, 255, 0.04);
+}
+html[data-theme="obsidian"] .aq-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+}
+html[data-theme="obsidian"] .aq-scroll::-webkit-scrollbar-thumb {
+  background: rgba(201, 169, 110, 0.45);
 }
 
 @media (prefers-reduced-motion: reduce) {

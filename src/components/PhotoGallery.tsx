@@ -53,8 +53,8 @@ export default function PhotoGallery() {
             onClick={() => setTab(t)}
             className={`rounded-full px-4 py-2 text-xs uppercase tracking-[0.16em] transition ${
               tab === t
-                ? "bg-champagne-400 text-obsidian-950 font-semibold"
-                : "border border-white/15 text-ivory/70 hover:border-champagne-400/50 hover:text-ivory"
+                ? "bg-[#C9A96E] text-[#090A0C] font-semibold"
+                : "border aq-border aq-muted hover:border-[#C9A96E] hover:aq-ink"
             }`}
           >
             {t}
@@ -68,7 +68,7 @@ export default function PhotoGallery() {
             key={p.index}
             type="button"
             onClick={() => setLightboxIdx(idx)}
-            className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-white/10 bg-obsidian-900 text-left focus:outline-none focus:ring-2 focus:ring-champagne-400"
+            className="group relative aspect-[4/3] overflow-hidden rounded-xl border aq-border aq-surface text-left focus:outline-none focus:ring-2 focus:ring-[#C9A96E]"
           >
             <img
               src={p.url}
@@ -76,7 +76,7 @@ export default function PhotoGallery() {
               loading="lazy"
               className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#07080a]/92 via-[#07080a]/30 to-transparent opacity-90 group-hover:opacity-100 transition" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent opacity-95 group-hover:opacity-100 transition" />
             <div className="absolute bottom-0 left-0 right-0 p-4">
               <p className="text-[10px] uppercase tracking-[0.2em] text-champagne-300 drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
                 {p.category}
