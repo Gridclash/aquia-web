@@ -164,6 +164,14 @@ html[data-theme="obsidian"] .aq-scroll::-webkit-scrollbar-thumb {
   background: rgba(201, 169, 110, 0.45);
 }
 
+.aq-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.aq-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

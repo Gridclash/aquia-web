@@ -8,6 +8,7 @@ import {
   type CompoundLevel,
   type Scene360,
 } from "@/config/compoundAssets";
+import TiltPanImage from "@/components/TiltPanImage";
 
 function buildProcedural360DataUrl(): string {
   if (typeof document === "undefined") return "";
@@ -98,21 +99,61 @@ function Panorama360Modal({
   );
 }
 
+type FlatSlide = {
+  slideKey: string;
+  level: CompoundLevel;
+  photoIdxInLevel: number;
+  totalInLevel: number;
+  url: string;
+  caption: string;
+};
+
 export default function ElevationExplorer() {
   const [buildingTab, setBuildingTab] = useState<"main-residence" | "wellness-pavilion">(
     "main-residence"
   );
-  const [activeId, setActiveId] = useState<string>("main-l2");
-  const [photoIdx, setPhotoIdx] = useState<number>(0);
-  const [dragOffset, setDragOffset] = useState<number>(0);
-  const [isDragging, setIsDragging] = useState<boolean>(false);
   const [preview360, setPreview360] = useState(false);
   const [lightboxLevel, setLightboxLevel] = useState<CompoundLevel | null>(null);
   const [activeScene, setActiveScene] = useState<Scene360 | null>(null);
 
-  const touchStartX = useRef<number>(0);
-  const touchStartY = useRef<number>(0);
-  const swipeLocked = useRef<"horizontal" | "vertical" | null>(null);
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const levelTabsRef = useRef<HTMLDivElement | null>(null);
+  const programmaticTimerRef = useRef<number | null>(null);
+  const isProgrammaticRef = useRef(false);
+
+  const buildingLevels = useMemo(
+    () => COMPOUND_LEVELS.filter((l) => l.buildingId === buildingTab),
+    [buildingTab]
+  );
+
+  // Flatten all levels & photos in the active building into one continuous native swipe track
+  const flatSlides = useMemo<FlatSlide[]>(() => {
+    const out: FlatSlide[] = [];
+    for (const lvl of buildingLevels) {
+      const gal = lvl.gallery?.length
+        ? lvl.gallery
+        : [{ url: lvl.image, caption: lvl.title }];
+      gal.forEach((item, idx) => {
+        out.push({
+          slideKey: `${lvl.id}-${idx}-${item.url}`,
+          level: lvl,
+          photoIdxInLevel: idx,
+          totalInLevel: gal.length,
+          url: item.url,
+          caption: item.caption,
+        });
+      });
+    }
+    return out;
+  }, [buildingLevels]);
+
+  // Default to L2 Infinity Pool & Great Room on Main Residence
+  const initialSlideIdx = useMemo(() => {
+    const l2Idx = flatSlides.findIndex((s) => s.level.id === "main-l2");
+    return l2Idx >= 0 ? l2Idx : 0;
+  }, [flatSlides]);
+
+  const [slideIdx, setSlideIdx] = useState<number>(initialSlideIdx);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -120,17 +161,76 @@ export default function ElevationExplorer() {
     if (params.get("preview360") === "true") setPreview360(true);
   }, []);
 
-  const buildingLevels = useMemo(
-    () => COMPOUND_LEVELS.filter((l) => l.buildingId === buildingTab),
-    [buildingTab]
-  );
+  const scrollToSlide = useCallback((idx: number, smooth: boolean) => {
+    const el = trackRef.current;
+    const clamped = Math.max(0, Math.min(idx, flatSlides.length - 1));
+    setSlideIdx(clamped);
+    if (!el) return;
+    const w = el.clientWidth;
+    if (w <= 0) return;
 
-  const activeLevelIdx = useMemo(() => {
-    const idx = buildingLevels.findIndex((l) => l.id === activeId);
-    return idx >= 0 ? idx : 0;
-  }, [activeId, buildingLevels]);
+    isProgrammaticRef.current = true;
+    if (programmaticTimerRef.current) {
+      window.clearTimeout(programmaticTimerRef.current);
+    }
+    el.scrollTo({
+      left: clamped * w,
+      behavior: smooth ? "smooth" : "auto",
+    });
+    programmaticTimerRef.current = window.setTimeout(() => {
+      isProgrammaticRef.current = false;
+    }, smooth ? 420 : 80);
+  }, [flatSlides.length]);
 
-  const activeLevel = buildingLevels[activeLevelIdx] || buildingLevels[0];
+  // Position track accurately on mount and whenever building tab changes
+  useEffect(() => {
+    const target = buildingTab === "main-residence" ? initialSlideIdx : 0;
+    setSlideIdx(target);
+    const id = window.requestAnimationFrame(() => {
+      const el = trackRef.current;
+      if (!el) return;
+      isProgrammaticRef.current = true;
+      el.scrollTo({ left: target * el.clientWidth, behavior: "auto" });
+      window.setTimeout(() => {
+        isProgrammaticRef.current = false;
+      }, 80);
+    });
+    return () => window.cancelAnimationFrame(id);
+  }, [buildingTab, initialSlideIdx]);
+
+  // Keep slide aligned on viewport resize/orientation change
+  useEffect(() => {
+    const onResize = () => {
+      const el = trackRef.current;
+      if (!el) return;
+      el.scrollTo({ left: slideIdx * el.clientWidth, behavior: "auto" });
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [slideIdx]);
+
+  const handleTrackScroll = useCallback(() => {
+    if (isProgrammaticRef.current) return;
+    const el = trackRef.current;
+    if (!el || el.clientWidth <= 0) return;
+    const nextIdx = Math.round(el.scrollLeft / el.clientWidth);
+    const clamped = Math.max(0, Math.min(nextIdx, flatSlides.length - 1));
+    setSlideIdx((prev) => (prev === clamped ? prev : clamped));
+  }, [flatSlides.length]);
+
+  const safeSlideIdx = Math.max(0, Math.min(slideIdx, flatSlides.length - 1));
+  const currentSlide = flatSlides[safeSlideIdx] || flatSlides[0];
+  const activeLevel = currentSlide.level;
+
+  // Keep active level tab pill centered in the horizontal level tab strip on mobile
+  useEffect(() => {
+    const strip = levelTabsRef.current;
+    if (!strip) return;
+    const btn = strip.querySelector(`[data-level-id="${activeLevel.id}"]`) as HTMLElement | null;
+    if (!btn) return;
+    const targetLeft = btn.offsetLeft - strip.clientWidth / 2 + btn.clientWidth / 2;
+    strip.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+  }, [activeLevel.id]);
 
   const activeGallery = useMemo(
     () =>
@@ -140,8 +240,10 @@ export default function ElevationExplorer() {
     [activeLevel]
   );
 
-  const safePhotoIdx = Math.min(photoIdx, activeGallery.length - 1);
-  const currentPhoto = activeGallery[safePhotoIdx] || activeGallery[0];
+  const levelStartIdx = useMemo(
+    () => flatSlides.findIndex((s) => s.level.id === activeLevel.id),
+    [flatSlides, activeLevel.id]
+  );
 
   const activeBuilding = useMemo(
     () => COMPOUND_BUILDINGS.find((b) => b.id === activeLevel.buildingId) || COMPOUND_BUILDINGS[0],
@@ -165,76 +267,23 @@ export default function ElevationExplorer() {
   }, [activeLevel, preview360]);
 
   const handleBuildingSwitch = (id: "main-residence" | "wellness-pavilion") => {
+    if (id === buildingTab) return;
     setBuildingTab(id);
-    const first = COMPOUND_LEVELS.find((l) => l.buildingId === id);
-    if (first) setActiveId(first.id);
-    setPhotoIdx(0);
   };
 
   const handleLevelSwitch = (levelId: string) => {
-    setActiveId(levelId);
-    setPhotoIdx(0);
+    const idx = flatSlides.findIndex((s) => s.level.id === levelId);
+    if (idx >= 0) scrollToSlide(idx, true);
   };
 
-  // Flick next: advances through current level's images, then flows seamlessly to the next level in the building
-  const goNext = useCallback(() => {
-    if (safePhotoIdx < activeGallery.length - 1) {
-      setPhotoIdx(safePhotoIdx + 1);
-    } else {
-      const nextLevelIdx = (activeLevelIdx + 1) % buildingLevels.length;
-      setActiveId(buildingLevels[nextLevelIdx].id);
-      setPhotoIdx(0);
-    }
-  }, [safePhotoIdx, activeGallery.length, activeLevelIdx, buildingLevels]);
-
-  // Flick previous: steps back through current level's images, then flows seamlessly to previous level's last image
-  const goPrev = useCallback(() => {
-    if (safePhotoIdx > 0) {
-      setPhotoIdx(safePhotoIdx - 1);
-    } else {
-      const prevLevelIdx = (activeLevelIdx - 1 + buildingLevels.length) % buildingLevels.length;
-      const prevLvl = buildingLevels[prevLevelIdx];
-      setActiveId(prevLvl.id);
-      setPhotoIdx(Math.max(0, (prevLvl.gallery?.length || 1) - 1));
-    }
-  }, [safePhotoIdx, activeLevelIdx, buildingLevels]);
-
-  const onTouchStart = (e: React.TouchEvent) => {
-    if (e.touches.length !== 1) return;
-    touchStartX.current = e.touches[0].clientX;
-    touchStartY.current = e.touches[0].clientY;
-    swipeLocked.current = null;
-    setIsDragging(true);
-    setDragOffset(0);
+  const goNext = () => {
+    const next = (safeSlideIdx + 1) % flatSlides.length;
+    scrollToSlide(next, true);
   };
 
-  const onTouchMove = (e: React.TouchEvent) => {
-    if (!isDragging || e.touches.length !== 1) return;
-    const dx = e.touches[0].clientX - touchStartX.current;
-    const dy = e.touches[0].clientY - touchStartY.current;
-    if (swipeLocked.current === null) {
-      if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.15) {
-        swipeLocked.current = "horizontal";
-      } else if (Math.abs(dy) > 10) {
-        swipeLocked.current = "vertical";
-      }
-    }
-    if (swipeLocked.current === "horizontal") {
-      setDragOffset(Math.max(-130, Math.min(130, dx)));
-    }
-  };
-
-  const onTouchEnd = () => {
-    if (swipeLocked.current === "horizontal") {
-      if (dragOffset < -42) {
-        goNext();
-      } else if (dragOffset > 42) {
-        goPrev();
-      }
-    }
-    setIsDragging(false);
-    setDragOffset(0);
-    swipeLocked.current = null;
+  const goPrev = () => {
+    const prev = (safeSlideIdx - 1 + flatSlides.length) % flatSlides.length;
+    scrollToSlide(prev, true);
   };
 
   return (
@@ -255,42 +304,46 @@ export default function ElevationExplorer() {
 
         {/* Simple Two-Building Toggle */}
         <div className="mt-8 flex justify-center">
-          <div className="inline-flex rounded-full border aq-border p-1 aq-elevated">
+          <div className="inline-flex max-w-full rounded-full border aq-border p-1 aq-elevated">
             <button
               type="button"
               onClick={() => handleBuildingSwitch("main-residence")}
-              className={`rounded-full px-4 sm:px-5 py-2.5 text-[11px] sm:text-xs uppercase tracking-[0.14em] transition ${
+              className={`rounded-full px-3.5 sm:px-5 py-2.5 text-[10px] sm:text-xs uppercase tracking-[0.12em] sm:tracking-[0.14em] transition ${
                 buildingTab === "main-residence"
                   ? "bg-[#C9A96E] text-[#090A0C] font-semibold"
                   : "aq-muted hover:aq-ink"
               }`}
             >
-              Main Residence (4 Levels)
+              Main Residence (4)
             </button>
             <button
               type="button"
               onClick={() => handleBuildingSwitch("wellness-pavilion")}
-              className={`rounded-full px-4 sm:px-5 py-2.5 text-[11px] sm:text-xs uppercase tracking-[0.14em] transition ${
+              className={`rounded-full px-3.5 sm:px-5 py-2.5 text-[10px] sm:text-xs uppercase tracking-[0.12em] sm:tracking-[0.14em] transition ${
                 buildingTab === "wellness-pavilion"
                   ? "bg-[#C9A96E] text-[#090A0C] font-semibold"
                   : "aq-muted hover:aq-ink"
               }`}
             >
-              Wellness Pavilion (2 Levels)
+              Wellness Pavilion (2)
             </button>
           </div>
         </div>
 
         {/* Clean Level Tabs (Mobile-Friendly Horizontal Scroll) */}
-        <div className="mt-5 flex gap-2 overflow-x-auto pb-2 justify-start sm:justify-center">
+        <div
+          ref={levelTabsRef}
+          className="mt-5 flex gap-2 overflow-x-auto pb-1 aq-no-scrollbar justify-start sm:justify-center"
+        >
           {buildingLevels.map((lvl) => (
             <button
               key={lvl.id}
+              data-level-id={lvl.id}
               type="button"
               onClick={() => handleLevelSwitch(lvl.id)}
               className={`shrink-0 rounded-full border px-4 py-2 text-xs tracking-wide transition ${
                 activeLevel.id === lvl.id
-                  ? "border-[#C9A96E] bg-[#C9A96E]/18 aq-ink font-medium"
+                  ? "border-[#C9A96E] bg-[#C9A96E]/20 aq-ink font-medium"
                   : "aq-border aq-muted hover:border-[#C9A96E]/50"
               }`}
             >
@@ -299,35 +352,54 @@ export default function ElevationExplorer() {
           ))}
         </div>
 
-        {/* Interactive Swipeable Multi-Photo Showcase Card */}
+        {/* Interactive Native-Swipe + Gyroscope Tilt-to-Pan Showcase Card */}
         <div className="mt-6 overflow-hidden rounded-3xl border aq-border aq-elevated">
-          <div className="grid lg:grid-cols-12">
-            {/* Swipeable Image Stage */}
-            <div
-              className="relative aspect-[4/5] sm:aspect-auto sm:h-[440px] lg:h-full lg:min-h-[480px] lg:col-span-7 overflow-hidden bg-[#141413] select-none touch-pan-y"
-              onTouchStart={onTouchStart}
-              onTouchMove={onTouchMove}
-              onTouchEnd={onTouchEnd}
-              onTouchCancel={onTouchEnd}
-            >
-              <img
-                key={currentPhoto.url}
-                src={currentPhoto.url}
-                alt={currentPhoto.caption}
-                draggable={false}
-                className="h-full w-full object-cover will-change-transform"
-                style={{
-                  transform: `translate3d(${dragOffset}px, 0, 0)`,
-                  transition: isDragging ? "none" : "transform 280ms cubic-bezier(0.22, 1, 0.36, 1)",
-                }}
-              />
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+            {/* Native Horizontal Scroll-Snap Stage (Swipe left/right to flick photos & areas; tilt phone to pan full width) */}
+            <div className="relative min-w-0 w-full aspect-[4/5] sm:aspect-auto sm:h-[440px] lg:h-full lg:min-h-[480px] lg:col-span-7 overflow-hidden bg-[#141413]">
+              <div
+                ref={trackRef}
+                onScroll={handleTrackScroll}
+                className="flex h-full w-full overflow-x-auto snap-x snap-mandatory aq-no-scrollbar"
+                style={{ WebkitOverflowScrolling: "touch" }}
+              >
+                {flatSlides.map((slide, idx) => {
+                  const isNear = Math.abs(idx - safeSlideIdx) <= 1;
+                  return (
+                    <div
+                      key={slide.slideKey}
+                      className="relative h-full w-full shrink-0 snap-center snap-always overflow-hidden"
+                    >
+                      {isNear ? (
+                        <TiltPanImage
+                          src={slide.url}
+                          alt={slide.caption}
+                          overscan={1.55}
+                          disableTouchPan
+                          hideIndicator
+                          badgePosition="top-left"
+                          className="h-full w-full"
+                        />
+                      ) : (
+                        <img
+                          src={slide.url}
+                          alt={slide.caption}
+                          loading="lazy"
+                          draggable={false}
+                          className="h-full w-full object-cover object-center"
+                        />
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
 
               {/* Subtle Bottom Caption Vignette */}
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/80 via-black/35 to-transparent" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-36 bg-gradient-to-t from-black/80 via-black/35 to-transparent" />
 
               {/* Top-Right Photo Counter Pill */}
-              <div className="pointer-events-none absolute right-4 top-4 rounded-full bg-black/55 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#F3EFE6] backdrop-blur-md border border-white/15">
-                {safePhotoIdx + 1} / {activeGallery.length}
+              <div className="pointer-events-none absolute right-4 top-4 z-20 rounded-full border border-white/15 bg-black/55 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#F3EFE6] backdrop-blur-md">
+                {currentSlide.photoIdxInLevel + 1} / {currentSlide.totalInLevel}
               </div>
 
               {/* Left / Right Flick Arrows */}
@@ -335,7 +407,7 @@ export default function ElevationExplorer() {
                 type="button"
                 aria-label="Previous area photo"
                 onClick={goPrev}
-                className="absolute left-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/45 text-lg text-[#F3EFE6] backdrop-blur-md transition hover:border-[#C9A96E] hover:bg-black/70"
+                className="absolute left-3 top-1/2 z-20 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-black/45 text-xl text-[#F3EFE6] backdrop-blur-md transition hover:border-[#C9A96E] hover:bg-black/70"
               >
                 ‹
               </button>
@@ -343,36 +415,34 @@ export default function ElevationExplorer() {
                 type="button"
                 aria-label="Next area photo"
                 onClick={goNext}
-                className="absolute right-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/45 text-lg text-[#F3EFE6] backdrop-blur-md transition hover:border-[#C9A96E] hover:bg-black/70"
+                className="absolute right-3 top-1/2 z-20 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-black/45 text-xl text-[#F3EFE6] backdrop-blur-md transition hover:border-[#C9A96E] hover:bg-black/70"
               >
                 ›
               </button>
 
               {/* Bottom Caption + Swipe Dots */}
-              <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 flex flex-col gap-3">
-                <div className="flex items-end justify-between gap-3">
-                  <div>
-                    <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#DEC28E]">
-                      {activeLevel.shortLabel} · Swipe left or right
-                    </p>
-                    <p className="font-serif text-lg sm:text-xl text-[#F3EFE6] leading-snug drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
-                      {currentPhoto.caption}
-                    </p>
-                  </div>
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-col gap-2.5 p-4 sm:p-5">
+                <div>
+                  <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#DEC28E]">
+                    {activeLevel.shortLabel} · Swipe to flick · Tilt to pan
+                  </p>
+                  <p className="font-serif text-lg sm:text-xl text-[#F3EFE6] leading-snug drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
+                    {currentSlide.caption}
+                  </p>
                 </div>
 
-                {/* Clickable Dot Indicators */}
-                <div className="flex items-center gap-1.5">
+                {/* Clickable Dot Indicators for Current Level */}
+                <div className="pointer-events-auto flex items-center gap-1.5">
                   {activeGallery.map((item, idx) => (
                     <button
                       key={item.url}
                       type="button"
                       aria-label={`View ${item.caption}`}
-                      onClick={() => setPhotoIdx(idx)}
+                      onClick={() => scrollToSlide(levelStartIdx + idx, true)}
                       className={`h-1.5 rounded-full transition-all ${
-                        idx === safePhotoIdx
+                        idx === currentSlide.photoIdxInLevel
                           ? "w-7 bg-[#DEC28E]"
-                          : "w-2 bg-white/40 hover:bg-white/70"
+                          : "w-2 bg-white/45 hover:bg-white/75"
                       }`}
                     />
                   ))}
@@ -381,7 +451,7 @@ export default function ElevationExplorer() {
             </div>
 
             {/* Right-Side Editorial Details + Mini Thumbnail Strip */}
-            <div className="lg:col-span-5 p-6 sm:p-9 flex flex-col justify-center space-y-5">
+            <div className="min-w-0 w-full lg:col-span-5 p-6 sm:p-9 flex flex-col justify-center space-y-5">
               <p className="font-mono text-[10px] uppercase tracking-[0.22em] aq-accent">
                 {activeBuilding.name} · {activeLevel.elevationLabel}
               </p>
@@ -403,14 +473,14 @@ export default function ElevationExplorer() {
                 <p className="font-mono text-[9px] uppercase tracking-[0.2em] aq-muted mb-2">
                   Areas on this level ({activeGallery.length} photos)
                 </p>
-                <div className="flex gap-2 overflow-x-auto pb-1">
+                <div className="flex gap-2 overflow-x-auto pb-1 aq-no-scrollbar">
                   {activeGallery.map((item, idx) => (
                     <button
                       key={item.url}
                       type="button"
-                      onClick={() => setPhotoIdx(idx)}
+                      onClick={() => scrollToSlide(levelStartIdx + idx, true)}
                       className={`relative h-14 w-20 shrink-0 overflow-hidden rounded-lg border transition ${
-                        idx === safePhotoIdx
+                        idx === currentSlide.photoIdxInLevel
                           ? "border-[#C9A96E] ring-2 ring-[#C9A96E]/50"
                           : "aq-border opacity-70 hover:opacity-100"
                       }`}

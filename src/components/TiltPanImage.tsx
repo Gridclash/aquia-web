@@ -64,6 +64,12 @@ export interface TiltPanImageProps {
   overscan?: number;
   /** Optional subtle caption or overlay rendered inside the frame */
   children?: React.ReactNode;
+  /** Disable horizontal finger-drag panning (use inside horizontal swipe carousels so swipe flicks slides while gyroscope tilt still pans) */
+  disableTouchPan?: boolean;
+  /** Hide the bottom 1px hairline pan indicator (e.g. when carousel dots occupy the bottom edge) */
+  hideIndicator?: boolean;
+  /** Placement of the iOS gyro permission badge (default "bottom", or "top-left" when bottom captions are present) */
+  badgePosition?: "bottom" | "top-left";
 }
 
 export default function TiltPanImage({
@@ -73,6 +79,9 @@ export default function TiltPanImage({
   imgClassName = "",
   overscan = 1.52,
   children,
+  disableTouchPan = false,
+  hideIndicator = false,
+  badgePosition = "bottom",
 }: TiltPanImageProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
@@ -353,11 +362,11 @@ export default function TiltPanImage({
     <div
       ref={containerRef}
       data-tilt-pan="true"
-      onTouchStart={handleTouchStart}
-      onTouchMove={handleTouchMove}
-      onTouchEnd={handleTouchEnd}
-      onTouchCancel={handleTouchEnd}
-      className={`relative overflow-hidden select-none touch-pan-y ${className}`}
+      onTouchStart={disableTouchPan ? undefined : handleTouchStart}
+      onTouchMove={disableTouchPan ? undefined : handleTouchMove}
+      onTouchEnd={disableTouchPan ? undefined : handleTouchEnd}
+      onTouchCancel={disableTouchPan ? undefined : handleTouchEnd}
+      className={`relative overflow-hidden select-none ${disableTouchPan ? "" : "touch-pan-y"} ${className}`}
     >
       {isMobilePortrait && !isReducedMotion ? (
         <div
@@ -404,7 +413,7 @@ export default function TiltPanImage({
       )}
 
       {/* Minimal 1px architectural hairline pan-position indicator (mobile portrait only) */}
-      {isMobilePortrait && !isReducedMotion && (
+      {isMobilePortrait && !isReducedMotion && !hideIndicator && (
         <div
           aria-hidden="true"
           className="pointer-events-none absolute bottom-3 left-1/2 z-20 -translate-x-1/2 flex items-center justify-center"
@@ -419,12 +428,16 @@ export default function TiltPanImage({
         </div>
       )}
 
-      {/* iOS Safari Permission Pill Badge (centered & gold-highlighted so it's unmistakable on first visit) */}
+      {/* iOS Safari Permission Pill Badge */}
       {showIosBadge && (
         <button
           type="button"
           onClick={() => void requestGlobalGyroPermission()}
-          className="absolute bottom-7 left-1/2 -translate-x-1/2 z-30 inline-flex items-center gap-2 rounded-full border border-[#dec28e] bg-[#090a0c]/85 px-4 py-2 text-[10px] uppercase tracking-[0.22em] text-[#f3efe6] shadow-lg backdrop-blur-md transition-colors hover:bg-[#c9a96e] hover:text-[#090a0c]"
+          className={
+            badgePosition === "top-left"
+              ? "absolute left-3.5 top-3.5 z-30 inline-flex items-center gap-1.5 rounded-full border border-[#dec28e]/80 bg-[#090a0c]/75 px-3 py-1.5 text-[9px] uppercase tracking-[0.18em] text-[#f3efe6] shadow-md backdrop-blur-md transition-colors hover:bg-[#c9a96e] hover:text-[#090a0c]"
+              : "absolute bottom-7 left-1/2 -translate-x-1/2 z-30 inline-flex items-center gap-2 rounded-full border border-[#dec28e] bg-[#090a0c]/85 px-4 py-2 text-[10px] uppercase tracking-[0.22em] text-[#f3efe6] shadow-lg backdrop-blur-md transition-colors hover:bg-[#c9a96e] hover:text-[#090a0c]"
+          }
         >
           <svg
             width="14"
