@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import photosData from "@/data/photos.json";
 import AquiaConciergeWidget from "@/components/AquiaConciergeWidget";
+import AnalyticsTracker from "@/components/AnalyticsTracker";
 
 const HERO_IMAGE = "/og/default.png";
 
@@ -190,6 +191,7 @@ export default function RootLayout({
       <body className="aq-bg aq-ink font-sans antialiased selection:bg-[#C9A96E]/30">
         {children}
         <AquiaConciergeWidget />
+        <AnalyticsTracker />
       </body>
     </html>
   );
