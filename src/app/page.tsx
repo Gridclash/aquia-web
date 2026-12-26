@@ -68,12 +68,12 @@ const DINING = [
   },
   {
     name: "Poolside Breakfast Terrace",
-    desc: "Complimentary daily breakfast served steps from the heated infinity pool.",
+    desc: "Complimentary daily continental breakfast (fresh croissants, pastries & coffee) served steps from the heated infinity pool.",
     image: p(6),
   },
   {
     name: "Ocean-View Guest Kitchen & Bar",
-    desc: "Guest-ready oceanfront kitchen & espresso bar — backed by a separate back-of-house commercial-grade chef's kitchen.",
+    desc: "Guest-ready oceanfront kitchen & bar — backed by a separate commercial chef's kitchen with a year-round in-house chef (pay-per-order room service, house & kids menu, and drinks via in-room tablets or staff) plus a fine-dining gastronomic chef on request.",
     image: p(7),
   },
 ];

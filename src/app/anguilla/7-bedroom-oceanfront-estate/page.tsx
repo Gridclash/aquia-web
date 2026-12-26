@@ -45,7 +45,7 @@ export default function SevenBedroomPage() {
         </div>
         <div className="rounded-xl bg-[#131720] border border-[#D4B475]/30 p-5 md:col-span-2">
           <h2 className="font-serif text-xl text-[#D4B475] mb-2">5-Star Smart-Estate Technology &amp; Coastal Experiences</h2>
-          <p>Dedicated custom smart tablet in every room (lighting, AC, shades, audio &amp; one-tap room service/concierge ordering), 14 Sonos multi-room sound zones (Spotify &amp; Apple Music), 360&deg; panoramic West End / Anguilla Arch views, state-of-the-art gourmet appliances, Japanese smart bidet toilets (washlets), resort-caliber luxury bedding &amp; fine linens, complimentary daily breakfast, 5-star concierge, Private Chef on request, and direct coastal snorkeling &amp; fishing plus private boat charters.</p>
+          <p>Dedicated custom smart tablet in every room (lighting, AC, shades, audio &amp; one-tap pay-per-order room service, house/kids menu &amp; drinks from our year-round in-house chef), 14 Sonos multi-room sound zones (Spotify &amp; Apple Music), 360&deg; panoramic West End / Anguilla Arch views, state-of-the-art gourmet appliances, Japanese smart bidet toilets (washlets), resort-caliber luxury bedding &amp; fine linens, complimentary daily continental breakfast, 5-star concierge, fine-dining gastronomic chef on request, and direct coastal snorkeling &amp; fishing plus private boat charters.</p>
         </div>
       </div>
     </EditorialLayout>

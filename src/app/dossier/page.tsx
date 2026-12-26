@@ -179,8 +179,9 @@ export default function EstateDossierPage() {
               <li>— Couples massage suite, Technogym fitness studio &amp; Pilates reformer</li>
               <li>— Private tiered home cinema, full arcade room, bar &amp; pool table</li>
               <li>— 4 dining venues including 14-seat oceanfront gazebo, 4th-floor rooftop deck &amp; ocean-view guest kitchen (plus separate back-of-house commercial-grade chef&apos;s kitchen)</li>
-              <li>— Daily housekeeping, complimentary daily breakfast &amp; dedicated concierge</li>
-              <li>— Private chef, SXM boat charter &amp; AXA FBO aviation transfers on request</li>
+              <li>— Daily housekeeping, complimentary daily continental breakfast &amp; dedicated concierge</li>
+              <li>— Year-round in-house chef (pay-per-order house menu, room service, kids menu &amp; drinks via in-room tablets or staff) + fine-dining gastronomic chef on request</li>
+              <li>— Pets allowed on request · SXM boat charter &amp; AXA FBO aviation transfers on request</li>
             </ul>
           </div>
         </section>
@@ -230,7 +231,7 @@ export default function EstateDossierPage() {
             </table>
           </div>
           <p className="font-mono text-[10px] text-[#525760]">
-            Year 2 (Jan 5, 2028 – Jan 4, 2029) follows identical seasonal per-night rates ($5,800 Low · $6,500 Spring/Summer · $8,500 High Winter · $9,200 Presidents&apos; Day/Easter · $10,500 Thanksgiving · $22,000 Festive). Private chef &amp; in-villa room service available always · $0 cleaning fee · $3,000 refundable damage hold authorized 3 days pre-checkout.
+            Year 2 (Jan 5, 2028 – Jan 4, 2029) follows identical seasonal per-night rates ($5,800 Low · $6,500 Spring/Summer · $8,500 High Winter · $9,200 Presidents&apos; Day/Easter · $10,500 Thanksgiving · $22,000 Festive). Complimentary daily continental breakfast · Year-round in-house chef (pay-per-order room service, house &amp; kids menu via tablets) + fine-dining chef on request · $0 cleaning fee · $3,000 refundable damage hold authorized 3 days pre-checkout.
           </p>
         </section>
         )}
