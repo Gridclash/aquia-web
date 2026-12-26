@@ -393,6 +393,12 @@ export default function HomePage() {
             <Link href="/welcome" className="hover:aq-accent">
               Compendium
             </Link>
+            <Link href="/terms" className="hover:aq-accent">
+              Terms
+            </Link>
+            <Link href="/privacy" className="hover:aq-accent">
+              Privacy
+            </Link>
             {!advisorMode && (
               <>
                 <Link href="/trade" className="hover:aq-accent">

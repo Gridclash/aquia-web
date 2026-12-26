@@ -15,20 +15,12 @@
   "syncedAt": "2026-12-23T12:32:08Z",
   "blocks": [
     {
-      "id": 1,
-      "startDate": "2027-01-02",
-      "endDate": "2027-01-04",
-      "price": 8500,
-      "minNights": 4,
-      "label": "New Year's 2027 (First Check-In Jan 2)"
-    },
-    {
       "id": 2,
-      "startDate": "2027-01-05",
+      "startDate": "2027-01-07",
       "endDate": "2027-01-14",
       "price": 5800,
       "minNights": 4,
-      "label": "Early January Soft Opening"
+      "label": "Early January Soft Opening (First Check-In Jan 7)"
     },
     {
       "id": 3,
@@ -137,10 +129,18 @@
     {
       "id": 16,
       "startDate": "2027-12-18",
+      "endDate": "2027-12-25",
+      "price": 22000,
+      "minNights": 7,
+      "label": "Festive 2027: Christmas Week (Dec 18–26)"
+    },
+    {
+      "id": 165,
+      "startDate": "2027-12-26",
       "endDate": "2028-01-04",
       "price": 22000,
       "minNights": 7,
-      "label": "Festive 2027/28 (Christmas & NYE)"
+      "label": "Festive 2027/28: New Year's Week (Dec 26–Jan 3)"
     },
     {
       "id": 17,

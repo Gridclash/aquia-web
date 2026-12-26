@@ -53,14 +53,14 @@ export default function EditorialLayout({
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
       <header className="border-b border-[#D4B475]/25 bg-[#0B0D10]/95 sticky top-0 z-30 backdrop-blur-md">
-        <div className="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
-          <Link href="/" className="font-serif tracking-[0.28em] text-xl text-[#D4B475]">AQUIA</Link>
-          <div className="flex items-center gap-4 text-xs uppercase tracking-widest text-[#C9C1B4]">
-            <Link href="/" className="hover:text-[#D4B475]">Home</Link>
-            <Link href="/welcome" className="hover:text-[#D4B475]">Compendium</Link>
-            <Link href="/concierge" className="hover:text-[#D4B475]">Concierge</Link>
-            <Link href="/trade" className="hover:text-[#D4B475]">Brokers</Link>
-            <a href={deepLink} target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 rounded bg-[#D4B475] text-[#0B0D10] font-bold">
+        <div className="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+          <Link href="/" className="font-serif tracking-[0.28em] text-lg md:text-xl text-[#D4B475] shrink-0">AQUIA</Link>
+          <div className="flex items-center gap-3 md:gap-4 text-xs uppercase tracking-widest text-[#C9C1B4]">
+            <Link href="/" className="hover:text-[#D4B475] shrink-0">Home</Link>
+            <Link href="/welcome" className="hidden md:inline hover:text-[#D4B475]">Compendium</Link>
+            <Link href="/concierge" className="hidden sm:inline hover:text-[#D4B475]">Concierge</Link>
+            <Link href="/trade" className="hidden md:inline hover:text-[#D4B475]">Brokers</Link>
+            <a href={deepLink} target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 rounded bg-[#D4B475] text-[#0B0D10] font-bold shrink-0 whitespace-nowrap">
               Book Direct
             </a>
           </div>

@@ -36,7 +36,8 @@ function findRateForIso(iso: string) {
 function quoteStay(ci: string, co: string, guests = 10) {
   const d1 = new Date(`${ci}T00:00:00Z`);
   const d2 = new Date(`${co}T00:00:00Z`);
-  const nights = Math.max(4, Math.min(21, Math.round((d2.getTime() - d1.getTime()) / 86400000)));
+  const rawNights = Math.round((d2.getTime() - d1.getTime()) / 86400000);
+  const nights = Math.max(3, Math.min(90, rawNights));
   let directNet = 0;
   for (let i = 0; i < nights; i++) {
     const cur = new Date(d1.getTime() + i * 86400000).toISOString().slice(0, 10);
@@ -53,6 +54,27 @@ function quoteStay(ci: string, co: string, guests = 10) {
 
 function answerQuery(raw: string): ChatMsg {
   const q = raw.toLowerCase();
+
+  // Parse cross-month ranges like "Dec 26 to Jan 3" or "Dec 26, 2027 - Jan 3, 2028"
+  const crossRange = q.match(/(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+(\d{1,2})(?:,?\s*(202[7-9]))?\s*(?:-|–|to)\s*(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+(\d{1,2})(?:,?\s*(202[7-9]))?/i);
+  if (crossRange) {
+    const m1 = MONTHS[crossRange[1].toLowerCase()];
+    const d1 = Number(crossRange[2]);
+    const yr1 = Number(crossRange[3] || 2027);
+    const m2 = MONTHS[crossRange[4].toLowerCase()];
+    const d2 = Number(crossRange[5]);
+    const yr2 = Number(crossRange[6] || (m2 < m1 ? yr1 + 1 : yr1));
+    const pad = (n: number) => String(n).padStart(2, "0");
+    const ci = `${yr1}-${pad(m1)}-${pad(d1)}`;
+    const co = `${yr2}-${pad(m2)}-${pad(d2)}`;
+    const res = quoteStay(ci, co);
+    return {
+      role: "assistant",
+      text: `For ${ci} to ${co} (${res.nights} nights): Direct Net is $${res.directNet.toLocaleString()} + $${res.gst.toLocaleString()} (13% Anguilla GenST) + $${res.serviceCharge.toLocaleString()} (10% Service Charge) = $${res.directTotal.toLocaleString()} USD ($0 cleaning fee; plus US$3/guest/night Anguilla Tourism Marketing Levy). That saves you $${res.savings.toLocaleString()} USD compared to Airbnb (+18.34% markup).`,
+      ctaHref: res.link,
+      ctaLabel: `Book ${ci} → ${co} Direct`,
+    };
+  }
 
   // Parse explicit month + day range like "March 10-15, 2027" or "Feb 1-6, 2027"
   const mRange = q.match(/(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+(\d{1,2})\s*(?:-|–|to)\s*(\d{1,2})(?:,?\s*(202[6-9]))?/i);
@@ -77,7 +99,7 @@ function answerQuery(raw: string): ChatMsg {
     const jan = quoteStay("2027-12-18", "2027-12-25");
     return {
       role: "assistant",
-      text: `Direct Per-Night Rates (Save up to 17% vs. OTAs): First check-in Jan 2, 2027 ($8,500/nt), Early Jan 5–14 is $5,800/nt (4n min), Late Jan is $6,200/nt, High Winter is $8,500/nt, and Festive is split into Christmas (Dec 18–26) & New Year's (Dec 26–Jan 3) at $22,000/nt (7n standard min; flexible 5+ nights on direct request; +13% GenST & +10% Service Charge). Complimentary daily continental breakfast + year-round pay-per-order in-house chef & fine-dining chef on request.`,
+      text: `Direct Per-Night Rates (Save up to 17% vs. OTAs): First bookable check-in is Jan 7, 2027 ($5,800/nt Early Jan Soft Opening, 4n min), Late Jan is $6,200/nt, High Winter is $8,500/nt, and Festive is split into Christmas (Dec 18–26) & New Year's (Dec 26–Jan 3) at $22,000/nt (7n standard min; flexible 5+ nights on direct request; +13% GenST & +10% Service Charge). Complimentary daily continental breakfast + year-round pay-per-order in-house chef & fine-dining chef on request.`,
       ctaHref: jan.link,
       ctaLabel: "Check Festive Dec 18–25 Direct Rate",
     };

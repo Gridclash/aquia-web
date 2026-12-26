@@ -129,7 +129,7 @@ export default function WelcomePage() {
 
         <section id="rules" className="rounded-xl bg-[#131720] border border-white/10 p-6 space-y-2 text-sm text-[#C9C1B4]">
           <h2 className="text-2xl font-serif text-[#D4B475] mb-2">House Guidelines &amp; 1-Tap Concierge</h2>
-          <p>&bull; Maximum 14 overnight guests &bull; No smoking indoors &bull; No unauthorized events without prior Vastward Ltd approval &bull; Exterior entrance cameras face outward for estate security.</p>
+          <p>&bull; Maximum 13 overnight guests &bull; Pets allowed on request with prior approval &bull; No smoking indoors &bull; No unauthorized events without prior Vastward Ltd approval &bull; Exterior entrance cameras face outward for estate security.</p>
           <div className="flex flex-wrap gap-3 pt-4">
             <a href={SITE.conciergeWhatsApp} target="_blank" rel="noopener noreferrer" className="px-4 py-2.5 rounded-lg bg-[#D4B475] text-[#0B0D10] text-xs font-bold uppercase tracking-wider">WhatsApp Concierge</a>
             <a href={`mailto:${SITE.conciergeEmail}`} className="px-4 py-2.5 rounded-lg border border-[#D4B475]/60 text-[#D4B475] text-xs font-bold uppercase tracking-wider">Email Concierge</a>

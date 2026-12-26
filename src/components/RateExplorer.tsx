@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import scheduleData from "@/data/schedule.json";
-import { SITE } from "@/config/site";
+import { SITE, buildGuestyDeepLink } from "@/config/site";
 
 type ScheduleBlock = {
   id: number;
@@ -87,7 +87,7 @@ export default function RateExplorer({
     return BLOCKS;
   }, [filter]);
 
-  const deepLink = `${SITE.bookingEngineBase}?checkIn=${checkIn}&checkOut=${checkOut}&minOccupancy=4`;
+  const deepLink = buildGuestyDeepLink(checkIn, checkOut, 4);
 
   return (
     <div className="space-y-10">
@@ -102,7 +102,7 @@ export default function RateExplorer({
               Per-Night Direct Estate Rates — From $5,800 / Night
             </h3>
             <p className="text-sm aq-muted leading-relaxed">
-              Reserve directly through Aquia.ai with zero OTA commission markups — transparent per-night rates from January 2, 2027 through January 2029 (+13% GenST &amp; +10% Service Charge, $0 cleaning fee).
+              Reserve directly through Aquia.ai with zero OTA commission markups — transparent per-night rates from January 7, 2027 through January 2029 (+13% GenST &amp; +10% Service Charge, $0 cleaning fee).
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -459,7 +459,7 @@ export default function RateExplorer({
             </table>
           </div>
           <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.14em] aq-muted">
-            All rates USD per night · 13% Anguilla GenST + 10% Service Charge · $3,000 refundable damage hold authorized 3 days pre-checkout · Direct USD bank wire settlement available (extra 2% off accommodation).
+            All rates USD per night · 13% Anguilla GenST + 10% Service Charge + US$3/guest/night Anguilla Tourism Marketing Levy · $3,000 refundable damage hold authorized 3 days pre-check-in · Direct USD bank wire settlement available (extra 2% off accommodation).
           </p>
         </div>
       </div>

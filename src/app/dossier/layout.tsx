@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "AQUIA Anguilla Estate Dossier, Floor Plans & Direct Rates",
+  title: "AQUIA Anguilla Estate Dossier, Suite Layout & Direct Rates",
   description:
     "Printable estate dossier for AQUIA Anguilla — 7 bedrooms (6 Super-King + 1 single), 9.5 baths, 15,000 sq. ft. specs, and 2027–2029 direct seasonal rates.",
   alternates: {

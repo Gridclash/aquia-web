@@ -46,7 +46,19 @@ export default function EstateDossierPage() {
     if (ci) setProposalCheckIn(ci);
     if (nt >= 1 && nt <= 30) setProposalNights(nt);
     if (params.get("hidePrices") === "1") setHidePrices(true);
+    if (params.get("gross") === "1") setGrossRates(true);
   }, []);
+
+  const toggleGrossRates = () => {
+    const next = !grossRates;
+    setGrossRates(next);
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      if (next) url.searchParams.set("gross", "1");
+      else url.searchParams.delete("gross");
+      window.history.replaceState({}, "", url.toString());
+    }
+  };
 
   const toggleAdvisor = () => {
     const next = !advisorMode;
@@ -82,7 +94,7 @@ export default function EstateDossierPage() {
                 />
                 <button
                   type="button"
-                  onClick={() => setGrossRates((g) => !g)}
+                  onClick={toggleGrossRates}
                   className={`rounded-full border px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.16em] transition ${
                     grossRates
                       ? "border-[#141517] bg-[#141517] text-[#F5F2EB]"
@@ -144,7 +156,7 @@ export default function EstateDossierPage() {
             className="w-[240px] sm:w-[300px] h-auto object-contain"
           />
           <p className="text-sm text-[#525760] max-w-3xl leading-relaxed">
-            15,000 sq. ft. private two-building oceanfront smart estate at The Arch in West End, Anguilla — pairing a 4-level oceanfront Main Residence with a dedicated 2-level Wellness, Cinema &amp; Guest Pavilion. First bookable check-in January 2, 2027. Save up to 17% by booking direct.
+            15,000 sq. ft. private two-building oceanfront smart estate at The Arch in West End, Anguilla — pairing a 4-level oceanfront Main Residence with a dedicated 2-level Wellness, Cinema &amp; Guest Pavilion. First bookable check-in January 7, 2027. Save up to 17% by booking direct.
           </p>
           <div className="overflow-hidden rounded-xl border border-[#141517]/15 h-60">
             <img
@@ -231,7 +243,7 @@ export default function EstateDossierPage() {
             </table>
           </div>
           <p className="font-mono text-[10px] text-[#525760]">
-            Year 2 (Jan 5, 2028 – Jan 4, 2029) follows identical seasonal per-night rates ($5,800 Low · $6,500 Spring/Summer · $8,500 High Winter · $9,200 Presidents&apos; Day/Easter · $10,500 Thanksgiving · $22,000 Festive). Complimentary daily continental breakfast · Year-round in-house chef (pay-per-order room service, house &amp; kids menu via tablets) + fine-dining chef on request · $0 cleaning fee · $3,000 refundable damage hold authorized 3 days pre-checkout.
+            Year 2 (Jan 5, 2028 – Jan 4, 2029) follows identical seasonal per-night rates ($5,800 Low · $6,500 Spring/Summer · $8,500 High Winter · $9,200 Presidents&apos; Day/Easter · $10,500 Thanksgiving · $22,000 Festive). Complimentary daily continental breakfast · Year-round in-house chef (pay-per-order room service, house &amp; kids menu via tablets) + fine-dining chef on request · $0 cleaning fee · +13% GenST, +10% Service Charge &amp; US$3/guest/night Anguilla Tourism Marketing Levy · $3,000 refundable damage hold authorized 3 days pre-check-in.
           </p>
         </section>
         )}

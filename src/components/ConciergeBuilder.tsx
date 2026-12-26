@@ -19,7 +19,7 @@ const DINING_VENUES = [
 ];
 
 const CHEF_OPTIONS = [
-  { id: "breakfast_incl", label: "Daily Chef-Prepared Breakfast (Included in Stay)", est: 0 },
+  { id: "breakfast_incl", label: "Complimentary Daily Continental Breakfast (Included in Stay)", est: 0 },
   { id: "welcome_dinner", label: "Private Chef Welcome Dinner in 14-Seat Gazebo", est: 1450 },
   { id: "multi_dinners", label: "Private Chef Dinners (3 Evenings, Custom Menu)", est: 3900 },
   { id: "full_week_chef", label: "Dedicated Private Chef (Full Stay — Lunch & Dinner)", est: 6800 },
@@ -60,7 +60,7 @@ export default function ConciergeBuilder() {
     setter(arr.includes(id) ? arr.filter((x) => x !== id) : [...arr, id]);
   };
 
-  const totalGuests = Math.min(14, adults + children);
+  const totalGuests = Math.min(13, adults + children);
 
   const summary = useMemo(() => {
     const tObj = TRANSFER_OPTIONS.find((x) => x.id === transfer) ?? TRANSFER_OPTIONS[0];
@@ -77,7 +77,7 @@ export default function ConciergeBuilder() {
     const briefLines = [
       `AQUIA ANGUILLA — PRE-ARRIVAL CONCIERGE BRIEF`,
       `Guest: ${guestName || "VIP Guest"} | Ref: ${bookingRef || "Direct Inquiry"}`,
-      `Dates: ${checkIn} to ${checkOut} | Party: ${adults} Adults, ${children} Children (${totalGuests}/14 across 6 Super-King suites + 1 private single bedroom)`,
+      `Dates: ${checkIn} to ${checkOut} | Party: ${adults} Adults, ${children} Children (${totalGuests}/13 across 6 Super-King suites + 1 private single bedroom)`,
       `Transfer: ${tObj.label}${flightInfo ? ` | Flight: ${flightInfo}` : ""} | ETA: ${arrivalTime}`,
       `Chef Service: ${cObj.label}`,
       `Preferred Dining Venues: ${vObjs.map((v) => v.name).join(", ") || "TBD"}`,

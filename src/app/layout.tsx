@@ -80,7 +80,7 @@ const jsonLd = {
       url: "https://aquia.ai/",
       checkinTime: "15:00",
       checkoutTime: "11:00",
-      image: photosData.photos.slice(0, 10).map((p) => p.url),
+      image: photosData.photos.slice(0, 10).map((p) => (p.url.startsWith("http") ? p.url : `https://aquia.ai${p.url}`)),
       sameAs: [
         "https://www.airbnb.com/rooms/1708775579000563410",
         "https://www.vrbo.com/5607088",
