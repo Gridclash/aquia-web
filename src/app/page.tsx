@@ -206,7 +206,7 @@ export default function HomePage() {
             {[
               ["15,000", "Square Feet Oceanfront"],
               ["7 Bedrooms", "9.5 Bathrooms · Sleeps 13"],
-              ["2 Pools, Spa & Hot Tub", "Outdoor Infinity Pool · Indoor Spa Cold Plunge Pool"],
+              ["2 Pools, Spa & Hot Tub", "Outdoor Infinity Pool · Indoor Cold Spa Pool & Hot Tub"],
               ["Save up to 17%", "By Booking Direct"],
             ].map(([big, label]) => (
               <div key={big} className="space-y-2">

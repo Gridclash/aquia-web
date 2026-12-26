@@ -60,7 +60,7 @@ export const COMPOUND_BUILDINGS: CompoundBuilding[] = [
   {
     id: "wellness-pavilion",
     name: "Structure 02 — The 2-Level Wellness, Entertainment & Guest Pavilion",
-    subtitle: "Private Spa · Cold Plunge & Sauna · Cinema · Arcade · Technogym · Guest Privacy",
+    subtitle: "Private Spa · Indoor Cold Spa Pool & Sauna · Cinema · Arcade · Technogym · Guest Privacy",
     levelsCount: 2,
     description:
       "A dedicated two-level sanctuary connected by landscaped coastal walkways — engineered so late-night cinema screenings, spa rituals, and early-morning workouts remain acoustically isolated from the sleeping suites.",
@@ -164,21 +164,21 @@ export const COMPOUND_LEVELS: CompoundLevel[] = [
     id: "wellness-l2",
     buildingId: "wellness-pavilion",
     levelNumber: 2,
-    shortLabel: "L2 · Spa, Cold Plunge & Gym",
-    title: "Private Wellness Spa, Indoor Cold-Plunge Pool, Sauna & Technogym",
+    shortLabel: "L2 · Spa, Indoor Cold Pool & Gym",
+    title: "Private Wellness Spa, Indoor Cold Spa Pool, Sauna & Technogym",
     elevationLabel: "PAVILION UPPER LEVEL",
     summary:
-      "A private five-star wellness clinic inside your compound: indoor spa cold-plunge pool paired with a Finnish dry sauna, couples massage suite, large ocean-view balcony, and Technogym studio with Pilates reformer.",
+      "A private five-star wellness clinic inside your compound: indoor cold spa pool paired with a Finnish dry sauna, couples massage suite, large ocean-view balcony, and Technogym studio with Pilates reformer.",
     highlights: [
-      "Indoor spa cold-plunge pool + private Finnish sauna & couples massage suite",
+      "indoor cold spa pool + private Finnish sauna & couples massage suite",
       "Technogym cardio & strength studio with Pilates reformer",
       "Dedicated recovery lounge & ocean-breeze wellness balcony",
     ],
     image: SITE.photos.spaPlunge,
     gallery: [
-      { url: SITE.photos.spaPlunge, caption: "Indoor Spa Sanctuary, Cold-Plunge Pool & Zen Yoga" },
+      { url: SITE.photos.spaPlunge, caption: "Indoor Spa Sanctuary, Indoor Cold Spa Pool & Zen Yoga" },
       { url: photoUrl(10), caption: "Private Spa Plunge Pool & Couples Massage" },
-      { url: photoUrl(11), caption: "Private Finnish Sauna & Cold Plunge" },
+      { url: photoUrl(11), caption: "Private Finnish Sauna & indoor cold spa pool" },
       { url: photoUrl(24), caption: "Air-Conditioned Technogym & Pilates Studio" },
     ],
   },

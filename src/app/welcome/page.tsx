@@ -60,7 +60,7 @@ export default function WelcomePage() {
       </header>
 
       <section className="relative h-64 md:h-80 overflow-hidden">
-        <img src={SITE.photos.infinityHero} alt="AQUIA West End Complimentary Daily Breakfast Included • 4 Living Rooms • 2 Private Pools & Wellness Spa: 1 outdoor heated oceanfront infinity pool + 1 indoor spa cold-plunge pool paired with a private sauna, Couples Massage Suite & Large Ocean-View Balcony • Private Gym with Pilates Reformer • Cinema, Arcade Room, Bar & Pool Table • 4th-Floor Rooftop Bar & Sunset Dining Deck • Charcoal Rotisserie & Gas BBQ Area" className="w-full h-full object-cover brightness-75" />
+        <img src={SITE.photos.infinityHero} alt="AQUIA West End Complimentary Daily Breakfast Included • 4 Living Rooms • 2 Private Pools & Wellness Spa: 1 outdoor heated oceanfront infinity pool + 1 indoor cold spa pool paired with a private sauna, Couples Massage Suite & Large Ocean-View Balcony • Private Gym with Pilates Reformer • Cinema, Arcade Room, Bar & Pool Table • 4th-Floor Rooftop Bar & Sunset Dining Deck • Charcoal Rotisserie & Gas BBQ Area" className="w-full h-full object-cover brightness-75" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0B0D10] via-[#0B0D10]/30 to-transparent" />
         <div className="absolute bottom-6 inset-x-0 max-w-4xl mx-auto px-4">
           <p className="text-xs uppercase tracking-[0.25em] text-[#D4B475]">West End &bull; Anguilla</p>
@@ -92,7 +92,7 @@ export default function WelcomePage() {
               ["Rooftop Dining (4 Floors Up)", "Elevated 360-degree sunrise-to-sunset dining table & cocktail lounge four stories above the Caribbean Sea."],
               ["Ocean-View Guest Kitchen & Bar", "Fully appointed ocean-view guest kitchen, marble island & breakfast bar opening onto the infinity pool terrace — supported by a separate back-of-house commercial-grade chef's kitchen for private-chef service."],
               ["Outdoor Living Room Dining Table", "Shaded sea-breeze lounge & al fresco dining table steps from the infinity pool."],
-              ["Private Wellness Spa & Gym", "Dedicated cold plunge pool, Scandinavian sauna, couples massage suite, and commercial-grade ocean-view gym."],
+              ["Private Wellness Spa & Gym", "Dedicated indoor cold spa pool, Scandinavian sauna, couples massage suite, and commercial-grade ocean-view gym."],
               ["Private Cinema & Entertainment", "Tiered velvet cinema room, billiard lounge with wet bar, classic arcade & 14-zone Sonos audio."],
             ].map(([title, desc]) => (
               <div key={title} className="rounded-xl bg-[#131720] border border-white/10 p-5">

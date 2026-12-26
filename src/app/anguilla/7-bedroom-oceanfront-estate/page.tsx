@@ -31,7 +31,7 @@ export default function SevenBedroomPage() {
       faqs={[
         { q: "What is the exact bedroom and bed configuration at AQUIA?", a: "AQUIA features 7 bedrooms and 9.5 bathrooms for up to 13 guests: 6 Super-King en-suite bedrooms plus 1 private single bedroom ideal for a solo guest, teen, nanny, or private assistant." },
         { q: "Are pets allowed at AQUIA Anguilla?", a: "Pets are welcome with prior approval (guests must arrange Anguilla Department of Agriculture pet import permits ahead of arrival)." },
-        { q: "Is AQUIA suitable for C-suite or founder executive offsites?", a: "Yes. With 6 Super-King en-suite suites plus 1 private single bedroom, high-speed mesh Wi-Fi, dedicated workspaces, a 14-seat oceanfront gazebo, rooftop sunset deck, private gym, sauna, and cold plunge, AQUIA hosts up to 13 executives seamlessly." },
+        { q: "Is AQUIA suitable for C-suite or founder executive offsites?", a: "Yes. With 6 Super-King en-suite suites plus 1 private single bedroom, high-speed mesh Wi-Fi, dedicated workspaces, a 14-seat oceanfront gazebo, rooftop sunset deck, private gym, sauna, and indoor cold spa pool, AQUIA hosts up to 13 executives seamlessly." },
       ]}
     >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-[#CFC7BA]">
@@ -41,7 +41,7 @@ export default function SevenBedroomPage() {
         </div>
         <div className="rounded-xl bg-[#131720] border border-white/10 p-5">
           <h2 className="font-serif text-xl text-[#D4B475] mb-2">Two-Story Wellness &amp; Entertainment Pavilion</h2>
-          <p>Dedicated private spa with cold plunge &amp; Scandinavian sauna, Couples Massage Suite (in-villa massage &amp; beauty treatments), tiered private cinema, private gym with Pilates Reformer, billiard lounge, full arcade room, private bar, large ocean-view balcony, and private guest suite.</p>
+          <p>Dedicated private spa with indoor cold spa pool &amp; Scandinavian sauna, Couples Massage Suite (in-villa massage &amp; beauty treatments), tiered private cinema, private gym with Pilates Reformer, billiard lounge, full arcade room, private bar, large ocean-view balcony, and private guest suite.</p>
         </div>
         <div className="rounded-xl bg-[#131720] border border-[#D4B475]/30 p-5 md:col-span-2">
           <h2 className="font-serif text-xl text-[#D4B475] mb-2">5-Star Smart-Estate Technology &amp; Coastal Experiences</h2>

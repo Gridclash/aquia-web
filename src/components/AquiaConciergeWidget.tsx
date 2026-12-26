@@ -104,7 +104,7 @@ function answerQuery(raw: string): ChatMsg {
   if (q.includes("gym") || q.includes("fitness") || q.includes("workout")) {
     return {
       role: "assistant",
-      text: `AQUIA features a ${kb.specs.gym}, paired with our 2 Private Pools & Wellness Spa (1 outdoor heated oceanfront infinity pool + 1 indoor spa cold-plunge pool paired with a private sauna).`,
+      text: `AQUIA features a ${kb.specs.gym}, paired with our 2 Private Pools & Wellness Spa (1 outdoor heated oceanfront infinity pool + 1 indoor cold spa pool paired with a private sauna).`,
       internalHref: "/concierge",
       internalLabel: "Explore Wellness & Private Trainers",
     };

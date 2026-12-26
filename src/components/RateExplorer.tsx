@@ -154,7 +154,7 @@ export default function RateExplorer({
             ],
             [
               "Wellness Pavilion Reset",
-              "Complimentary in-villa couples massage plus full cold-plunge & Scandinavian sauna contrast session.",
+              "Complimentary in-villa couples massage plus full indoor cold spa pool & Scandinavian sauna contrast session.",
             ],
           ].map(([title, desc]) => (
             <div key={title} className="rounded-xl border aq-border aq-surface p-4 space-y-1.5">

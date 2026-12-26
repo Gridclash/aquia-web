@@ -125,7 +125,7 @@ export default function TradePage() {
             <ul className="space-y-1.5">
               <li>&bull; <strong>Property:</strong> AQUIA | The Arch 2640, West End, Anguilla</li>
               <li>&bull; <strong>Accommodations:</strong> 6 Super-King En-Suites + 1 Private Single Bedroom, 9.5 Baths, Sleeps 13, 15,000 sq ft</li>
-              <li>&bull; <strong>Inclusions &amp; Dining:</strong> Complimentary daily continental breakfast (croissants, pastries &amp; coffee), dedicated 5-star concierge, year-round in-house chef (pay-per-order house menu, room service, kids menu &amp; drinks ordered via in-room tablets or staff), fine-dining gastronomic chef on request, 2 private pools (heated outdoor infinity pool + indoor cold-plunge pool) &amp; sauna, Couples Massage Suite, gym with Pilates Reformer, cinema, arcade, bar, pool table, 4th-floor rooftop sunset deck &amp; 14-seat oceanfront dining gazebo.</li>
+              <li>&bull; <strong>Inclusions &amp; Dining:</strong> Complimentary daily continental breakfast (croissants, pastries &amp; coffee), dedicated 5-star concierge, year-round in-house chef (pay-per-order house menu, room service, kids menu &amp; drinks ordered via in-room tablets or staff), fine-dining gastronomic chef on request, 2 private pools (heated outdoor infinity pool + indoor indoor cold spa pool) &amp; sauna, Couples Massage Suite, gym with Pilates Reformer, cinema, arcade, bar, pool table, 4th-floor rooftop sunset deck &amp; 14-seat oceanfront dining gazebo.</li>
             </ul>
           </div>
           <div>

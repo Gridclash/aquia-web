@@ -34,7 +34,7 @@ const PROVISIONING_TIERS = [
 
 const ADDONS = [
   { id: "spa_massage", label: "In-Villa Private Spa & Massage Sessions (Private Spa Suite)", est: 950 },
-  { id: "private_yoga", label: "Private Yoga / Personal Trainer (Gym or 2 Private Pools & Wellness Spa: 1 outdoor heated oceanfront infinity pool + 1 indoor spa cold-plunge pool paired with a private sauna Deck)", est: 420 },
+  { id: "private_yoga", label: "Private Yoga / Personal Trainer (Gym or 2 Private Pools & Wellness Spa: 1 outdoor heated oceanfront infinity pool + 1 indoor cold spa pool paired with a private sauna Deck)", est: 420 },
   { id: "yacht_charter", label: "Full-Day St. Barth or Anguilla Cays Private Yacht Charter", est: 4500 },
   { id: "restaurants", label: "Priority Restaurant Reservations (Blanchards, Savi Beach Club, Celeste & Leon's at Malliouhana, Sandbar)", est: 0 },
 ];

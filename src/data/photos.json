@@ -87,7 +87,7 @@
     {
       "index": 11,
       "category": "Wellness & Spa",
-      "label": "Private Sauna & Cold Plunge",
+      "label": "Private Sauna & Indoor Cold Spa Pool",
       "original_caption": "Sauna and plunge pool",
       "url": "/images/estate/5a5409d9acd4.webp",
       "http_status": 200
@@ -246,8 +246,8 @@
     },
     {
       "category": "Wellness & Spa",
-      "label": "Indoor Spa Sanctuary, Cold-Plunge Pool & Zen Yoga Platform",
-      "original_caption": "Private Indoor Spa Sanctuary \u2014 Cold-plunge & waterfall spa pool, zen yoga platform, sauna & sunlit bonsai courtyard",
+      "label": "Indoor Spa Sanctuary, Indoor Cold Spa Pool & Zen Yoga Platform",
+      "original_caption": "Private Indoor Spa Sanctuary \u2014 Indoor cold & waterfall spa pool, zen yoga platform, sauna & sunlit bonsai courtyard",
       "url": "/photos/indoor-spa-yoga-plunge.jpg",
       "http_status": 200,
       "index": 31

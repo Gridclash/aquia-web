@@ -175,7 +175,7 @@ export default function EstateDossierPage() {
               Pools, Wellness &amp; Hospitality
             </h2>
             <ul className="space-y-1.5 text-xs text-[#141517]/85">
-              <li>— 2 Private Pools &amp; Wellness Spa: heated outdoor infinity pool + indoor spa cold-plunge pool paired with a private Finnish sauna</li>
+              <li>— 2 Private Pools &amp; Wellness Spa: heated outdoor infinity pool + indoor cold spa pool paired with a private Finnish sauna</li>
               <li>— Couples massage suite, Technogym fitness studio &amp; Pilates reformer</li>
               <li>— Private tiered home cinema, full arcade room, bar &amp; pool table</li>
               <li>— 4 dining venues including 14-seat oceanfront gazebo, 4th-floor rooftop deck &amp; ocean-view guest kitchen (plus separate back-of-house commercial-grade chef&apos;s kitchen)</li>
