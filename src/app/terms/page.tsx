@@ -63,12 +63,15 @@ export default function TermsPage() {
             <strong>3 days prior to check-in</strong> and released following post-departure estate inspection.
           </p>
 
-          <h2 className="font-serif text-xl text-[#141517] pt-2">4. Cancellation &amp; Travel Insurance</h2>
+          <h2 className="font-serif text-xl text-[#141517] pt-2">4. Cancellation, Festive Policy &amp; Advisor Parity</h2>
           <p>
             Standard direct reservations carry a <strong>Strict 60-day cancellation policy</strong> (full refund of
-            accommodation if cancelled at least 60 days prior to arrival; Festive reservations may carry custom milestone
-            terms specified in your Estate Rental Agreement). Comprehensive travel and hurricane cancellation insurance
-            is strongly recommended for all Caribbean stays.
+            accommodation if cancelled at least 60 days prior to arrival). <strong>Festive stays (Christmas Dec 18–26
+            and New Year&apos;s Dec 26–Jan 3)</strong> are <strong>Request to Book</strong> by private concierge
+            contract (7-night standard minimum; flexible 5+ night stays considered on direct request; custom milestone
+            terms specified in your Estate Rental Agreement). Vetted travel advisors earn{" "}
+            <strong>10% commission included inside published aquia.ai parity rates</strong>. Comprehensive travel and
+            hurricane cancellation insurance is strongly recommended for all Caribbean stays.
           </p>
 
           <h2 className="font-serif text-xl text-[#141517] pt-2">5. Pets, Dining &amp; House Guidelines</h2>

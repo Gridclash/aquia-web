@@ -101,7 +101,7 @@ export default function EstateDossierPage() {
                       : "border-[#141517]/20 text-[#141517] hover:border-[#9C7A3C]"
                   }`}
                 >
-                  {grossRates ? "Gross Rates (+15% Comm)" : "Net Direct Rates"}
+                  {grossRates ? "Gross-Up (+15% Agency Comm)" : "Parity Rates (10% Comm Incl.)"}
                 </button>
               </>
             )}

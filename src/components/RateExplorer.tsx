@@ -281,14 +281,27 @@ export default function RateExplorer({
             </div>
           </div>
 
-          <a
-            href={deepLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex w-full items-center justify-center rounded-full bg-[#C9A96E] px-5 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#090A0C] transition hover:opacity-90"
-          >
-            Instant Card Checkout · {checkIn} to {checkOut}
-          </a>
+          {selectedBlock.price >= 22000 ? (
+            <a
+              href={`mailto:stay@aquia.ai?subject=${encodeURIComponent(
+                `AQUIA Festive Request to Book — ${checkIn} to ${checkOut} (${effectiveNights} Nights)`
+              )}&body=${encodeURIComponent(
+                `Hello AQUIA Concierge,\n\nI would like to request a Festive hold for ${checkIn} to ${checkOut} (${effectiveNights} nights, ${selectedBlock.label}).\nEstimated Direct All-In: ${fmtUSD(directTotal)} (or ${fmtUSD(directTotal - Math.round(directAccommodation * 0.02))} via 2% Bank Wire Privilege).\n\nParty size:\nPreferred check-in / flight arrival:\n`
+              )}`}
+              className="flex w-full items-center justify-center rounded-full bg-[#C9A96E] px-5 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#090A0C] transition hover:opacity-90"
+            >
+              Request Festive Stay (Concierge Contract) · {checkIn} to {checkOut}
+            </a>
+          ) : (
+            <a
+              href={deepLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex w-full items-center justify-center rounded-full bg-[#C9A96E] px-5 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#090A0C] transition hover:opacity-90"
+            >
+              Instant Card Checkout · {checkIn} to {checkOut}
+            </a>
+          )}
 
           <a
             href={`https://wa.me/17866229479?text=${encodeURIComponent(

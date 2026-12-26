@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "AQUIA Anguilla — Luxury Broker & Travel Advisor Trade Portal",
-    description: "7 bedrooms (6 Super-King en-suites + 1 private single bedroom), Sleeps 13, West End Oceanfront. Full broker commission protected on top of Net.",
+    description: "7 bedrooms (6 Super-King en-suites + 1 private single bedroom), Sleeps 13, West End Oceanfront. 10% vetted advisor commission included in published parity rates.",
     url: "https://aquia.ai/trade",
     images: ["/og/default.png"],
   },
@@ -47,11 +47,11 @@ export default function TradePage() {
       <div className="max-w-6xl mx-auto px-4 pt-10 space-y-10">
         <section className="rounded-2xl border border-[#D4B475]/50 bg-gradient-to-br from-[#1C1710] via-[#12161E] to-[#0E1218] p-6 md:p-8">
           <div className="inline-block px-3 py-1 rounded-full bg-[#D4B475] text-[#0B0D10] text-[11px] uppercase tracking-[0.2em] font-bold">
-            15% Q1 Launch Broker Commission &bull; First Check-In Jan 7, 2027
+            10% Advisor Commission Included (Full Rate Parity) &bull; First Check-In Jan 7, 2027
           </div>
           <h1 className="text-3xl md:text-5xl font-serif mt-3">AQUIA Anguilla — Luxury Broker &amp; Advisor Portal</h1>
           <p className="text-[#CFC7BA] mt-3 max-w-3xl text-sm md:text-base">
-            <strong>AQUIA Anguilla — Operated by Vastward Ltd</strong> (strictly non-exclusive). For Q1 2027 stays, brokers earn <strong>15% Launch Sprint Commission</strong> (10% standard ongoing; net-plus-markup contracts welcome). All rates are per-night Net Accommodation (+13% Anguilla GenST &amp; +10% Service Charge, $0 cleaning fee). Direct bookings save up to 17% vs. OTAs.
+            <strong>AQUIA Anguilla — Operated by Vastward Ltd</strong> (strictly non-exclusive). Vetted travel advisors &amp; luxury brokers earn <strong>10% commission included inside our published aquia.ai rates</strong> — guaranteeing full rate parity so your client sees the exact same price when researching AQUIA online (optional 15%–20% agency gross-up agreements also supported). Rates are per-night Accommodation (+13% Anguilla GenST, +10% Service Charge, +US$3/guest/night Tourism Levy, $0 cleaning fee). Festive (Dec 18–Jan 4) is <strong>Request to Book</strong> by concierge contract.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
             <div className="rounded-xl bg-[#0B0D10]/80 border border-[#D4B475]/40 p-4">
@@ -125,15 +125,15 @@ export default function TradePage() {
             <ul className="space-y-1.5">
               <li>&bull; <strong>Property:</strong> AQUIA | The Arch 2640, West End, Anguilla</li>
               <li>&bull; <strong>Accommodations:</strong> 6 Super-King En-Suites + 1 Private Single Bedroom, 9.5 Baths, Sleeps 13, 15,000 sq ft</li>
-              <li>&bull; <strong>Inclusions &amp; Dining:</strong> Complimentary daily continental breakfast (croissants, pastries &amp; coffee), dedicated 5-star concierge, year-round in-house chef (pay-per-order house menu, room service, kids menu &amp; drinks ordered via in-room tablets or staff), fine-dining gastronomic chef on request, 2 private pools (heated outdoor infinity pool + indoor indoor cold spa pool) &amp; sauna, Couples Massage Suite, gym with Pilates Reformer, cinema, arcade, bar, pool table, 4th-floor rooftop sunset deck &amp; 14-seat oceanfront dining gazebo.</li>
+              <li>&bull; <strong>Inclusions &amp; Dining:</strong> Complimentary daily continental breakfast (croissants, pastries &amp; coffee), dedicated 5-star concierge, year-round in-house chef (pay-per-order house menu, room service, kids menu &amp; drinks ordered via in-room tablets or staff), fine-dining gastronomic chef on request, 2 private pools (heated outdoor infinity pool + indoor cold spa pool) &amp; sauna, Couples Massage Suite, gym with Pilates Reformer, cinema, arcade, bar, pool table, 4th-floor rooftop sunset deck &amp; 14-seat oceanfront dining gazebo.</li>
             </ul>
           </div>
           <div>
             <h3 className="font-serif text-xl text-[#D4B475] mb-2">Commercial &amp; Booking Terms</h3>
             <ul className="space-y-1.5">
               <li>&bull; <strong>Exclusivity:</strong> Strictly Non-Exclusive</li>
-              <li>&bull; <strong>Taxes &amp; Fees:</strong> +13% Anguilla GenST &amp; +10% Service Charge | $0 Cleaning Fee | $3,000 Refundable Deposit</li>
-              <li>&bull; <strong>Pets &amp; Policies:</strong> Pets allowed on request | Strict 60-Day Cancellation (Direct/Trade) | Direct Desk: {SITE.conciergeEmail}</li>
+              <li>&bull; <strong>Taxes &amp; Fees:</strong> +13% Anguilla GenST, +10% Service Charge &amp; US$3/guest/night Tourism Levy | $0 Cleaning Fee | $3,000 Refundable Deposit (3 days pre-check-in)</li>
+              <li>&bull; <strong>Pets &amp; Policies:</strong> Pets allowed on request with prior approval | Festive (Dec 18–Jan 4) Request to Book | Strict 60-Day Cancellation (Direct/Trade) | Direct Desk: {SITE.conciergeEmail}</li>
             </ul>
           </div>
         </section>
