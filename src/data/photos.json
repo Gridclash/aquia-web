@@ -79,8 +79,8 @@
     {
       "index": 10,
       "category": "Wellness & Spa",
-      "label": "Private Spa Plunge Pool & Couples Massage",
-      "original_caption": "Spa Plunge Pool and Couples Massage",
+      "label": "Private Indoor Cold Spa Pool & Couples Massage",
+      "original_caption": "Indoor Cold Spa Pool and Couples Massage",
       "url": "/images/estate/2f51e70a6636.webp",
       "http_status": 200
     },
@@ -88,7 +88,7 @@
       "index": 11,
       "category": "Wellness & Spa",
       "label": "Private Sauna & Indoor Cold Spa Pool",
-      "original_caption": "Sauna and plunge pool",
+      "original_caption": "Sauna and indoor cold spa pool",
       "url": "/images/estate/5a5409d9acd4.webp",
       "http_status": 200
     },
@@ -248,7 +248,7 @@
       "category": "Wellness & Spa",
       "label": "Indoor Spa Sanctuary, Indoor Cold Spa Pool & Zen Yoga Platform",
       "original_caption": "Private Indoor Spa Sanctuary \u2014 Indoor cold & waterfall spa pool, zen yoga platform, sauna & sunlit bonsai courtyard",
-      "url": "/photos/indoor-spa-yoga-plunge.jpg",
+      "url": "/photos/indoor-spa-cold-pool.jpg",
       "http_status": 200,
       "index": 31
     },

@@ -177,7 +177,7 @@ export const COMPOUND_LEVELS: CompoundLevel[] = [
     image: SITE.photos.spaPlunge,
     gallery: [
       { url: SITE.photos.spaPlunge, caption: "Indoor Spa Sanctuary, Indoor Cold Spa Pool & Zen Yoga" },
-      { url: photoUrl(10), caption: "Private Spa Plunge Pool & Couples Massage" },
+      { url: photoUrl(10), caption: "Private Indoor Cold Spa Pool & Couples Massage" },
       { url: photoUrl(11), caption: "Private Finnish Sauna & indoor cold spa pool" },
       { url: photoUrl(24), caption: "Air-Conditioned Technogym & Pilates Studio" },
     ],

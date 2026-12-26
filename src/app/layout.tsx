@@ -76,7 +76,7 @@ const jsonLd = {
       "@id": "https://aquia.ai/#estate",
       name: "AQUIA Anguilla — Ultra-Luxury 7-Bedroom Oceanfront Estate, Spa & Cinema",
       description:
-        "Newly unveiled 15,000 sq. ft. 7-bedroom (6 Super-King en-suite suites + 1 private single bedroom), 9.5-bathroom oceanfront estate sleeping 13 on a private point in West End, Anguilla with 360-degree ocean views, heated infinity pool, indoor cold spa pool & sauna, private cinema, gym, 14-seat oceanfront dining gazebo, commercial back-of-house chef's kitchen, daily breakfast, and 5-star concierge.",
+        "Newly unveiled 15,000 sq. ft. 7-bedroom (6 Super-King en-suite suites + 1 private single bedroom), 9.5-bathroom oceanfront estate sleeping 13 on a private point in West End, Anguilla with 360-degree ocean views, heated infinity pool, indoor cold spa pool & sauna, private cinema, gym, 14-seat oceanfront dining gazebo, commercial back-of-house chef's kitchen, complimentary daily continental breakfast, and 5-star concierge.",
       identifier: "aquia-anguilla-west-end-6a3072a20fd07e001ca156ce",
       url: "https://aquia.ai/",
       checkinTime: "15:00",

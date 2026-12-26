@@ -31,7 +31,7 @@ export const SITE = {
     rooftopDining: "/images/estate/38d48ce1a937.webp",
     primarySuite: "/images/estate/558ab07e9303.webp",
     outdoorLiving: "/images/estate/8abcb1857ee5.webp",
-    spaPlunge: "/photos/indoor-spa-yoga-plunge.jpg",
+    spaPlunge: "/photos/indoor-spa-cold-pool.jpg",
     diningGazebo: "/photos/oceanfront-dining-gazebo.jpg",
     sunDeck: "/photos/oceanfront-sun-deck.jpg",
     roofYoga: "/photos/rooftop-oceanfront-yoga-deck.jpg",
