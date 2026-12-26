@@ -3,7 +3,7 @@
 Canonical URL: https://aquia.ai/
 Direct Booking Engine: https://aquia.guestybookings.com/en/properties/6a3072a20fd07e001ca156ce
 Operator: Vastward Ltd / AQUIA Anguilla
-Concierge Email: concierge@aquia.ai
+Concierge Email: stay@aquia.ai
 Address: The Arch 2640, West End, Anguilla, AI-2640
 Coordinates: 18.17087435, -63.162762
 
