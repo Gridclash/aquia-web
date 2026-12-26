@@ -77,7 +77,7 @@ function answerQuery(raw: string): ChatMsg {
     const jan = quoteStay("2027-12-18", "2027-12-25");
     return {
       role: "assistant",
-      text: `Direct Per-Night Rates (Save up to 17% vs. OTAs): First check-in Jan 2, 2027 ($8,500/nt), Early Jan 5–14 is $5,800/nt (4n min), Late Jan is $6,200/nt, High Winter is $8,500/nt, and Festive 2027/28 is $22,000/nt (+13% GenST & +10% Service Charge). Private chef & in-villa room service are available always.`,
+      text: `Direct Per-Night Rates (Save up to 17% vs. OTAs): First check-in Jan 2, 2027 ($8,500/nt), Early Jan 5–14 is $5,800/nt (4n min), Late Jan is $6,200/nt, High Winter is $8,500/nt, and Festive is split into Christmas (Dec 18–26) & New Year's (Dec 26–Jan 3) at $22,000/nt (7n standard min; flexible 5+ nights on direct request; +13% GenST & +10% Service Charge). Complimentary daily continental breakfast + year-round pay-per-order in-house chef & fine-dining chef on request.`,
       ctaHref: jan.link,
       ctaLabel: "Check Festive Dec 18–25 Direct Rate",
     };
