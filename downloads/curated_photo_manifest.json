@@ -79,8 +79,8 @@
     {
       "index": 10,
       "category": "Wellness & Spa",
-      "label": "Private Spa Plunge Pool & Couples Massage",
-      "original_caption": "Spa Plunge Pool and Couples Massage",
+      "label": "Private Indoor Cold Spa Pool & Couples Massage",
+      "original_caption": "Indoor Cold Spa Pool and Couples Massage",
       "url": "https://assets.guesty.com/f/A1SU01M9KQ88JESANF4XE7YH9XM8RC/v1",
       "http_status": 200
     },
@@ -88,7 +88,7 @@
       "index": 11,
       "category": "Wellness & Spa",
       "label": "Private Sauna & Indoor Cold Spa Pool",
-      "original_caption": "Sauna and plunge pool",
+      "original_caption": "Sauna and indoor cold spa pool",
       "url": "https://assets.guesty.com/f/A1SU01M9KQ87Q09RE5GD7PS9SKM6TH/v1",
       "http_status": 200
     },
