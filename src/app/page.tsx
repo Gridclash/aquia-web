@@ -79,7 +79,6 @@ const DINING = [
 ];
 
 export default function HomePage() {
-  const [theme, setTheme] = useState<"obsidian" | "travertine">("travertine");
   const [advisorMode, setAdvisorMode] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerDates, setDrawerDates] = useState({ checkIn: "2027-01-10", checkOut: "2027-01-15" });
@@ -96,8 +95,8 @@ export default function HomePage() {
   }, []);
 
   useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-  }, [theme]);
+    document.documentElement.setAttribute("data-theme", "travertine");
+  }, []);
 
   // Subtle GPU parallax on the mid-page Rooftop Sunset interlude + header scroll state
   useEffect(() => {
@@ -157,7 +156,7 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 sm:px-6 py-4">
           <a href="#" aria-label="AQUIA Ocean Villa & Spa" className="flex items-center">
             <img
-              src={theme === "travertine" && scrolled ? "/brand/aquia-logo-gold-lightbg.png" : "/brand/aquia-wordmark-gold.png"}
+              src={scrolled ? "/brand/aquia-logo-gold-lightbg.png" : "/brand/aquia-wordmark-gold.png"}
               alt="AQUIA"
               className="h-7 sm:h-8 w-auto object-contain"
             />
@@ -178,17 +177,6 @@ export default function HomePage() {
           </nav>
 
           <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => setTheme((t) => (t === "obsidian" ? "travertine" : "obsidian"))}
-              className={`rounded-full border px-3 py-1.5 text-[10px] uppercase tracking-[0.18em] transition ${
-                scrolled
-                  ? "aq-border aq-muted hover:border-[#C9A96E]"
-                  : "border-white/25 text-[#F3EFE6]/85 hover:border-[#C9A96E]"
-              }`}
-            >
-              {theme === "obsidian" ? "Travertine" : "Dark"}
-            </button>
             <button
               type="button"
               onClick={() => openDrawer()}
