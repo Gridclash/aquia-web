@@ -118,6 +118,44 @@ export default function RateExplorer({
         </div>
       </div>
 
+      {/* Direct-Only Value-Add Privileges (7+ Night Direct Stays) */}
+      <div className="rounded-2xl border border-[#C9A96E]/35 aq-elevated p-5 sm:p-7 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] aq-accent">
+              Exclusive Direct-Booking Privileges · Aquia.ai Only
+            </p>
+            <h3 className="font-serif text-2xl aq-ink mt-1">
+              Complimentary on 7+ Night Direct Stays (Not Offered on OTAs)
+            </h3>
+          </div>
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] aq-muted">
+            Plus Extra 2% Off via Bank Wire
+          </p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-3">
+          {[
+            [
+              "Seamless Arrival",
+              "Complimentary private VIP boat transfer from Sint Maarten (SXM) to Anguilla (or AXA FBO tarmac welcome).",
+            ],
+            [
+              "First Night at AQUIA",
+              "Complimentary private chef welcome dinner served in the 14-seat oceanfront dining gazebo.",
+            ],
+            [
+              "Wellness Pavilion Reset",
+              "Complimentary in-villa couples massage plus full cold-plunge & Scandinavian sauna contrast session.",
+            ],
+          ].map(([title, desc]) => (
+            <div key={title} className="rounded-xl border aq-border aq-surface p-4 space-y-1.5">
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] aq-accent">{title}</p>
+              <p className="text-xs aq-muted leading-relaxed">{desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* Per-Night & Stay Direct vs. OTA Calculator */}
       <div className="grid gap-8 lg:grid-cols-12">
         <div className="min-w-0 lg:col-span-5 rounded-2xl border aq-border aq-elevated p-5 sm:p-8 space-y-6">
@@ -214,12 +252,23 @@ export default function RateExplorer({
               <span className="aq-accent">$0</span>
             </div>
             <div className="flex justify-between border-t aq-border pt-3 text-base font-semibold aq-ink">
-              <span>Direct All-In Stay Total</span>
+              <span>Direct All-In Stay Total (Card)</span>
               <span className="font-serif text-xl aq-accent">{fmtUSD(directTotal)}</span>
             </div>
             <div className="rounded-lg border border-[#C9A96E]/35 bg-[#C9A96E]/10 px-4 py-2.5 text-xs aq-ink flex items-center justify-between">
               <span>Total Direct Savings vs. Airbnb/OTA</span>
               <strong className="font-mono aq-accent">SAVE {fmtUSD(staySavings)}</strong>
+            </div>
+            <div className="rounded-lg border aq-border aq-surface px-4 py-2.5 text-xs aq-ink flex items-center justify-between gap-2">
+              <div>
+                <span className="font-semibold">Bank Wire Privilege (Extra 2% Off)</span>
+                <p className="font-mono text-[10px] aq-muted mt-0.5">
+                  Save an extra {fmtUSD(Math.round(directAccommodation * 0.02))} via direct wire — no card fees
+                </p>
+              </div>
+              <strong className="font-serif text-base aq-accent shrink-0">
+                {fmtUSD(directTotal - Math.round(directAccommodation * 0.02))}
+              </strong>
             </div>
           </div>
 
@@ -229,7 +278,20 @@ export default function RateExplorer({
             rel="noopener noreferrer"
             className="flex w-full items-center justify-center rounded-full bg-[#C9A96E] px-5 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#090A0C] transition hover:opacity-90"
           >
-            Reserve {checkIn} to {checkOut} Direct
+            Instant Card Checkout · {checkIn} to {checkOut}
+          </a>
+
+          <a
+            href={`https://wa.me/17866229479?text=${encodeURIComponent(
+              `Hello AQUIA Concierge — I'd like to reserve ${checkIn} to ${checkOut} (${effectiveNights} nights, ${selectedBlock.label}) via Bank Wire with the 2% Direct Wire Privilege (est. ${fmtUSD(
+                directTotal - Math.round(directAccommodation * 0.02)
+              )} all-in). Please send wire details & hold confirmation.`
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex w-full items-center justify-center rounded-full border border-[#C9A96E] bg-[#C9A96E]/10 px-5 py-3 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] aq-accent transition hover:bg-[#C9A96E]/20"
+          >
+            Reserve via Bank Wire (Extra 2% Off · Save {fmtUSD(Math.round(directAccommodation * 0.02))})
           </a>
 
           {/* WhatsApp Pre-Filled Quote + Shareable Private Stay Proposal */}

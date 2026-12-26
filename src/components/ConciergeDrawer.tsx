@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { SITE, buildGuestyDeepLink } from "@/config/site";
 
 const PREFERENCES = [
+  "Bank Wire Payment (Extra 2% Off Direct Stay)",
   "Private Boat Charter Transfer from Sint Maarten (SXM)",
   "Anguilla (AXA) Private Aviation FBO Meet & Greet",
   "Private Chef & Bespoke Cellar Provisioning",
