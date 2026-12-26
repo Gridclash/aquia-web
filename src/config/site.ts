@@ -6,12 +6,12 @@ export const SITE = {
   identifier: "aquia-anguilla-west-end-6a3072a20fd07e001ca156ce",
   domain: "https://aquia.ai",
   bookingEngineBase: "https://aquia.guestybookings.com/en/properties/6a3072a20fd07e001ca156ce",
-  conciergeEmail: "seascapeanguilla@gmail.com",
+  conciergeEmail: "stay@aquia.ai",
   conciergePhone: "+1 (786) 622-9479",
   conciergeWhatsApp:
     "https://wa.me/17866229479?text=Hello%20AQUIA%20Concierge%20%E2%80%94%20I%20would%20like%20to%20inquire%20about%20AQUIA%20Anguilla.",
   icalLabel:
-    "Guesty Pro Live PMS / iCal Sync (available on verified trade request via seascapeanguilla@gmail.com)",
+    "Guesty Pro Live PMS / iCal Sync (available on verified trade request via stay@aquia.ai)",
   coordinatesLabel: "18°10'N · 63°09'W · WEST END, ANGUILLA",
   directSavingsHeadline: "Save up to 20% by Booking Direct",
   address: {

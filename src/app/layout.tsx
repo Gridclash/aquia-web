@@ -62,7 +62,7 @@ const jsonLd = {
       "@id": "https://aquia.ai/#organization",
       name: "Vastward Ltd / AQUIA Anguilla",
       url: "https://aquia.ai/",
-      email: "concierge@aquia.ai",
+      email: "stay@aquia.ai",
       logo: "https://aquia.ai/og/default.png",
       sameAs: [
         "https://www.airbnb.com/rooms/1708775579000563410",
