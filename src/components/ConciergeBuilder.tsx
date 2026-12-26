@@ -288,9 +288,9 @@ export default function ConciergeBuilder() {
             </div>
 
             <div className="border-t border-white/10 pt-4 text-xs text-[#CFC7BA] space-y-1">
-              <div className="uppercase tracking-[0.18em] text-[#D4B475] font-semibold">High-Value Bank Wire Option ($40,000+ Stays)</div>
+              <div className="uppercase tracking-[0.18em] text-[#D4B475] font-semibold">Direct USD Bank Wire Privilege (Extra 2% Off Accommodation)</div>
               <p>
-                For $40,000+ direct &amp; broker stays (including Festive &amp; Peak weeks), settle by direct USD bank wire via <strong>AQUIA Anguilla — Operated by Vastward Ltd</strong> with zero credit-card surcharge.
+                Settle direct &amp; broker stays by USD bank wire via <strong>AQUIA Anguilla — Operated by Vastward Ltd</strong> with zero credit-card surcharge and an extra 2% direct accommodation privilege.
               </p>
             </div>
           </aside>

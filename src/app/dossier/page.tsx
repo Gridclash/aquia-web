@@ -123,7 +123,7 @@ export default function EstateDossierPage() {
                 : "Executive Estate Dossier · 18°10'N · 63°09'W · West End, Anguilla"}
             </p>
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#525760]">
-              5.0 Rated · 22 Reviews · Top 1%
+              5.0 Rated · 22 Verified Early Reviews · Top 5% on Airbnb
             </p>
           </div>
           {proposalCheckIn && (
@@ -144,7 +144,7 @@ export default function EstateDossierPage() {
             className="w-[240px] sm:w-[300px] h-auto object-contain"
           />
           <p className="text-sm text-[#525760] max-w-3xl leading-relaxed">
-            15,000 sq. ft. private two-building oceanfront smart estate at The Arch in West End, Anguilla — pairing a 4-level oceanfront Main Residence with a dedicated 2-level Wellness, Cinema &amp; Guest Pavilion. First bookable check-in January 2, 2027. Save up to 20% by booking direct.
+            15,000 sq. ft. private two-building oceanfront smart estate at The Arch in West End, Anguilla — pairing a 4-level oceanfront Main Residence with a dedicated 2-level Wellness, Cinema &amp; Guest Pavilion. First bookable check-in January 2, 2027. Save up to 17% by booking direct.
           </p>
           <div className="overflow-hidden rounded-xl border border-[#141517]/15 h-60">
             <img
@@ -193,7 +193,7 @@ export default function EstateDossierPage() {
               2027–2028 Per-Night {grossRates ? "Gross (incl. 15% Advisor Comm)" : "Direct"} Rate Schedule (USD)
             </h2>
             <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#9C7A3C]">
-              {grossRates ? "15% Advisor Commission Included" : "Save up to 20% Direct"} · +13% GenST &amp; +10% Service Charge
+              {grossRates ? "15% Advisor Commission Included" : "Save up to 17% Direct"} · +13% GenST &amp; +10% Service Charge
             </span>
           </div>
           <div className="overflow-hidden rounded-xl border border-[#141517]/15 bg-white">

@@ -43,11 +43,12 @@ function quoteStay(ci: string, co: string, guests = 10) {
     directNet += findRateForIso(cur).price;
   }
   const gst = Math.round(directNet * kb.markups.gst);
-  const directTotal = directNet + gst;
+  const serviceCharge = Math.round(directNet * 0.10);
+  const directTotal = directNet + gst + serviceCharge;
   const airbnbNet = Math.round(directNet * (1 + kb.markups.airbnb));
-  const airbnbTotal = airbnbNet + Math.round(airbnbNet * kb.markups.gst);
+  const airbnbTotal = airbnbNet + Math.round(airbnbNet * (kb.markups.gst + 0.10));
   const savings = airbnbTotal - directTotal;
-  return { nights, directNet, gst, directTotal, airbnbTotal, savings, link: buildGuestyDeepLink(ci, co, guests) };
+  return { nights, directNet, gst, serviceCharge, directTotal, airbnbTotal, savings, link: buildGuestyDeepLink(ci, co, guests) };
 }
 
 function answerQuery(raw: string): ChatMsg {
@@ -66,19 +67,19 @@ function answerQuery(raw: string): ChatMsg {
     const res = quoteStay(ci, co);
     return {
       role: "assistant",
-      text: `For ${ci} to ${co} (${res.nights} nights): Direct Net is $${res.directNet.toLocaleString()} + $${res.gst.toLocaleString()} (13% Anguilla GST) = $${res.directTotal.toLocaleString()} USD ($0 cleaning fee). That saves you $${res.savings.toLocaleString()} USD compared to Airbnb (+18.34% markup).`,
+      text: `For ${ci} to ${co} (${res.nights} nights): Direct Net is $${res.directNet.toLocaleString()} + $${res.gst.toLocaleString()} (13% Anguilla GenST) + $${res.serviceCharge.toLocaleString()} (10% Service Charge) = $${res.directTotal.toLocaleString()} USD ($0 cleaning fee). That saves you $${res.savings.toLocaleString()} USD compared to Airbnb (+18.34% markup).`,
       ctaHref: res.link,
       ctaLabel: `Book ${ci} → ${co} Direct`,
     };
   }
 
   if (q.includes("christmas") || q.includes("soft-opening") || q.includes("festive") || q.includes("nye") || q.includes("jan")) {
-    const jan = quoteStay("2027-01-05", "2027-01-09");
+    const jan = quoteStay("2027-12-18", "2027-12-25");
     return {
       role: "assistant",
-      text: `Direct Per-Night Rates (Save up to 20% vs. OTAs): First check-in Jan 2, 2027 ($8,500/nt), Early Jan 5–14 is $5,800/nt (4n min), Late Jan is $6,200/nt, High Winter is $8,500/nt, and Festive 2027/28 is $22,000/nt (+13% GenST & +10% Service Charge). Private chef & in-villa room service are available always.`,
+      text: `Direct Per-Night Rates (Save up to 17% vs. OTAs): First check-in Jan 2, 2027 ($8,500/nt), Early Jan 5–14 is $5,800/nt (4n min), Late Jan is $6,200/nt, High Winter is $8,500/nt, and Festive 2027/28 is $22,000/nt (+13% GenST & +10% Service Charge). Private chef & in-villa room service are available always.`,
       ctaHref: jan.link,
-      ctaLabel: "Check Jan 5–9 Direct Rate",
+      ctaLabel: "Check Festive Dec 18–25 Direct Rate",
     };
   }
 
@@ -86,9 +87,9 @@ function answerQuery(raw: string): ChatMsg {
     const feb = quoteStay("2027-02-01", "2027-02-06");
     return {
       role: "assistant",
-      text: `Save up to 20% by booking direct at Aquia.ai — avoiding OTA markups (Airbnb +18.34%, Booking.com +17.65%, Vrbo +13.64%). Per-night direct rates run from $5,800/nt (Low/Soft Opening) to $8,500/nt (High Winter) and $22,000/nt (Festive) +13% GenST & +10% Service Charge.`,
+      text: `Save up to 17% by booking direct at Aquia.ai (15.5% off Airbnb by card, 17.2% via Bank Wire) — avoiding OTA markups (Airbnb +18.34%, Booking.com +17.65%, Vrbo +13.64%). Per-night direct rates run from $5,800/nt (Low/Soft Opening) to $8,500/nt (High Winter) and $22,000/nt (Festive) +13% GenST & +10% Service Charge.`,
       ctaHref: feb.link,
-      ctaLabel: "Lock In Direct Rate (Save up to 20%)",
+      ctaLabel: "Lock In Direct Rate (Save up to 17%)",
     };
   }
 

@@ -52,15 +52,26 @@ export default function RateExplorer({
 
   const effectiveNights = Math.max(nights, selectedBlock.minNights);
 
-  // Per-night math
-  const directNightNet = selectedBlock.price;
+  const checkIn = selectedBlock.startDate;
+  const checkOut = addDays(checkIn, effectiveNights);
+
+  // Night-by-night stay math across seasonal blocks (matches Guesty Pro exact pricing on cross-season stays)
+  const directAccommodation = useMemo(() => {
+    let sum = 0;
+    for (let i = 0; i < effectiveNights; i++) {
+      const iso = addDays(checkIn, i);
+      const match = BLOCKS.find((b) => iso >= b.startDate && iso <= b.endDate);
+      sum += match ? match.price : selectedBlock.price;
+    }
+    return sum;
+  }, [checkIn, effectiveNights, selectedBlock.price]);
+
+  const directNightNet = Math.round(directAccommodation / effectiveNights);
   const directNightAllIn = Math.round(directNightNet * (1 + COMBINED_TAX_SC));
   const otaNightNet = Math.round(directNightNet * (1 + AIRBNB_MARKUP));
   const otaNightAllIn = Math.round(otaNightNet * (1 + COMBINED_TAX_SC));
   const nightSavings = otaNightAllIn - directNightAllIn;
 
-  // Stay math
-  const directAccommodation = directNightNet * effectiveNights;
   const directGst = Math.round(directAccommodation * GST_RATE);
   const directServiceCharge = Math.round(directAccommodation * SERVICE_CHARGE_RATE);
   const directTotal = directAccommodation + directGst + directServiceCharge;
@@ -76,8 +87,6 @@ export default function RateExplorer({
     return BLOCKS;
   }, [filter]);
 
-  const checkIn = selectedBlock.startDate;
-  const checkOut = addDays(checkIn, effectiveNights);
   const deepLink = `${SITE.bookingEngineBase}?checkIn=${checkIn}&checkOut=${checkOut}&minOccupancy=4`;
 
   return (
@@ -87,7 +96,7 @@ export default function RateExplorer({
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="space-y-2.5 max-w-2xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#C9A96E]/45 bg-[#C9A96E]/10 px-3.5 py-1 font-mono text-[10px] uppercase tracking-[0.22em] aq-accent">
-              Direct Estate Privilege · Save up to 20% by Booking Direct
+              Direct Estate Privilege · Save up to 17% by Booking Direct
             </div>
             <h3 className="font-serif text-2xl md:text-4xl aq-ink">
               Per-Night Direct Estate Rates — From $5,800 / Night
@@ -103,7 +112,7 @@ export default function RateExplorer({
               rel="noopener noreferrer"
               className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#C9A96E] px-6 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#090A0C] transition hover:opacity-90"
             >
-              Book Direct &amp; Save Up to 20%
+              Book Direct &amp; Save Up to 17%
             </a>
             {onCurateStay && (
               <button
@@ -450,7 +459,7 @@ export default function RateExplorer({
             </table>
           </div>
           <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.14em] aq-muted">
-            All rates USD per night · 13% Anguilla GenST + 10% Service Charge · $3,000 refundable damage hold authorized 3 days pre-checkout · Wire settlement available for stays &gt;$20,000.
+            All rates USD per night · 13% Anguilla GenST + 10% Service Charge · $3,000 refundable damage hold authorized 3 days pre-checkout · Direct USD bank wire settlement available (extra 2% off accommodation).
           </p>
         </div>
       </div>

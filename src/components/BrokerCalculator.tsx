@@ -29,7 +29,7 @@ export default function BrokerCalculator() {
         <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
           <div>
             <div className="text-xs uppercase tracking-[0.2em] text-[#D4B475]">Interactive Commission Calculator</div>
-            <h2 className="text-2xl font-serif text-white mt-1">Net vs. Commissionable Rack (All 32 Windows)</h2>
+            <h2 className="text-2xl font-serif text-white mt-1">Net vs. Commissionable Rack (All {ratesData.blocks.length} Windows)</h2>
           </div>
           <div className="flex gap-2">
             {([10, 15, 20] as const).map((pct) => (
@@ -73,7 +73,7 @@ export default function BrokerCalculator() {
           <div className="rounded-lg bg-[#181D27] p-4 border border-[#D4B475]/40">
             <div className="text-xs uppercase tracking-wider text-[#D4B475]">Rack Rate ({commPct}% Gross-Up)</div>
             <div className="text-2xl font-serif text-[#D4B475] mt-1">${rackNightly.toLocaleString()}<span className="text-xs text-[#A6A095]">/nt</span></div>
-            <div className="text-xs text-[#A6A095] mt-1">+13% Anguilla GST applies</div>
+            <div className="text-xs text-[#A6A095] mt-1">+13% GenST &amp; +10% Service Charge apply</div>
           </div>
           <div className="rounded-lg bg-[#181D27] p-4 border border-white/10">
             <div className="text-xs uppercase tracking-wider text-[#A6A095]">Broker Earned (5-Night Stay)</div>

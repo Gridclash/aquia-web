@@ -6,6 +6,10 @@ export const metadata: Metadata = {
   title: "Digital Guest Compendium | AQUIA Anguilla",
   description:
     "Guest welcome guide for AQUIA West End Anguilla — estate spaces, 14-seat dining gazebo, curated West End beaches & restaurants, AXA/SXM VIP transfers & concierge.",
+  robots: {
+    index: false,
+    follow: false,
+  },
   alternates: {
     canonical: "/welcome",
   },

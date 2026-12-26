@@ -39,6 +39,8 @@ export default function ConciergeDrawer({
   const [selectedPrefs, setSelectedPrefs] = useState<string[]>([]);
   const [notes, setNotes] = useState("");
   const [error, setError] = useState("");
+  const [sending, setSending] = useState(false);
+  const [deliveryStatus, setDeliveryStatus] = useState<"idle" | "sent" | "fallback">("idle");
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
@@ -54,7 +56,7 @@ export default function ConciergeDrawer({
     );
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !email.includes("@")) {
       setError("Please enter your name and a valid email address.");
@@ -65,7 +67,32 @@ export default function ConciergeDrawer({
       return;
     }
     setError("");
-    setSubmitted(true);
+    setSending(true);
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${SITE.conciergeEmail}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          _subject: `AQUIA Anguilla Direct Stay Brief — ${name} (${flexible ? "Flexible Dates" : `${checkIn} to ${checkOut}`})`,
+          _template: "table",
+          _captcha: "false",
+          name,
+          email,
+          phone: phone || "Not provided",
+          callback_timezone: callbackTz,
+          dates: flexible ? "Flexible Dates" : `${checkIn} to ${checkOut}`,
+          party: `${adults} Adults, ${children} Children, ${staff} Staff/Security`,
+          preferences: selectedPrefs.length ? selectedPrefs.join("; ") : "None specified",
+          notes: notes || "None",
+        }),
+      });
+      setDeliveryStatus(res.ok ? "sent" : "fallback");
+    } catch {
+      setDeliveryStatus("fallback");
+    } finally {
+      setSending(false);
+      setSubmitted(true);
+    }
   };
 
   const totalGuests = Math.min(13, adults + children);
@@ -133,10 +160,12 @@ export default function ConciergeDrawer({
           <div className="mt-8 space-y-6">
             <div className="rounded-2xl border border-[#C9A96E]/45 aq-elevated p-6 space-y-4">
               <p className="font-mono text-[10px] uppercase tracking-[0.22em] aq-accent">
-                Curated Brief Prepared
+                {deliveryStatus === "sent" ? "Direct Brief Sent to AQUIA Estate Desk" : "Curated Brief Prepared"}
               </p>
               <h3 className="font-serif text-2xl aq-ink">
-                Thank you, {name}. Your AQUIA stay brief is ready.
+                {deliveryStatus === "sent"
+                  ? `Thank you, ${name}. Your AQUIA stay brief has been delivered to stay@aquia.ai.`
+                  : `Thank you, ${name}. Your AQUIA stay brief is ready.`}
               </h3>
               <div className="space-y-1.5 border-t aq-border pt-4 font-mono text-xs aq-muted">
                 <div>
@@ -167,7 +196,7 @@ export default function ConciergeDrawer({
                     rel="noopener noreferrer"
                     className="flex w-full items-center justify-center rounded-full bg-[#C9A96E] px-6 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#090A0C]"
                   >
-                    View Instant Direct Rate &amp; Reserve (Save up to 20%)
+                    View Instant Direct Rate &amp; Reserve (Save up to 17%)
                   </a>
                   <a
                     href={whatsappBriefUrl}
@@ -369,7 +398,7 @@ export default function ConciergeDrawer({
               type="submit"
               className="w-full rounded-full bg-[#C9A96E] px-6 py-4 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#090A0C] transition hover:opacity-90"
             >
-              Prepare Direct Stay Brief (Save up to 20%)
+              {sending ? "Sending Brief to AQUIA Estate Desk…" : "Send Direct Stay Brief (Save up to 17%)"}
             </button>
           </form>
         )}

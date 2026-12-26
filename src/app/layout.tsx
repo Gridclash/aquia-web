@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://aquia.ai"),
   title: "AQUIA Anguilla | 7-Bedroom Oceanfront Estate, Spa & Cinema",
   description:
-    "Book AQUIA direct at Aquia.ai and save up to 20% vs. OTAs — 15,000 sq. ft. 7-BR, 9.5-BA West End Anguilla oceanfront estate with 2 pools, spa, cinema & concierge.",
+    "Book AQUIA direct at Aquia.ai and save up to 17% vs. OTAs — 15,000 sq. ft. 7-BR, 9.5-BA West End Anguilla oceanfront estate with 2 pools, spa, cinema & concierge.",
   alternates: {
     canonical: "/",
   },
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "AQUIA Anguilla | 7-Bedroom Oceanfront Luxury Estate, Spa & Cinema",
     description:
-      "15,000 sq. ft. 7-BR (6 Super-King suites + 1 private single), 9.5-BA West End Anguilla oceanfront estate sleeping 13 with 2 pools, sauna, cinema & concierge. Save up to 20% direct.",
+      "15,000 sq. ft. 7-BR (6 Super-King suites + 1 private single), 9.5-BA West End Anguilla oceanfront estate sleeping 13 with 2 pools, sauna, cinema & concierge. Save up to 17% direct.",
     url: "https://aquia.ai/",
     type: "website",
     locale: "en_US",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "AQUIA Anguilla | 7-Bedroom Oceanfront Luxury Estate",
     description:
-      "Book direct at AQUIA Anguilla — 7 bedrooms (6 Super-King suites + 1 single), sleeps 13, 2 pools, private spa, cinema & 14-seat gazebo. Save up to 20% direct.",
+      "Book direct at AQUIA Anguilla — 7 bedrooms (6 Super-King suites + 1 single), sleeps 13, 2 pools, private spa, cinema & 14-seat gazebo. Save up to 17% direct.",
     images: [HERO_IMAGE],
   },
 };

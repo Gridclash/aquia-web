@@ -367,7 +367,7 @@ export default function PortalZoomHero({ onOpenConcierge }: PortalZoomHeroProps)
               rel="noopener noreferrer"
               className="rounded-full border border-white/35 bg-black/40 px-6 py-3 text-[11px] uppercase tracking-[0.2em] text-white backdrop-blur-sm hover:border-[#dec28e] transition-colors"
             >
-              Book Direct · Save up to 20%
+              Book Direct · Save up to 17%
             </a>
           </div>
         </div>

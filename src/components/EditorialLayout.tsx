@@ -83,9 +83,9 @@ export default function EditorialLayout({
 
         <section className="rounded-2xl border border-[#D4B475]/45 bg-[#131720] p-6 md:p-8 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <div className="text-xs uppercase tracking-widest text-[#D4B475]">Direct Booking Advantage (Save 15%–18% vs. OTAs)</div>
+            <div className="text-xs uppercase tracking-widest text-[#D4B475]">Direct Booking Advantage (Save up to 17% vs. OTAs)</div>
             <h2 className="text-2xl font-serif mt-1">{ctaLabel}</h2>
-            <p className="text-sm text-[#A6A095] mt-1">$0 Cleaning Fee &bull; 13% Anguilla GST &bull; Direct Instant Quote on Guesty</p>
+            <p className="text-sm text-[#A6A095] mt-1">$0 Cleaning Fee &bull; +13% Anguilla GenST &amp; +10% Service Charge &bull; Direct Instant Quote on Guesty</p>
           </div>
           <a
             href={deepLink}

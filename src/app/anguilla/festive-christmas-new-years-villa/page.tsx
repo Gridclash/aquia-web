@@ -5,13 +5,13 @@ import { SITE } from "@/config/site";
 export const metadata: Metadata = {
   title: "Festive Christmas & New Year's Villa in Anguilla | AQUIA",
   description:
-    "Book AQUIA direct in West End, Anguilla and save up to 20% vs. OTAs — Soft Opening from $5,800/nt, High Winter $8,500/nt, Festive $22,000/nt (7-night min).",
+    "Book AQUIA direct in West End, Anguilla and save up to 17% vs. OTAs — Inaugural Season from $5,800/nt, High Winter $8,500/nt, Festive $22,000/nt (7-night min).",
   alternates: {
     canonical: "/anguilla/festive-christmas-new-years-villa",
   },
   openGraph: {
     title: "Christmas & New Year's Luxury Villa in Anguilla — AQUIA",
-    description: "Book direct at Aquia.ai and save up to 20% vs. OTAs on AQUIA's 7-BR West End oceanfront estate.",
+    description: "Book direct at Aquia.ai and save up to 17% vs. OTAs on AQUIA's 7-BR West End oceanfront estate.",
     url: "https://aquia.ai/anguilla/festive-christmas-new-years-villa",
     images: ["/og/default.png"],
   },
@@ -23,14 +23,14 @@ export default function FestivePage() {
       slug="festive-christmas-new-years-villa"
       eyebrow="Soft Opening & Festive 2027–2029 · West End Anguilla"
       title="Christmas & New Year's Oceanfront Estate in Anguilla"
-      intro="Anguilla's premier 7-bedroom oceanfront villas normally sell out 12 months before Festive. Book AQUIA direct from January 2, 2027 onward at transparent per-night rates — saving up to 20% vs. OTAs and up to 50% off peak rates during Soft Opening."
+      intro="Anguilla's premier 7-bedroom oceanfront villas normally sell out 12 months before Festive. Book AQUIA direct from January 2, 2027 onward at transparent per-night net rates — saving up to 17% vs. OTAs (including an extra 2% Bank Wire privilege)."
       heroImage={SITE.photos.infinityHero}
-      ctaCheckIn="2027-01-05"
-      ctaCheckOut="2027-01-10"
-      ctaLabel="Reserve Direct From $5,800/nt (Save up to 20% vs. OTAs)"
+      ctaCheckIn="2027-12-18"
+      ctaCheckOut="2027-12-25"
+      ctaLabel="Reserve Festive Direct — $22,000/nt (Save up to 17% vs. OTAs)"
       faqs={[
         { q: "What are AQUIA's minimum stay requirements for Soft Opening and Festive?", a: "First bookable check-in is January 2, 2027. Soft Opening January stays carry a 4-night minimum (from $5,800/nt Net Direct, MLK Weekend 3n min), High Winter 4–5 nights ($8,500/nt), and Festive 2027/28 & 2028/29 carry a 7-night minimum ($22,000/nt Net Direct). Private chef & in-villa room service are available always." },
-        { q: "How much do I save booking AQUIA direct vs. Airbnb or Booking.com?", a: "Booking directly via Aquia.ai carries 0% OTA commission markup — saving up to 20% compared to Airbnb (+18.34% markup), Booking.com (+17.65%), and Vrbo (+13.64%)." },
+        { q: "How much do I save booking AQUIA direct vs. Airbnb or Booking.com?", a: "Booking directly via Aquia.ai carries 0% OTA commission markup — saving 15.5% vs. Airbnb (+18.34% markup) by card, or 17.2% with our extra 2% Bank Wire privilege, plus savings vs. Booking.com (+17.65%) and Vrbo (+13.64%)." },
         { q: "Does AQUIA accommodate multi-generational Festive gatherings?", a: "Yes — AQUIA sleeps 13 guests across 7 Bedrooms (6 Super-King En-Suites + 1 Private Single Bedroom), 9.5 bathrooms, a 14-seat oceanfront dining gazebo, rooftop dining four floors up, private spa, and cinema." },
       ]}
     >

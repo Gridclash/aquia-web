@@ -219,7 +219,7 @@ export default function HomePage() {
               ["15,000", "Square Feet Oceanfront"],
               ["7 Bedrooms", "9.5 Bathrooms · Sleeps 13"],
               ["2 Pools, Spa & Hot Tub", "Outdoor Infinity Pool · Indoor Spa Cold Plunge Pool"],
-              ["Save up to 20%", "By Booking Direct"],
+              ["Save up to 17%", "By Booking Direct"],
             ].map(([big, label]) => (
               <div key={big} className="space-y-2">
                 <p className="font-serif text-2xl sm:text-3xl aq-accent leading-snug">{big}</p>
@@ -244,7 +244,7 @@ export default function HomePage() {
           <div className="pointer-events-none absolute inset-0 z-10 bg-black/45" />
           <div className="pointer-events-none relative z-20 max-w-2xl px-6 text-center space-y-3">
             <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#C9A96E]">
-              5.0 · 22 Reviews · Top 1%
+              5.0 · 22 Verified Early Reviews · Top 5% on Airbnb
             </p>
             <h2 className="font-serif text-3xl sm:text-5xl text-[#F3EFE6] font-normal leading-tight">
               On the Water on 3 Sides — Ocean Views From Almost Everywhere.
@@ -342,7 +342,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Per-Night Direct Rates & Save Up to 20% Calculator */}
+      {/* Per-Night Direct Rates & Save Up to 17% Calculator */}
       <section id="rates" className="border-t aq-border py-20 md:py-32">
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
           <RateExplorer onCurateStay={(dates) => openDrawer(dates)} />
@@ -433,7 +433,7 @@ export default function HomePage() {
           <div>
             <p className="font-serif text-base aq-ink leading-none">From $5,800 / night</p>
             <p className="font-mono text-[9px] uppercase tracking-[0.16em] aq-accent mt-1">
-              Save up to 20% Direct
+              Save up to 17% Direct
             </p>
           </div>
           <a

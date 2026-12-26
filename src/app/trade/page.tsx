@@ -51,7 +51,7 @@ export default function TradePage() {
           </div>
           <h1 className="text-3xl md:text-5xl font-serif mt-3">AQUIA Anguilla — Luxury Broker &amp; Advisor Portal</h1>
           <p className="text-[#CFC7BA] mt-3 max-w-3xl text-sm md:text-base">
-            <strong>AQUIA Anguilla — Operated by Vastward Ltd</strong> (strictly non-exclusive). For Q1 2027 stays, brokers earn <strong>15% Launch Sprint Commission</strong> (10% standard ongoing; net-plus-markup contracts welcome). All rates are per-night Net Accommodation (+13% Anguilla GenST &amp; +10% Service Charge, $0 cleaning fee). Direct bookings save up to 20% vs. OTAs.
+            <strong>AQUIA Anguilla — Operated by Vastward Ltd</strong> (strictly non-exclusive). For Q1 2027 stays, brokers earn <strong>15% Launch Sprint Commission</strong> (10% standard ongoing; net-plus-markup contracts welcome). All rates are per-night Net Accommodation (+13% Anguilla GenST &amp; +10% Service Charge, $0 cleaning fee). Direct bookings save up to 17% vs. OTAs.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
             <div className="rounded-xl bg-[#0B0D10]/80 border border-[#D4B475]/40 p-4">
@@ -72,9 +72,9 @@ export default function TradePage() {
           </div>
           <div className="mt-5 rounded-xl border border-[#D4B475]/40 bg-[#0B0D10]/90 p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
             <div>
-              <div className="text-xs uppercase tracking-[0.2em] text-[#D4B475] font-semibold">High-Value Bank Wire Option ($40,000+ Direct &amp; Broker Stays)</div>
+              <div className="text-xs uppercase tracking-[0.2em] text-[#D4B475] font-semibold">Direct USD Bank Wire Privilege (Extra 2% Off Direct Accommodation)</div>
               <p className="text-xs text-[#CFC7BA] mt-1">
-                Settle $40,000+ Festive &amp; Peak stays by direct USD bank wire via <strong>Vastward Ltd</strong> with zero credit-card surcharge (saving $2,900–$5,070 in card processing drag on $70k–$130k bookings).
+                Settle direct &amp; trade stays by USD bank wire via <strong>Vastward Ltd</strong> with zero credit-card surcharge and an extra 2% privilege on direct accommodation rates.
               </p>
             </div>
             <a href={`mailto:${SITE.conciergeEmail}?subject=AQUIA%20Trade%20Wire%20%26%20Founding%20Fill%20Hold`} className="shrink-0 px-4 py-2 rounded-lg bg-[#D4B475] text-[#0B0D10] text-xs font-bold uppercase tracking-wider text-center">
@@ -104,7 +104,7 @@ export default function TradePage() {
               className="block rounded-xl border border-white/15 bg-[#181D27] p-5 hover:border-[#D4B475] transition"
             >
               <div className="text-xs uppercase tracking-widest text-[#D4B475]">CSV Data</div>
-              <div className="font-serif text-lg text-white mt-1">32-Window Net &amp; Rack CSV</div>
+              <div className="font-serif text-lg text-white mt-1">27-Window Net &amp; Rack CSV</div>
               <div className="text-xs text-[#A6A095] mt-2">Import into agency CRM / ERP &rarr;</div>
             </a>
             <a
@@ -132,8 +132,8 @@ export default function TradePage() {
             <h3 className="font-serif text-xl text-[#D4B475] mb-2">Commercial &amp; Booking Terms</h3>
             <ul className="space-y-1.5">
               <li>&bull; <strong>Exclusivity:</strong> Strictly Non-Exclusive</li>
-              <li>&bull; <strong>Taxes &amp; Fees:</strong> +13% Anguilla GST | $0 Cleaning Fee | $3,000 Refundable Deposit</li>
-              <li>&bull; <strong>Cancellation:</strong> Strict 60-Day (Direct/Trade) | Direct Desk: {SITE.conciergeEmail}</li>
+              <li>&bull; <strong>Taxes &amp; Fees:</strong> +13% Anguilla GenST &amp; +10% Service Charge | $0 Cleaning Fee | $3,000 Refundable Deposit</li>
+              <li>&bull; <strong>Pets &amp; Policies:</strong> Pets allowed on request | Strict 60-Day Cancellation (Direct/Trade) | Direct Desk: {SITE.conciergeEmail}</li>
             </ul>
           </div>
         </section>
