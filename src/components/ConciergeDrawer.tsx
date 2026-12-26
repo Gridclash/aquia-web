@@ -69,23 +69,24 @@ export default function ConciergeDrawer({
     setError("");
     setSending(true);
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${SITE.conciergeEmail}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          _subject: `AQUIA Anguilla Direct Stay Brief — ${name} (${flexible ? "Flexible Dates" : `${checkIn} to ${checkOut}`})`,
-          _template: "table",
-          _captcha: "false",
-          name,
-          email,
-          phone: phone || "Not provided",
-          callback_timezone: callbackTz,
-          dates: flexible ? "Flexible Dates" : `${checkIn} to ${checkOut}`,
-          party: `${adults} Adults, ${children} Children, ${staff} Staff/Security`,
-          preferences: selectedPrefs.length ? selectedPrefs.join("; ") : "None specified",
-          notes: notes || "None",
-        }),
-      });
+      const res = await fetch(
+        "https://script.google.com/macros/s/AKfycbw--ubZfW171yntqV-3nkrg_OqAMpIRFrL-ikiCrwtKPguag4UI5p1QxWT2slYQPgnX/exec",
+        {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            _subject: `AQUIA Anguilla Direct Stay Brief — ${name} (${flexible ? "Flexible Dates" : `${checkIn} to ${checkOut}`})`,
+            name,
+            email,
+            phone: phone || "Not provided",
+            callback_timezone: callbackTz,
+            dates: flexible ? "Flexible Dates" : `${checkIn} to ${checkOut}`,
+            party: `${adults} Adults, ${children} Children, ${staff} Staff/Security`,
+            preferences: selectedPrefs.length ? selectedPrefs.join("; ") : "None specified",
+            notes: notes || "None",
+          }),
+        }
+      );
       setDeliveryStatus(res.ok ? "sent" : "fallback");
     } catch {
       setDeliveryStatus("fallback");
