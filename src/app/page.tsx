@@ -205,7 +205,15 @@ export default function HomePage() {
 
       {/* Quiet, Serene Estate Essence Strip */}
       <section className="border-b aq-border py-14 sm:py-20">
-        <div className="mx-auto max-w-6xl px-5 sm:px-6">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6 space-y-10">
+          <div className="mx-auto max-w-3xl text-center space-y-2">
+            <p className="font-mono text-[10px] uppercase tracking-[0.26em] aq-accent">
+              The Arch 2640 · West End, Anguilla
+            </p>
+            <h1 className="font-serif text-3xl sm:text-5xl aq-ink font-normal leading-tight">
+              AQUIA Anguilla — 15,000 sq. ft. 7-Bedroom Oceanfront Estate
+            </h1>
+          </div>
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 text-center">
             {[
               ["15,000", "Square Feet Oceanfront"],
@@ -362,6 +370,28 @@ export default function HomePage() {
           <div className="flex justify-center">
             <AquiaBrassSign variant="plaque" />
           </div>
+          <nav aria-label="Explore Anguilla & Estate Guides" className="border-t aq-border pt-7">
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] aq-accent mb-3 text-center sm:text-left">
+              Explore Anguilla &amp; Estate Guides
+            </p>
+            <div className="flex flex-wrap justify-center sm:justify-start gap-x-6 gap-y-2.5 text-xs aq-muted">
+              <Link href="/anguilla/7-bedroom-oceanfront-estate" className="hover:aq-accent transition">
+                7-Bedroom Oceanfront Estate
+              </Link>
+              <Link href="/anguilla/festive-christmas-new-years-villa" className="hover:aq-accent transition">
+                Festive &amp; New Year&apos;s 2027–2029
+              </Link>
+              <Link href="/anguilla/getting-here-sxm-to-axa" className="hover:aq-accent transition">
+                Private Jet (AXA) &amp; SXM Transfers
+              </Link>
+              <Link href="/anguilla/dining-beaches-concierge" className="hover:aq-accent transition">
+                West End Dining &amp; Beaches
+              </Link>
+              <Link href="/concierge" className="hover:aq-accent transition">
+                Pre-Arrival Concierge &amp; Stay Designer
+              </Link>
+            </div>
+          </nav>
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between border-t aq-border pt-7">
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] aq-muted">
             {advisorMode

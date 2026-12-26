@@ -3,12 +3,16 @@ import EditorialLayout from "@/components/EditorialLayout";
 import { SITE } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "West End Anguilla Dining, Beaches & Private Chef Concierge | AQUIA",
+  title: "West End Anguilla Dining, Beaches & Concierge | AQUIA",
   description:
-    "Explore AQUIA's 4 private oceanfront dining venues (14-seat gazebo, rooftop dining 4 floors up, kitchen bar & outdoor living) plus Meads Bay, Blanchards, Savi Beach Club & Malliouhana.",
+    "Explore AQUIA's 4 private oceanfront dining venues (14-seat gazebo, 4th-floor rooftop deck, guest kitchen) plus Meads Bay, Blanchards & Cap Juluca nearby.",
+  alternates: {
+    canonical: "/anguilla/dining-beaches-concierge",
+  },
   openGraph: {
     title: "West End Anguilla Dining, Beaches & Concierge — AQUIA",
     description: "Four distinct private-chef dining venues at AQUIA plus Anguilla's best West End beaches.",
+    url: "https://aquia.ai/anguilla/dining-beaches-concierge",
     images: ["/og/default.png"],
   },
 };

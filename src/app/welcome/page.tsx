@@ -5,10 +5,14 @@ import { SITE } from "@/config/site";
 export const metadata: Metadata = {
   title: "Digital Guest Compendium | AQUIA Anguilla",
   description:
-    "Mobile-first guest welcome guide for AQUIA West End Anguilla — estate spaces, 4 dining venues, curated beaches & restaurants, AXA/SXM VIP transfers, and 1-tap concierge.",
+    "Guest welcome guide for AQUIA West End Anguilla — estate spaces, 14-seat dining gazebo, curated West End beaches & restaurants, AXA/SXM VIP transfers & concierge.",
+  alternates: {
+    canonical: "/welcome",
+  },
   openGraph: {
     title: "AQUIA Anguilla — Digital Guest Compendium",
     description: "Everything for your stay at AQUIA: 4 dining venues, private spa & cinema, West End beaches & 1-tap concierge.",
+    url: "https://aquia.ai/welcome",
     images: ["/og/default.png"],
   },
 };

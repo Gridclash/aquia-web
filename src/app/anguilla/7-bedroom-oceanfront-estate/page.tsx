@@ -3,12 +3,16 @@ import EditorialLayout from "@/components/EditorialLayout";
 import { SITE } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "7-Bedroom Oceanfront Luxury Estate in Anguilla (Sleeps 13) | AQUIA",
+  title: "7-Bedroom Oceanfront Luxury Estate in Anguilla | AQUIA",
   description:
-    "Designed for multi-generational families, milestone celebrations & C-suite retreats: 7 bedrooms (6 Super-King en-suite suites + 1 private single bedroom), 9.5 baths, sleeps 13, private spa, cinema, gym & Complimentary Daily Breakfast Included • 4 Living Rooms • 2 Private Pools & Wellness Spa: 1 outdoor heated oceanfront infinity pool + 1 indoor spa cold-plunge pool paired with a private sauna, Couples Massage Suite & Large Ocean-View Balcony • Private Gym with Pilates Reformer • Cinema, Arcade Room, Bar & Pool Table • 4th-Floor Rooftop Bar & Sunset Dining Deck • Charcoal Rotisserie & Gas BBQ Area.",
+    "15,000 sq. ft. 7-BR (6 Super-King en-suites + 1 private single), 9.5-BA West End Anguilla estate sleeping 13 with 2 pools, sauna, cinema, gym & concierge.",
+  alternates: {
+    canonical: "/anguilla/7-bedroom-oceanfront-estate",
+  },
   openGraph: {
     title: "7-Bedroom Oceanfront Estate in Anguilla — AQUIA",
-    description: "7 bedrooms (6 Super-King en-suites + 1 private single bedroom), 9.5 baths, sleeps 13 in West End Anguilla. Pets welcome with prior approval.",
+    description: "7 bedrooms (6 Super-King en-suites + 1 private single bedroom), 9.5 baths, sleeps 13 in West End, Anguilla.",
+    url: "https://aquia.ai/anguilla/7-bedroom-oceanfront-estate",
     images: ["/og/default.png"],
   },
 };

@@ -3,9 +3,19 @@ import ConciergeBuilder from "@/components/ConciergeBuilder";
 import { SITE } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Pre-Arrival Concierge & Stay Designer | AQUIA Anguilla (Complimentary Daily Breakfast Included • 4 Living Rooms • 2 Pools & Sauna • Cinema/Arcade/Bar • Rooftop Bar • Charcoal Rotisserie & Gas BBQ)",
+  title: "Pre-Arrival Concierge & Stay Designer | AQUIA Anguilla",
   description:
-    "Curate your private AXA jet arrival or SXM sea shuttle, four oceanfront dining venues, private chef menus, villa bar provisioning, in-villa spa, and yacht charters at AQUIA Anguilla.",
+    "Curate private AXA jet arrivals, SXM VIP sea shuttles, private chef menus, 14-seat gazebo dining, in-villa spa, and yacht charters at AQUIA Anguilla.",
+  alternates: {
+    canonical: "/concierge",
+  },
+  openGraph: {
+    title: "Pre-Arrival Concierge & Stay Designer | AQUIA Anguilla",
+    description:
+      "Design your private jet arrival, chef dining, spa treatments, and boat charters at AQUIA Anguilla.",
+    url: "https://aquia.ai/concierge",
+    images: ["/og/default.png"],
+  },
 };
 
 const conciergeJsonLd = {

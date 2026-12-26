@@ -3,12 +3,16 @@ import EditorialLayout from "@/components/EditorialLayout";
 import { SITE } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Getting to AQUIA Anguilla (Complimentary Daily Breakfast Included • 4 Living Rooms • 2 Pools & Sauna • Cinema/Arcade/Bar • Rooftop Bar • Charcoal Rotisserie & Gas BBQ): Private Jets (AXA) & SXM VIP Sea Shuttles",
+  title: "Private Jet (AXA) & SXM Sea Shuttle Guide | AQUIA Anguilla",
   description:
-    "Complete luxury arrival guide to West End Anguilla: direct private aviation into AXA, scheduled flights from Miami/San Juan, and 25-minute SXM-to-Anguilla VIP boat transfers.",
+    "Luxury arrival guide to West End, Anguilla: direct private jets into AXA, commercial flights from MIA/SJU, and 25-minute SXM-to-Anguilla VIP boat transfers.",
+  alternates: {
+    canonical: "/anguilla/getting-here-sxm-to-axa",
+  },
   openGraph: {
-    title: "Getting to AQUIA Anguilla — AXA Private Aviation & SXM Sea Shuttles",
-    description: "Effortless private jet & VIP boat transfer logistics to West End, Anguilla.",
+    title: "Private Jet (AXA) & SXM Sea Shuttle Guide — AQUIA Anguilla",
+    description: "Effortless private jet & 25-minute VIP boat transfer logistics to West End, Anguilla.",
+    url: "https://aquia.ai/anguilla/getting-here-sxm-to-axa",
     images: ["/og/default.png"],
   },
 };

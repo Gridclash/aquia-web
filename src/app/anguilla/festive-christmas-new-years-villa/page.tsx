@@ -3,12 +3,16 @@ import EditorialLayout from "@/components/EditorialLayout";
 import { SITE } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Festive Christmas & New Year's Luxury Villa in Anguilla | AQUIA",
+  title: "Festive Christmas & New Year's Villa in Anguilla | AQUIA",
   description:
-    "Book AQUIA direct in West End, Anguilla and save up to 20% vs. OTAs — Low/Soft Opening from $5,800/nt Direct, High Winter at $8,500/nt, and Festive 2027/28 & 2028/29 at $22,000/nt Direct (+13% GenST & +10% Service Charge).",
+    "Book AQUIA direct in West End, Anguilla and save up to 20% vs. OTAs — Soft Opening from $5,800/nt, High Winter $8,500/nt, Festive $22,000/nt (7-night min).",
+  alternates: {
+    canonical: "/anguilla/festive-christmas-new-years-villa",
+  },
   openGraph: {
     title: "Christmas & New Year's Luxury Villa in Anguilla — AQUIA",
     description: "Book direct at Aquia.ai and save up to 20% vs. OTAs on AQUIA's 7-BR West End oceanfront estate.",
+    url: "https://aquia.ai/anguilla/festive-christmas-new-years-villa",
     images: ["/og/default.png"],
   },
 };

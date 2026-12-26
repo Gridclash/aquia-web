@@ -4,6 +4,8 @@
 
 :root {
   color-scheme: light;
+  --font-cormorant: "Cormorant Garamond", Georgia, serif;
+  --font-inter: "Inter", system-ui, -apple-system, sans-serif;
   --aq-bg: #ece6db;
   --aq-surface: #e3dbcd;
   --aq-surface-elevated: rgba(249, 246, 240, 0.9);

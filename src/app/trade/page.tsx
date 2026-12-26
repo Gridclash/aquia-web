@@ -4,12 +4,16 @@ import BrokerCalculator from "@/components/BrokerCalculator";
 import { SITE } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Luxury Villa Broker & Travel Advisor Trade Portal | AQUIA Anguilla",
+  title: "Broker & Travel Advisor Trade Portal | AQUIA Anguilla",
   description:
-    "Official B2B trade portal for AQUIA West End Anguilla (Vastward Ltd). Interactive 10/15/20% broker commission calculator, Founding Guest Festive availability, PDF rate sheet & 27-photo manifest.",
+    "Official B2B trade portal for AQUIA West End Anguilla (Vastward Ltd). Broker commission calculator, 2027–2029 seasonal rates, and full estate dossier.",
+  alternates: {
+    canonical: "/trade",
+  },
   openGraph: {
     title: "AQUIA Anguilla — Luxury Broker & Travel Advisor Trade Portal",
-    description: "7 bedrooms (6 Super-King en-suites + 1 private single bedroom) BRs, Sleeps 13, West End Oceanfront. Full broker commission protected on top of Net.",
+    description: "7 bedrooms (6 Super-King en-suites + 1 private single bedroom), Sleeps 13, West End Oceanfront. Full broker commission protected on top of Net.",
+    url: "https://aquia.ai/trade",
     images: ["/og/default.png"],
   },
 };
