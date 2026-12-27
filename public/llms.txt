@@ -23,3 +23,10 @@
 - [Travel Advisor & Broker Trade Portal](https://aquia.ai/trade): B2B net rates and commission calculator
 - [Digital Guest Compendium](https://aquia.ai/welcome): On-island guest guide
 - [Full Machine-Readable Fact Sheet](https://aquia.ai/llms-full.txt): Extended specifications, distances, and FAQs
+
+## Machine-Readable AI-Agent Feeds & Authority Guides
+- Structured Estate Facts JSON: https://aquia.ai/api/estate.json
+- 2027–2029 Seasonal Rate Table JSON: https://aquia.ai/api/rates-2027-2029.json
+- OpenAPI Specification: https://aquia.ai/openapi.json
+- AI Plugin Manifest: https://aquia.ai/.well-known/ai-plugin.json
+- 10 Anguilla Luxury Villa Authority Guides: https://aquia.ai/guides/

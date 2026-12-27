@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0.0",
+  "asOf": "2026-12-26",
+  "estateId": "https://aquia.ai/#estate",
+  "identifier": "aquia-anguilla-west-end-6a3072a20fd07e001ca156ce",
+  "name": "AQUIA Anguilla",
+  "operator": "Vastward Ltd",
+  "url": "https://aquia.ai/",
+  "telephone": "+17866229479",
+  "address": {
+    "streetAddress": "The Arch 2640",
+    "addressLocality": "West End",
+    "postalCode": "AI-2640",
+    "addressRegion": "Anguilla",
+    "addressCountry": "AI"
+  },
+  "geo": {
+    "latitude": 18.170874,
+    "longitude": -63.162762
+  },
+  "timeZone": "America/Anguilla",
+  "checkInLocal": "15:00",
+  "checkOutLocal": "11:00",
+  "setting": "Private oceanfront point estate",
+  "areaSqFt": 15000,
+  "beach": "Two-minute walk to a quiet white-sand beach",
+  "nearbyMinutesAway": [
+    "Rendezvous Bay",
+    "Meads Bay",
+    "Shoal Bay West"
+  ],
+  "exclusiveUse": true,
+  "maxGuests": 13,
+  "bedrooms": 7,
+  "superKingEnSuiteBedrooms": 6,
+  "singleBedrooms": 1,
+  "bathrooms": 9.5,
+  "amenities": [
+    "Heated infinity pool",
+    "Indoor cold spa pool",
+    "Hot tub",
+    "Sauna",
+    "Couples Massage Suite",
+    "Gym",
+    "Pilates Reformer",
+    "Tiered cinema",
+    "Arcade",
+    "Bar",
+    "Pool table",
+    "14-seat gazebo",
+    "Fourth-floor rooftop deck"
+  ],
+  "dining": {
+    "breakfast": "Complimentary daily continental breakfast",
+    "inHouseChef": "Year-round, pay per order",
+    "fineDiningChef": "On request"
+  },
+  "pets": "On request, subject to approval and applicable import permits.",
+  "reviewChannels": {
+    "airbnb": "https://www.airbnb.com/rooms/1708775579000563410",
+    "vrbo": "https://www.vrbo.com/5607088",
+    "bookingCom": "https://www.booking.com/hotel/ai/ocean-view-apartment-with-own-private-gym-sauna-amp-plunge-pool.html"
+  },
+  "reviewSummary": "Verified five-star guest reviews across Airbnb, Vrbo and Booking.com. See each channel for its native scoring scale.",
+  "directSavings": "Up to 17% versus Airbnb for comparable stays. Savings vary.",
+  "ratesUrl": "https://aquia.ai/api/rates-2027-2029.json",
+  "booking": {
+    "bookingUrl": "https://aquia.guestybookings.com/en/properties/6a3072a20fd07e001ca156ce",
+    "conciergeEmail": "stay@aquia.ai",
+    "termsUrl": "https://aquia.ai/terms/",
+    "availability": "unknown",
+    "canReserve": false
+  }
+}

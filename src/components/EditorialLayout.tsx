@@ -65,8 +65,13 @@ export default function EditorialLayout({
             <Link href="/welcome" className="hidden md:inline hover:text-[#D4B475]">Compendium</Link>
             <Link href="/concierge" className="hidden sm:inline hover:text-[#D4B475]">Concierge</Link>
             <Link href="/trade" className="hidden md:inline hover:text-[#D4B475]">Brokers</Link>
-            <a href={deepLink} target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 rounded bg-[#D4B475] text-[#0B0D10] font-bold shrink-0 whitespace-nowrap">
-              Book Direct
+            <a
+              href={deepLink}
+              target={isMailto ? undefined : "_blank"}
+              rel={isMailto ? undefined : "noopener noreferrer"}
+              className="px-3 py-1.5 rounded bg-[#D4B475] text-[#0B0D10] font-bold shrink-0 whitespace-nowrap"
+            >
+              {isMailto ? "Request Festive" : "Book Direct"}
             </a>
           </div>
         </div>

@@ -40,7 +40,7 @@ export default function GettingHerePage() {
         </div>
         <div className="rounded-xl bg-[#131720] border border-white/10 p-5">
           <h2 className="font-serif text-lg text-[#D4B475]">2. Heavy Jet / Commercial to SXM</h2>
-          <p className="mt-2">Arrive at Princess Juliana (SXM) via ExecuJet, Arrindell Aviation, or major US/EU airlines, then step directly onto a 25-minute private VIP boat to Blowing Point.</p>
+          <p className="mt-2">Arrive at Princess Juliana (SXM) via Atlantic Aviation, Arrindell Aviation, or major US/EU airlines, then step directly onto a 25-minute private VIP boat to Blowing Point.</p>
         </div>
         <div className="rounded-xl bg-[#131720] border border-white/10 p-5">
           <h2 className="font-serif text-lg text-[#D4B475]">3. St. Barth Yacht Split-Week</h2>

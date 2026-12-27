@@ -104,7 +104,7 @@ export default function TradePage() {
               className="block rounded-xl border border-white/15 bg-[#181D27] p-5 hover:border-[#D4B475] transition"
             >
               <div className="text-xs uppercase tracking-widest text-[#D4B475]">CSV Data</div>
-              <div className="font-serif text-lg text-white mt-1">27-Window Net &amp; Rack CSV</div>
+              <div className="font-serif text-lg text-white mt-1">27-Window Published Parity CSV</div>
               <div className="text-xs text-[#A6A095] mt-2">Import into agency CRM / ERP &rarr;</div>
             </a>
             <a

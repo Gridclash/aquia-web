@@ -53,7 +53,12 @@ export default function AnalyticsTracker() {
           function gtag(){dataLayer.push(arguments);}
           window.gtag = gtag;
           gtag('js', new Date());
-          var cleanUrl = window.location.origin + window.location.pathname;
+          var params = new URLSearchParams(window.location.search);
+          var allowed = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid'];
+          var safeParams = new URLSearchParams();
+          allowed.forEach(function(k){ var v = params.get(k); if (v) safeParams.set(k, v); });
+          var qs = safeParams.toString();
+          var cleanUrl = window.location.origin + window.location.pathname + (qs ? '?' + qs : '');
           gtag('config', '${GA4_ID}', { anonymize_ip: true, page_location: cleanUrl });
         `}
       </Script>
