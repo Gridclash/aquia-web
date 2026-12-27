@@ -60,7 +60,7 @@ export default function FamilyReunionVillaPage() {
         },
         {
           q: "Can our family bring a dog or pet to AQUIA Anguilla?",
-          a: "Yes — pets are welcome on request with prior approval (guests arrange standard Anguilla Department of Agriculture pet import permits ahead of travel, and our concierge guides the process).",
+          a: "Yes — pets are welcome on request with prior approval (guests arrange standard Anguilla Department of Natural Resources pet import permits ahead of travel, and our concierge guides the process).",
         },
         {
           q: "What is the per-guest cost of renting AQUIA direct for 13 family members?",

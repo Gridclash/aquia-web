@@ -30,23 +30,29 @@ const MONTHS: Record<string, number> = {
 };
 
 function findRateForIso(iso: string) {
-  return ratesData.blocks.find((b) => iso >= b.startDate && iso <= b.endDate) ?? ratesData.blocks[4];
+  return ratesData.blocks.find((b) => iso >= b.startDate && iso <= b.endDate) ?? null;
 }
 
 function quoteStay(ci: string, co: string, guests = 10) {
   const d1 = new Date(`${ci}T00:00:00Z`);
   const d2 = new Date(`${co}T00:00:00Z`);
   const rawNights = Math.round((d2.getTime() - d1.getTime()) / 86400000);
-  const startBlock = findRateForIso(ci);
-  const minNights = startBlock.minNights || 4;
   const isPreOpening = ci < "2027-01-07";
+  const isExtended = rawNights > 90;
   const nights = Math.max(1, Math.min(90, rawNights));
   let directNet = 0;
   let isFestive = false;
+  let isPostCoverage = false;
+  let minNights = 4;
   for (let i = 0; i < nights; i++) {
     const cur = new Date(d1.getTime() + i * 86400000).toISOString().slice(0, 10);
     const blk = findRateForIso(cur);
+    if (!blk) {
+      isPostCoverage = true;
+      continue;
+    }
     directNet += blk.price;
+    if ((blk.minNights || 4) > minNights) minNights = blk.minNights || 4;
     if (blk.price >= 22000) isFestive = true;
   }
   const gst = Math.round(directNet * kb.markups.gst);
@@ -60,6 +66,8 @@ function quoteStay(ci: string, co: string, guests = 10) {
     rawNights,
     minNights,
     isPreOpening,
+    isPostCoverage,
+    isExtended,
     isFestive,
     nights,
     directNet,
@@ -86,6 +94,22 @@ function formatQuoteReply(ci: string, co: string): ChatMsg {
     return {
       role: "assistant",
       text: `Please enter a check-out date after ${ci} so I can calculate your exact direct stay total.`,
+    };
+  }
+  if (res.isPostCoverage) {
+    return {
+      role: "assistant",
+      text: `Published rates currently cover January 7, 2027 through January 4, 2029. For ${ci} to ${co}, please contact our private concierge desk directly for custom 2029+ availability and pricing.`,
+      ctaHref: `mailto:stay@aquia.ai?subject=${encodeURIComponent(`AQUIA Custom Rate Inquiry — ${ci} to ${co}`)}`,
+      ctaLabel: "Request Custom 2029+ Quote",
+    };
+  }
+  if (res.isExtended) {
+    return {
+      role: "assistant",
+      text: `${ci} to ${co} (${res.rawNights} nights) qualifies as an extended estate residency. Please contact our private concierge desk directly for bespoke extended-stay terms and pricing.`,
+      ctaHref: `mailto:stay@aquia.ai?subject=${encodeURIComponent(`AQUIA Extended Stay Request — ${ci} to ${co}`)}`,
+      ctaLabel: "Request Extended Residency Quote",
     };
   }
   if (res.rawNights < res.minNights && !(res.isFestive && res.rawNights >= 5)) {
@@ -115,15 +139,25 @@ function formatQuoteReply(ci: string, co: string): ChatMsg {
 function answerQuery(raw: string): ChatMsg {
   const q = raw.toLowerCase();
 
-  // Parse cross-month ranges like "Dec 26 to Jan 3" or "Dec 26, 2027 - Jan 3, 2028"
+  // Parse cross-month ranges like "Dec 26 to Jan 3" or "March 10 to March 15, 2028"
   const crossRange = q.match(/(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+(\d{1,2})(?:,?\s*(202[6-9]))?\s*(?:-|–|to)\s*(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+(\d{1,2})(?:,?\s*(202[6-9]))?/i);
   if (crossRange) {
     const m1 = MONTHS[crossRange[1].toLowerCase()];
     const d1 = Number(crossRange[2]);
-    const yr1 = Number(crossRange[3] || 2027);
     const m2 = MONTHS[crossRange[4].toLowerCase()];
     const d2 = Number(crossRange[5]);
-    const yr2 = Number(crossRange[6] || (m2 < m1 ? yr1 + 1 : yr1));
+    let yr1: number;
+    let yr2: number;
+    if (crossRange[3] && crossRange[6]) {
+      yr1 = Number(crossRange[3]);
+      yr2 = Number(crossRange[6]);
+    } else if (crossRange[6] && !crossRange[3]) {
+      yr2 = Number(crossRange[6]);
+      yr1 = m2 < m1 ? yr2 - 1 : yr2;
+    } else {
+      yr1 = Number(crossRange[3] || 2027);
+      yr2 = m2 < m1 ? yr1 + 1 : yr1;
+    }
     const pad = (n: number) => String(n).padStart(2, "0");
     return formatQuoteReply(`${yr1}-${pad(m1)}-${pad(d1)}`, `${yr2}-${pad(m2)}-${pad(d2)}`);
   }

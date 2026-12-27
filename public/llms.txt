@@ -20,7 +20,7 @@
 - [West End Dining & Beaches](https://aquia.ai/anguilla/dining-beaches-concierge): 4 private dining venues, Meads Bay, Blanchards, Cap Juluca, Shoal Bay West
 - [Pre-Arrival Concierge & Stay Designer](https://aquia.ai/concierge): Bespoke chef, spa, transfer, and charter planning
 - [Estate Dossier & Rates](https://aquia.ai/dossier): Printable 2027–2029 direct rate schedule & co-branded advisor dossier
-- [Travel Advisor & Broker Trade Portal](https://aquia.ai/trade): B2B net rates and commission calculator
+- [Travel Advisor & Broker Trade Portal](https://aquia.ai/trade): B2B published parity rates and advisor commission calculator
 - [Digital Guest Compendium](https://aquia.ai/welcome): On-island guest guide
 - [Full Machine-Readable Fact Sheet](https://aquia.ai/llms-full.txt): Extended specifications, distances, and FAQs
 

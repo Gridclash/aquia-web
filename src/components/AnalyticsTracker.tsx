@@ -54,7 +54,7 @@ export default function AnalyticsTracker() {
           window.gtag = gtag;
           gtag('js', new Date());
           var params = new URLSearchParams(window.location.search);
-          var allowed = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid'];
+          var allowed = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id','utm_source_platform','gclid','fbclid'];
           var safeParams = new URLSearchParams();
           allowed.forEach(function(k){ var v = params.get(k); if (v) safeParams.set(k, v); });
           var qs = safeParams.toString();

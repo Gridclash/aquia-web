@@ -20,3 +20,12 @@ User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://aquia.ai/sitemap.xml
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /

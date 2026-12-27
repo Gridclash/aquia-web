@@ -116,11 +116,11 @@ export default function ConciergeBuilder() {
       <header className="no-print border-b border-[#D4B475]/25 bg-[#0B0D10]/95 sticky top-0 z-30 backdrop-blur-md">
         <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
           <Link href="/" className="font-serif tracking-[0.28em] text-xl text-[#D4B475]">AQUIA</Link>
-          <div className="flex items-center gap-4 text-xs uppercase tracking-widest text-[#C9C1B4]">
-            <Link href="/" className="hover:text-[#D4B475]">Home</Link>
-            <Link href="/welcome" className="hover:text-[#D4B475]">Compendium</Link>
-            <Link href="/trade" className="hover:text-[#D4B475]">Brokers</Link>
-            <Link href="/concierge" className="text-[#D4B475] font-semibold">Concierge</Link>
+          <div className="flex items-center gap-3 sm:gap-4 text-xs uppercase tracking-widest text-[#C9C1B4]">
+            <Link href="/" className="hidden sm:inline hover:text-[#D4B475]">Home</Link>
+            <Link href="/welcome/" className="hidden sm:inline hover:text-[#D4B475]">Compendium</Link>
+            <Link href="/trade/" className="hover:text-[#D4B475]">Brokers</Link>
+            <Link href="/concierge/" className="text-[#D4B475] font-semibold">Concierge</Link>
           </div>
         </div>
       </header>

@@ -72,7 +72,7 @@ export default function StBarthsToAnguillaYachtPage() {
         <div className="rounded-xl bg-[#131720] border border-[#D4B475]/35 p-5">
           <h2 className="font-serif text-lg text-[#D4B475]">1. Cruise from Gustavia to West End</h2>
           <p className="mt-2 leading-relaxed">
-            Depart St. Barths after lunch and arrive off Anguilla&apos;s West End by mid-afternoon. Clear customs at Road Bay or Blowing Point while our concierge readies your suites and chilled welcome pours.
+            Depart St. Barths after lunch and arrive off Anguilla&apos;s West End by mid-afternoon. Clear yacht customs at Road Bay (Sandy Ground) or passenger transfers at Blowing Point while our concierge readies your suites and chilled welcome pours.
           </p>
         </div>
         <div className="rounded-xl bg-[#131720] border border-white/10 p-5">

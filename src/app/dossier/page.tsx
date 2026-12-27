@@ -76,12 +76,18 @@ export default function EstateDossierPage() {
       <div className="mx-auto max-w-4xl space-y-8">
         {/* Top Action Bar (Hidden on Print) */}
         <div className="no-print flex flex-wrap items-center justify-between gap-3 border-b border-[#141517]/15 pb-4">
-          <Link
-            href={advisorMode ? "/?advisor=1" : "/"}
-            className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#525760] hover:text-[#141517]"
-          >
-            Back to AQUIA
-          </Link>
+          {advisorMode ? (
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#525760]">
+              Private Advisor Presentation
+            </span>
+          ) : (
+            <Link
+              href="/"
+              className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#525760] hover:text-[#141517]"
+            >
+              Back to AQUIA
+            </Link>
+          )}
           <div className="flex flex-wrap items-center gap-2.5">
             {advisorMode && (
               <>
@@ -203,19 +209,19 @@ export default function EstateDossierPage() {
         <section className="space-y-3">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="font-serif text-2xl">
-              2027–2028 Per-Night {grossRates ? "Gross (incl. 15% Advisor Comm)" : "Direct"} Rate Schedule (USD)
+              2027–2029 Per-Night {grossRates ? "Gross (incl. 15% Advisor Comm)" : advisorMode ? "Published Parity" : "Direct"} Rate Schedule (USD)
             </h2>
             <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#9C7A3C]">
               {grossRates ? "15% Advisor Commission Included" : advisorMode ? "Published Parity Rates (10% Advisor Comm Incl.)" : "Save up to 17% Direct"} · +13% GenST &amp; +10% Service Charge
             </span>
           </div>
-          <div className="overflow-hidden rounded-xl border border-[#141517]/15 bg-white">
+          <div className="overflow-x-auto rounded-xl border border-[#141517]/15 bg-white">
             <table className="w-full text-left text-xs">
               <thead className="bg-[#141517] text-[#F5F2EB] font-mono text-[10px] uppercase tracking-[0.14em]">
                 <tr>
                   <th className="py-2.5 px-3">Season Window</th>
                   <th className="py-2.5 px-3">Dates</th>
-                  <th className="py-2.5 px-3 text-right">{grossRates ? "Gross / Night" : "Net / Night"}</th>
+                  <th className="py-2.5 px-3 text-right">{grossRates ? "Gross / Night" : "Published / Night"}</th>
                   <th className="py-2.5 px-3 text-right">All-In / Night (+23%)</th>
                   <th className="py-2.5 px-3 text-right">Min</th>
                 </tr>
@@ -243,7 +249,7 @@ export default function EstateDossierPage() {
             </table>
           </div>
           <p className="font-mono text-[10px] text-[#525760]">
-            Year 2 (Jan 3, 2028 – Jan 3, 2029) follows identical seasonal per-night rates ($5,800 Low · $6,500 Spring/Summer · $8,500 High Winter · $9,200 Presidents&apos; Day/Easter · $10,500 Thanksgiving · $22,000 Festive). Complimentary daily continental breakfast · Year-round in-house chef (pay-per-order room service, house &amp; kids menu via tablets) + fine-dining chef on request · $0 cleaning fee · +13% GenST &amp; +10% Service Charge · $3,000 refundable damage hold authorized 3 days pre-check-in.
+            Year 2 (Jan 3, 2028 – Jan 4, 2029) follows identical seasonal per-night rates ({fmtUSD(grossRates ? Math.round(5800 / 0.85) : 5800)} Low · {fmtUSD(grossRates ? Math.round(6500 / 0.85) : 6500)} Spring/Summer · {fmtUSD(grossRates ? Math.round(8500 / 0.85) : 8500)} High Winter · {fmtUSD(grossRates ? Math.round(9200 / 0.85) : 9200)} Presidents&apos; Day/Easter · {fmtUSD(grossRates ? Math.round(10500 / 0.85) : 10500)} Thanksgiving · {fmtUSD(grossRates ? Math.round(22000 / 0.85) : 22000)} Festive). Complimentary daily continental breakfast · Year-round in-house chef (pay-per-order room service, house &amp; kids menu via tablets) + fine-dining chef on request · $0 cleaning fee · +13% GenST &amp; +10% Service Charge · $3,000 refundable damage hold authorized 3 days pre-check-in.
           </p>
         </section>
         )}

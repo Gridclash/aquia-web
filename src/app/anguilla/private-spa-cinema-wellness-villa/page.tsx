@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   keywords: [
     "Anguilla villa with private spa and sauna",
     "luxury wellness villa Anguilla",
-    "Caribbean villa indoor cold plunge sauna",
+    "Caribbean villa indoor indoor cold spa pool sauna",
     "Anguilla villa private cinema Technogym",
     "Pilates Reformer luxury villa Caribbean",
     "AQUIA Anguilla wellness pavilion",

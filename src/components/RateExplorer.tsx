@@ -106,14 +106,23 @@ export default function RateExplorer({
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <a
-              href={deepLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#C9A96E] px-6 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#090A0C] transition hover:opacity-90"
-            >
-              Book Direct &amp; Save Up to 17%
-            </a>
+            {quote.hasFestive ? (
+              <a
+                href={`mailto:${SITE.conciergeEmail}?subject=${encodeURIComponent(`AQUIA Festive Stay Request (${checkIn} to ${checkOut})`)}`}
+                className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#C9A96E] px-6 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#090A0C] transition hover:opacity-90"
+              >
+                Request Festive Stay (Concierge)
+              </a>
+            ) : (
+              <a
+                href={deepLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#C9A96E] px-6 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#090A0C] transition hover:opacity-90"
+              >
+                Book Direct &amp; Save Up to 17%
+              </a>
+            )}
             {onCurateStay && (
               <button
                 type="button"

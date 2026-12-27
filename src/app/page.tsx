@@ -372,10 +372,16 @@ export default function HomePage() {
               <Link href="/anguilla/getting-here-sxm-to-axa" className="hover:aq-accent transition">
                 Private Jet (AXA) &amp; SXM Transfers
               </Link>
-              <Link href="/anguilla/dining-beaches-concierge" className="hover:aq-accent transition">
+              <Link href="/anguilla/dining-beaches-concierge/" className="hover:aq-accent transition">
                 West End Dining &amp; Beaches
               </Link>
-              <Link href="/concierge" className="hover:aq-accent transition">
+              <Link href="/guides/" className="hover:aq-accent transition">
+                2027 Anguilla Planning Guides (10)
+              </Link>
+              <Link href="/anguilla/st-barths-villa-alternative/" className="hover:aq-accent transition">
+                St. Barths Villa Alternative
+              </Link>
+              <Link href="/concierge/" className="hover:aq-accent transition">
                 Pre-Arrival Concierge &amp; Stay Designer
               </Link>
             </div>

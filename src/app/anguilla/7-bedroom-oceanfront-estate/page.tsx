@@ -30,7 +30,7 @@ export default function SevenBedroomPage() {
       ctaLabel="Book High Winter 2027 Direct (From $8,500/nt — Save up to 17% Direct)"
       faqs={[
         { q: "What is the exact bedroom and bed configuration at AQUIA?", a: "AQUIA features 7 bedrooms and 9.5 bathrooms for up to 13 guests: 6 Super-King en-suite bedrooms plus 1 private single bedroom ideal for a solo guest, teen, nanny, or private assistant." },
-        { q: "Are pets allowed at AQUIA Anguilla?", a: "Pets are welcome with prior approval (guests must arrange Anguilla Department of Agriculture pet import permits ahead of arrival)." },
+        { q: "Are pets allowed at AQUIA Anguilla?", a: "Pets are welcome with prior approval (guests must arrange Anguilla Department of Natural Resources pet import permits ahead of arrival)." },
         { q: "Is AQUIA suitable for C-suite or founder executive offsites?", a: "Yes. With 6 Super-King en-suite suites plus 1 private single bedroom, high-speed mesh Wi-Fi, dedicated workspaces, a 14-seat oceanfront gazebo, rooftop sunset deck, private gym, sauna, and indoor cold spa pool, AQUIA hosts up to 13 executives seamlessly." },
       ]}
     >

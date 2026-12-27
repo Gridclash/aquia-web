@@ -3,9 +3,9 @@ import EditorialLayout from "@/components/EditorialLayout";
 import { SITE } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Book AQUIA Anguilla Direct vs. Airbnb & Vrbo — Save 15.5%–17.2%",
+  title: "Book AQUIA Anguilla Direct vs. Airbnb & Vrbo — Save 15.5%–16.9%",
   description:
-    "Compare booking AQUIA Anguilla direct at aquia.ai vs. Airbnb (+18.34% markup), Booking.com (+17.65%), and Vrbo (+13.64%). Transparent math: save 15.5% by card or 17.2% via USD bank wire, $0 cleaning fee, no US$3 levy.",
+    "Compare booking AQUIA Anguilla direct at aquia.ai vs. Airbnb (+18.34% markup), Booking.com (+17.65%), and Vrbo (+13.64%). Transparent math: save 15.5% by card or 16.9% via USD bank wire, $0 cleaning fee, no US$3 levy.",
   keywords: [
     "book AQUIA Anguilla direct",
     "Anguilla luxury villa direct booking vs Airbnb",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     canonical: "/anguilla/direct-booking-vs-airbnb-vrbo",
   },
   openGraph: {
-    title: "AQUIA Direct Booking vs. Airbnb, Booking.com & Vrbo — Save 15.5%–17.2%",
+    title: "AQUIA Direct Booking vs. Airbnb, Booking.com & Vrbo — Save 15.5%–16.9%",
     description:
       "Line-by-line rate comparison for AQUIA Anguilla: $0 cleaning fee, no US$3 levy, +13% GenST +10% Service Charge, and up to $38,528 in direct savings on Festive stays.",
     url: "https://aquia.ai/anguilla/direct-booking-vs-airbnb-vrbo",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Book AQUIA Anguilla Direct vs. Airbnb & Vrbo — Save 15.5%–17.2%",
+    title: "Book AQUIA Anguilla Direct vs. Airbnb & Vrbo — Save 15.5%–16.9%",
     description:
       "Exact transparent pricing math comparing aquia.ai direct booking against Airbnb, Booking.com & Vrbo for AQUIA's 7-BR West End estate.",
     images: ["/og/default.png"],
@@ -39,16 +39,16 @@ export default function DirectBookingVsOtaPage() {
     <EditorialLayout
       slug="direct-booking-vs-airbnb-vrbo"
       eyebrow="Transparent Pricing Math • 0% OTA Commission Markup"
-      title="Booking AQUIA Direct vs. Airbnb, Booking.com & Vrbo: Save 15.5%–17.2%"
-      intro="AQUIA Anguilla carries verified 5-star reviews across Airbnb, Vrbo, and Booking.com — and the exact same 15,000 sq. ft. 7-bedroom oceanfront estate, staff, and concierge is available directly through Vastward Ltd at aquia.ai with zero OTA markup. Here is the exact line-by-line math showing how direct guests save 15.5% by card or 17.2% via USD bank wire."
+      title="Booking AQUIA Direct vs. Airbnb, Booking.com & Vrbo: Save 15.5%–16.9%"
+      intro="AQUIA Anguilla carries verified 5-star reviews across Airbnb, Vrbo, and Booking.com — and the exact same 15,000 sq. ft. 7-bedroom oceanfront estate, staff, and concierge is available directly through Vastward Ltd at aquia.ai with zero OTA markup. Here is the exact line-by-line math showing how direct guests save 15.5% by card or 16.9% via USD bank wire."
       heroImage={SITE.photos.terraceDining}
       ctaCheckIn="2027-02-12"
       ctaCheckOut="2027-02-17"
-      ctaLabel="Lock In Direct Net Rates at aquia.ai (Save 15.5% Card / 17.2% Wire)"
+      ctaLabel="Lock In Direct Net Rates at aquia.ai (Save 15.5% Card / 16.9% Wire)"
       faqs={[
         {
-          q: "Why is booking AQUIA direct 15.5% to 17.2% cheaper than Airbnb?",
-          a: "Online travel agencies charge host and guest commissions that require a +18.34% channel markup on Airbnb (+17.65% on Booking.com and +13.64% on Vrbo). Booking direct at aquia.ai eliminates that markup — saving 15.5% immediately by credit card (1 - 1/1.1834), or 17.2% when settling via direct USD bank wire (extra 2% off accommodation).",
+          q: "Why is booking AQUIA direct 15.5% to 16.9% cheaper than Airbnb?",
+          a: "Online travel agencies charge host and guest commissions that require a +18.34% channel markup on Airbnb (+17.65% on Booking.com and +13.64% on Vrbo). Booking direct at aquia.ai eliminates that markup — saving 15.5% immediately by credit card (1 - 1/1.1834), or 16.9% when settling via direct USD bank wire (extra 2% off accommodation).",
         },
         {
           q: "What taxes and fees apply to a direct booking at AQUIA Anguilla?",
@@ -91,7 +91,7 @@ export default function DirectBookingVsOtaPage() {
               <td className="py-3 pr-4">$41,650.00</td>
               <td className="py-3 pr-4">$9,579.50</td>
               <td className="py-3 pr-4 font-semibold text-white">$51,229.50</td>
-              <td className="py-3 font-semibold text-[#D4B475]">Save $10,632.74 (17.2%)</td>
+              <td className="py-3 font-semibold text-[#D4B475]">Save $10,632.74 (16.9%)</td>
             </tr>
             <tr>
               <td className="py-3 pr-4 font-medium text-white">aquia.ai Direct (Credit Card)</td>
@@ -150,7 +150,7 @@ export default function DirectBookingVsOtaPage() {
               <td className="py-3 pr-4">$150,920.00</td>
               <td className="py-3 pr-4">$34,711.60</td>
               <td className="py-3 pr-4 font-semibold text-white">$185,631.60</td>
-              <td className="py-3 font-semibold text-[#D4B475]">Save $38,528.03 (17.2%)</td>
+              <td className="py-3 font-semibold text-[#D4B475]">Save $38,528.03 (16.9%)</td>
             </tr>
             <tr>
               <td className="py-3 pr-4 font-medium text-white">aquia.ai Direct (Credit Card)</td>
@@ -186,7 +186,7 @@ export default function DirectBookingVsOtaPage() {
         <div className="rounded-xl bg-[#131720] border border-white/10 p-5">
           <h3 className="font-serif text-lg text-[#D4B475]">Verified 5-Star Track Record</h3>
           <p className="mt-1.5">
-            Read our verified 5-star guest reviews on Airbnb, Vrbo, and Booking.com — then book direct at aquia.ai to keep up to 17.2% in your pocket.
+            Read our verified 5-star guest reviews on Airbnb, Vrbo, and Booking.com — then book direct at aquia.ai to keep up to 16.9% in your pocket.
           </p>
         </div>
       </section>
