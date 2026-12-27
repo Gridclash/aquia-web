@@ -51,22 +51,22 @@ export default function TradePage() {
           </div>
           <h1 className="text-3xl md:text-5xl font-serif mt-3">AQUIA Anguilla — Luxury Broker &amp; Advisor Portal</h1>
           <p className="text-[#CFC7BA] mt-3 max-w-3xl text-sm md:text-base">
-            <strong>AQUIA Anguilla — Operated by Vastward Ltd</strong> (strictly non-exclusive). Vetted travel advisors &amp; luxury brokers earn <strong>10% commission included inside our published aquia.ai rates</strong> — guaranteeing full rate parity so your client sees the exact same price when researching AQUIA online (optional 15%–20% agency gross-up agreements also supported). Rates are per-night Accommodation (+13% Anguilla GenST, +10% Service Charge, +US$3/guest/night Tourism Levy, $0 cleaning fee). Festive (Dec 18–Jan 4) is <strong>Request to Book</strong> by concierge contract.
+            <strong>AQUIA Anguilla — Operated by Vastward Ltd</strong> (strictly non-exclusive). Vetted travel advisors &amp; luxury brokers earn <strong>10% commission included inside our published aquia.ai rates</strong> — guaranteeing full rate parity so your client sees the exact same price when researching AQUIA online (optional 15%–20% agency gross-up agreements also supported). Rates are per-night Accommodation (+13% Anguilla GenST, +10% Service Charge, $0 cleaning fee). Festive (Dec 18–Jan 3) is <strong>Request to Book</strong> by concierge contract.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
             <div className="rounded-xl bg-[#0B0D10]/80 border border-[#D4B475]/40 p-4">
               <div className="text-xs uppercase tracking-widest text-[#D4B475]">Early Jan Soft Opening (Jan 7–14)</div>
-              <div className="text-2xl font-serif text-white mt-1">$5,800 <span className="text-xs text-[#A6A095]">/ nt Net (4n min)</span></div>
+              <div className="text-2xl font-serif text-white mt-1">$5,800 <span className="text-xs text-[#A6A095]">/ nt Published (4n min · 10% comm incl.)</span></div>
               <div className="text-xs text-[#D4B475] font-semibold mt-1">All-In Direct: $7,134/nt (+23%)</div>
             </div>
             <div className="rounded-xl bg-[#0B0D10]/80 border border-[#D4B475]/40 p-4">
               <div className="text-xs uppercase tracking-widest text-[#D4B475]">High Winter (2027 &amp; 2028)</div>
-              <div className="text-2xl font-serif text-white mt-1">$8,500 <span className="text-xs text-[#A6A095]">/ nt Net (4n–5n min)</span></div>
+              <div className="text-2xl font-serif text-white mt-1">$8,500 <span className="text-xs text-[#A6A095]">/ nt Published (4n–5n min · 10% comm incl.)</span></div>
               <div className="text-xs text-[#D4B475] font-semibold mt-1">All-In Direct: $10,455/nt (+23%)</div>
             </div>
             <div className="rounded-xl bg-[#0B0D10]/80 border border-[#D4B475]/40 p-4">
               <div className="text-xs uppercase tracking-widest text-[#D4B475]">Festive: Xmas (Dec 18–26) &amp; NYE (Dec 26–Jan 3)</div>
-              <div className="text-2xl font-serif text-white mt-1">$22,000 <span className="text-xs text-[#A6A095]">/ nt Net (7n std · 5n+ on request)</span></div>
+              <div className="text-2xl font-serif text-white mt-1">$22,000 <span className="text-xs text-[#A6A095]">/ nt Published (7n std · 5n+ on request)</span></div>
               <div className="text-xs text-[#D4B475] font-semibold mt-1">All-In Direct: $27,060/nt (+23%)</div>
             </div>
           </div>
@@ -132,7 +132,7 @@ export default function TradePage() {
             <h3 className="font-serif text-xl text-[#D4B475] mb-2">Commercial &amp; Booking Terms</h3>
             <ul className="space-y-1.5">
               <li>&bull; <strong>Exclusivity:</strong> Strictly Non-Exclusive</li>
-              <li>&bull; <strong>Taxes &amp; Fees:</strong> +13% Anguilla GenST, +10% Service Charge &amp; US$3/guest/night Tourism Levy | $0 Cleaning Fee | $3,000 Refundable Deposit (3 days pre-check-in)</li>
+              <li>&bull; <strong>Taxes &amp; Fees:</strong> +13% Anguilla GenST &amp; +10% Service Charge (23% non-compounding) | $0 Cleaning Fee | $3,000 Refundable Deposit (3 days pre-check-in)</li>
               <li>&bull; <strong>Pets &amp; Policies:</strong> Pets allowed on request with prior approval | Festive (Dec 18–Jan 4) Request to Book | Strict 60-Day Cancellation (Direct/Trade) | Direct Desk: {SITE.conciergeEmail}</li>
             </ul>
           </div>

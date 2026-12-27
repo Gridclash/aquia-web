@@ -156,7 +156,7 @@ export default function EstateDossierPage() {
             className="w-[240px] sm:w-[300px] h-auto object-contain"
           />
           <p className="text-sm text-[#525760] max-w-3xl leading-relaxed">
-            15,000 sq. ft. private two-building oceanfront smart estate at The Arch in West End, Anguilla — pairing a 4-level oceanfront Main Residence with a dedicated 2-level Wellness, Cinema &amp; Guest Pavilion. First bookable check-in January 7, 2027. Save up to 17% by booking direct.
+            15,000 sq. ft. private two-building oceanfront smart estate at The Arch in West End, Anguilla — pairing a 4-level oceanfront Main Residence with a dedicated 2-level Wellness, Cinema &amp; Guest Pavilion. 2-minute walk to a quiet white-sand beach and minutes from award-winning Rendezvous Bay, Meads Bay, and Shoal Bay West. Next open 2027 check-in January 7, 2027.{advisorMode ? "" : " Save up to 17% by booking direct."}
           </p>
           <div className="overflow-hidden rounded-xl border border-[#141517]/15 h-60">
             <img
@@ -206,7 +206,7 @@ export default function EstateDossierPage() {
               2027–2028 Per-Night {grossRates ? "Gross (incl. 15% Advisor Comm)" : "Direct"} Rate Schedule (USD)
             </h2>
             <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#9C7A3C]">
-              {grossRates ? "15% Advisor Commission Included" : "Save up to 17% Direct"} · +13% GenST &amp; +10% Service Charge
+              {grossRates ? "15% Advisor Commission Included" : advisorMode ? "Published Parity Rates (10% Advisor Comm Incl.)" : "Save up to 17% Direct"} · +13% GenST &amp; +10% Service Charge
             </span>
           </div>
           <div className="overflow-hidden rounded-xl border border-[#141517]/15 bg-white">
@@ -243,7 +243,7 @@ export default function EstateDossierPage() {
             </table>
           </div>
           <p className="font-mono text-[10px] text-[#525760]">
-            Year 2 (Jan 5, 2028 – Jan 4, 2029) follows identical seasonal per-night rates ($5,800 Low · $6,500 Spring/Summer · $8,500 High Winter · $9,200 Presidents&apos; Day/Easter · $10,500 Thanksgiving · $22,000 Festive). Complimentary daily continental breakfast · Year-round in-house chef (pay-per-order room service, house &amp; kids menu via tablets) + fine-dining chef on request · $0 cleaning fee · +13% GenST, +10% Service Charge &amp; US$3/guest/night Anguilla Tourism Marketing Levy · $3,000 refundable damage hold authorized 3 days pre-check-in.
+            Year 2 (Jan 3, 2028 – Jan 3, 2029) follows identical seasonal per-night rates ($5,800 Low · $6,500 Spring/Summer · $8,500 High Winter · $9,200 Presidents&apos; Day/Easter · $10,500 Thanksgiving · $22,000 Festive). Complimentary daily continental breakfast · Year-round in-house chef (pay-per-order room service, house &amp; kids menu via tablets) + fine-dining chef on request · $0 cleaning fee · +13% GenST &amp; +10% Service Charge · $3,000 refundable damage hold authorized 3 days pre-check-in.
           </p>
         </section>
         )}

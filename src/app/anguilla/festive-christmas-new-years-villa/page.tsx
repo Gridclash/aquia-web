@@ -27,6 +27,8 @@ export default function FestivePage() {
       heroImage={SITE.photos.infinityHero}
       ctaCheckIn="2027-12-18"
       ctaCheckOut="2027-12-25"
+      ctaHref="mailto:stay@aquia.ai?subject=AQUIA%20Festive%20Stay%20Inquiry%20(Christmas%20%2F%20New%20Year's)"
+      ctaButtonText="Request Festive Stay →"
       ctaLabel="Request Festive Stay (Concierge Contract) — $22,000/nt"
       faqs={[
         { q: "What are AQUIA's minimum stay requirements for Soft Opening and Festive?", a: "First bookable check-in is January 7, 2027. Soft Opening January stays carry a 4-night minimum (from $5,800/nt Direct, MLK Weekend 3n min), High Winter 4–5 nights ($8,500/nt), and Festive 2027/28 & 2028/29 are split into Christmas Week (Dec 18–26) and New Year's Week (Dec 26–Jan 3) at $22,000/nt Direct — Request to Book by private concierge contract (7-night standard minimum, with flexible 5+ night Festive stays available on direct concierge request). Complimentary daily continental breakfast is included, an in-house chef is available year-round for pay-per-order room service, house & kids menus, and drinks via in-room tablets, and a fine-dining gastronomic chef is available on request." },

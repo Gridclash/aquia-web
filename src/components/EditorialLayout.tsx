@@ -12,6 +12,8 @@ export default function EditorialLayout({
   ctaCheckIn,
   ctaCheckOut,
   ctaLabel,
+  ctaHref,
+  ctaButtonText,
   faqs,
   children,
 }: {
@@ -23,6 +25,8 @@ export default function EditorialLayout({
   ctaCheckIn: string;
   ctaCheckOut: string;
   ctaLabel: string;
+  ctaHref?: string;
+  ctaButtonText?: string;
   faqs: FaqItem[];
   children: React.ReactNode;
 }) {
@@ -45,7 +49,8 @@ export default function EditorialLayout({
     })),
   };
 
-  const deepLink = buildGuestyDeepLink(ctaCheckIn, ctaCheckOut, 10);
+  const deepLink = ctaHref || buildGuestyDeepLink(ctaCheckIn, ctaCheckOut, 10);
+  const isMailto = deepLink.startsWith("mailto:");
 
   return (
     <main className="min-h-screen bg-[#0B0D10] text-[#F5F1E8] pb-20">
@@ -85,15 +90,15 @@ export default function EditorialLayout({
           <div>
             <div className="text-xs uppercase tracking-widest text-[#D4B475]">Direct Booking Advantage (Save up to 17% vs. OTAs)</div>
             <h2 className="text-2xl font-serif mt-1">{ctaLabel}</h2>
-            <p className="text-sm text-[#A6A095] mt-1">$0 Cleaning Fee &bull; +13% Anguilla GenST &amp; +10% Service Charge &bull; Direct Instant Quote on Guesty</p>
+            <p className="text-sm text-[#A6A095] mt-1">$0 Cleaning Fee &bull; +13% Anguilla GenST &amp; +10% Service Charge &bull; {isMailto ? "Private Concierge Contract (Vastward Ltd)" : "Direct Instant Quote on Guesty"}</p>
           </div>
           <a
             href={deepLink}
-            target="_blank"
-            rel="noopener noreferrer"
+            target={isMailto ? undefined : "_blank"}
+            rel={isMailto ? undefined : "noopener noreferrer"}
             className="px-6 py-3 rounded-lg bg-[#D4B475] text-[#0B0D10] text-sm font-bold uppercase tracking-wider hover:bg-[#e5c98e]"
           >
-            Check Live Availability &rarr;
+            {ctaButtonText || (isMailto ? "Request Concierge Contract →" : "Check Live Availability →")}
           </a>
         </section>
 

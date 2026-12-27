@@ -40,13 +40,12 @@ export default function TermsPage() {
             Estate Rental Agreement provided upon confirmation.
           </p>
 
-          <h2 className="font-serif text-xl text-[#141517] pt-2">1. Rates, Taxes &amp; Mandatory Levies</h2>
+          <h2 className="font-serif text-xl text-[#141517] pt-2">1. Rates, Taxes &amp; Service Charge</h2>
           <p>
-            Published direct rates are per-night Net Accommodation in USD with <strong>$0 cleaning fee</strong>. Direct
-            stays are subject to <strong>13% Anguilla Goods &amp; Services Tax (GenST)</strong>,{" "}
-            <strong>10% Service Charge</strong>, and the mandatory{" "}
-            <strong>US$3 per guest, per night Anguilla Tourism Marketing Levy</strong>. Direct USD bank wire settlements
-            receive a <strong>2% accommodation privilege</strong>.
+            Published direct rates are per-night Accommodation in USD with <strong>$0 cleaning fee</strong>. Direct
+            stays are subject to <strong>13% Anguilla General Services Tax (GenST)</strong> and{" "}
+            <strong>10% Service Charge</strong> (23% non-compounding total). Direct USD bank wire settlements receive a{" "}
+            <strong>2% accommodation privilege</strong>.
           </p>
 
           <h2 className="font-serif text-xl text-[#141517] pt-2">2. Check-In, Check-Out &amp; Occupancy</h2>

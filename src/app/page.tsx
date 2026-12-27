@@ -232,7 +232,7 @@ export default function HomePage() {
           <div className="pointer-events-none absolute inset-0 z-10 bg-black/45" />
           <div className="pointer-events-none relative z-20 max-w-2xl px-6 text-center space-y-3">
             <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#C9A96E]">
-              5.0 · 22 Verified Early Reviews · Top 5% on Airbnb
+              5.0 · Verified Guest Reviews Across Airbnb, Vrbo &amp; Booking.com · Top 5% on Airbnb
             </p>
             <h2 className="font-serif text-3xl sm:text-5xl text-[#F3EFE6] font-normal leading-tight">
               On the Water on 3 Sides — Ocean Views From Almost Everywhere.
@@ -246,10 +246,10 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
           <div className="grid grid-cols-2 gap-6 sm:grid-cols-4 text-center sm:text-left">
             {[
-              ["Private Oceanfront Point", "Directly on the water on 3 sides, with ocean views across the island on the 4th"],
-              ["4 Min · Meads Bay", "Powder-white beach, Blanchards, Straw Hat & Four Seasons"],
-              ["5 Min · Shoal Bay West", "Secluded West End turquoise cove & Trattoria Tramonto"],
-              ["6 Min · Maundays Bay", "Calm crescent swimming beach & Cap Juluca dining"],
+              ["2-Min Walk · White-Sand Beach", "Quiet, uncrowded powder-white sand beach just a 2-minute walk from AQUIA"],
+              ["4 Min · Meads Bay", "Award-winning powder-white beach, Blanchards, Straw Hat & Four Seasons"],
+              ["5 Min · Rendezvous Bay & Shoal Bay West", "Award-winning calm turquoise beaches just a couple minutes' drive away"],
+              ["6 Min · Maundays Bay", "Calm crescent swimming beach & Cap Juluca fine dining"],
             ].map(([title, desc]) => (
               <div key={title} className="space-y-1">
                 <p className="font-mono text-[10px] uppercase tracking-[0.2em] aq-accent">{title}</p>

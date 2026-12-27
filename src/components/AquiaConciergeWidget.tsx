@@ -37,11 +37,17 @@ function quoteStay(ci: string, co: string, guests = 10) {
   const d1 = new Date(`${ci}T00:00:00Z`);
   const d2 = new Date(`${co}T00:00:00Z`);
   const rawNights = Math.round((d2.getTime() - d1.getTime()) / 86400000);
-  const nights = Math.max(3, Math.min(90, rawNights));
+  const startBlock = findRateForIso(ci);
+  const minNights = startBlock.minNights || 4;
+  const isPreOpening = ci < "2027-01-07";
+  const nights = Math.max(1, Math.min(90, rawNights));
   let directNet = 0;
+  let isFestive = false;
   for (let i = 0; i < nights; i++) {
     const cur = new Date(d1.getTime() + i * 86400000).toISOString().slice(0, 10);
-    directNet += findRateForIso(cur).price;
+    const blk = findRateForIso(cur);
+    directNet += blk.price;
+    if (blk.price >= 22000) isFestive = true;
   }
   const gst = Math.round(directNet * kb.markups.gst);
   const serviceCharge = Math.round(directNet * 0.10);
@@ -49,14 +55,68 @@ function quoteStay(ci: string, co: string, guests = 10) {
   const airbnbNet = Math.round(directNet * (1 + kb.markups.airbnb));
   const airbnbTotal = airbnbNet + Math.round(airbnbNet * (kb.markups.gst + 0.10));
   const savings = airbnbTotal - directTotal;
-  return { nights, directNet, gst, serviceCharge, directTotal, airbnbTotal, savings, link: buildGuestyDeepLink(ci, co, guests) };
+  const festiveMailto = `mailto:stay@aquia.ai?subject=${encodeURIComponent(`AQUIA Festive Stay Request — ${ci} to ${co}`)}`;
+  return {
+    rawNights,
+    minNights,
+    isPreOpening,
+    isFestive,
+    nights,
+    directNet,
+    gst,
+    serviceCharge,
+    directTotal,
+    airbnbTotal,
+    savings,
+    link: isFestive ? festiveMailto : buildGuestyDeepLink(ci, co, guests),
+  };
+}
+
+function formatQuoteReply(ci: string, co: string): ChatMsg {
+  const res = quoteStay(ci, co);
+  if (res.isPreOpening) {
+    return {
+      role: "assistant",
+      text: `Our next open 2027 check-in is January 7, 2027 — dates before Jan 7, 2027 (${ci}) are unavailable. Try any 2027–2029 dates from January 7, 2027 onward!`,
+      ctaHref: buildGuestyDeepLink("2027-01-07", "2027-01-12", 10),
+      ctaLabel: "Check Jan 7–12, 2027 Availability",
+    };
+  }
+  if (res.rawNights < 1) {
+    return {
+      role: "assistant",
+      text: `Please enter a check-out date after ${ci} so I can calculate your exact direct stay total.`,
+    };
+  }
+  if (res.rawNights < res.minNights && !(res.isFestive && res.rawNights >= 5)) {
+    return {
+      role: "assistant",
+      text: `${ci} to ${co} is ${res.rawNights} night${res.rawNights === 1 ? "" : "s"}, while the minimum stay for those dates is ${res.minNights} nights${res.isFestive ? " (flexible 5+ night Festive stays considered on direct concierge request)" : ""}. Try a ${res.minNights}+ night stay for an instant quote!`,
+      internalHref: "/concierge",
+      internalLabel: "Contact Concierge for Custom Stays",
+    };
+  }
+  if (res.isFestive) {
+    return {
+      role: "assistant",
+      text: `Festive Request to Book (${ci} to ${co}, ${res.nights} nights): Accommodation is $${res.directNet.toLocaleString()} + $${res.gst.toLocaleString()} (13% Anguilla GenST) + $${res.serviceCharge.toLocaleString()} (10% Service Charge) = $${res.directTotal.toLocaleString()} USD ($0 cleaning fee). Festive stays are arranged by private concierge contract (saving $${res.savings.toLocaleString()} vs. Airbnb).`,
+      ctaHref: res.link,
+      ctaLabel: `Request Festive Stay (${ci} → ${co})`,
+    };
+  }
+  return {
+    role: "assistant",
+    text: `For ${ci} to ${co} (${res.nights} nights): Direct Accommodation is $${res.directNet.toLocaleString()} + $${res.gst.toLocaleString()} (13% Anguilla GenST) + $${res.serviceCharge.toLocaleString()} (10% Service Charge) = $${res.directTotal.toLocaleString()} USD ($0 cleaning fee). That saves you $${res.savings.toLocaleString()} USD compared to Airbnb (+18.34% markup).`,
+    ctaHref: res.link,
+    ctaLabel: `Book ${ci} → ${co} Direct`,
+  };
 }
 
 function answerQuery(raw: string): ChatMsg {
   const q = raw.toLowerCase();
 
   // Parse cross-month ranges like "Dec 26 to Jan 3" or "Dec 26, 2027 - Jan 3, 2028"
-  const crossRange = q.match(/(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+(\d{1,2})(?:,?\s*(202[7-9]))?\s*(?:-|–|to)\s*(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+(\d{1,2})(?:,?\s*(202[7-9]))?/i);
+  const crossRange = q.match(/(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+(\d{1,2})(?:,?\s*(202[6-9]))?\s*(?:-|–|to)\s*(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+(\d{1,2})(?:,?\s*(202[6-9]))?/i);
   if (crossRange) {
     const m1 = MONTHS[crossRange[1].toLowerCase()];
     const d1 = Number(crossRange[2]);
@@ -65,43 +125,26 @@ function answerQuery(raw: string): ChatMsg {
     const d2 = Number(crossRange[5]);
     const yr2 = Number(crossRange[6] || (m2 < m1 ? yr1 + 1 : yr1));
     const pad = (n: number) => String(n).padStart(2, "0");
-    const ci = `${yr1}-${pad(m1)}-${pad(d1)}`;
-    const co = `${yr2}-${pad(m2)}-${pad(d2)}`;
-    const res = quoteStay(ci, co);
-    return {
-      role: "assistant",
-      text: `For ${ci} to ${co} (${res.nights} nights): Direct Net is $${res.directNet.toLocaleString()} + $${res.gst.toLocaleString()} (13% Anguilla GenST) + $${res.serviceCharge.toLocaleString()} (10% Service Charge) = $${res.directTotal.toLocaleString()} USD ($0 cleaning fee; plus US$3/guest/night Anguilla Tourism Marketing Levy). That saves you $${res.savings.toLocaleString()} USD compared to Airbnb (+18.34% markup).`,
-      ctaHref: res.link,
-      ctaLabel: `Book ${ci} → ${co} Direct`,
-    };
+    return formatQuoteReply(`${yr1}-${pad(m1)}-${pad(d1)}`, `${yr2}-${pad(m2)}-${pad(d2)}`);
   }
 
-  // Parse explicit month + day range like "March 10-15, 2027" or "Feb 1-6, 2027"
+  // Parse explicit month + day range like "March 10-15, 2027" or "Dec 18-25"
   const mRange = q.match(/(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+(\d{1,2})\s*(?:-|–|to)\s*(\d{1,2})(?:,?\s*(202[6-9]))?/i);
   if (mRange) {
     const mon = MONTHS[mRange[1].toLowerCase()];
     const dStart = Number(mRange[2]);
     const dEnd = Number(mRange[3]);
-    const yr = Number(mRange[4] || (mon === 12 ? 2026 : 2027));
+    const yr = Number(mRange[4] || 2027);
     const pad = (n: number) => String(n).padStart(2, "0");
-    const ci = `${yr}-${pad(mon)}-${pad(dStart)}`;
-    const co = `${yr}-${pad(mon)}-${pad(dEnd)}`;
-    const res = quoteStay(ci, co);
-    return {
-      role: "assistant",
-      text: `For ${ci} to ${co} (${res.nights} nights): Direct Net is $${res.directNet.toLocaleString()} + $${res.gst.toLocaleString()} (13% Anguilla GenST) + $${res.serviceCharge.toLocaleString()} (10% Service Charge) = $${res.directTotal.toLocaleString()} USD ($0 cleaning fee). That saves you $${res.savings.toLocaleString()} USD compared to Airbnb (+18.34% markup).`,
-      ctaHref: res.link,
-      ctaLabel: `Book ${ci} → ${co} Direct`,
-    };
+    return formatQuoteReply(`${yr}-${pad(mon)}-${pad(dStart)}`, `${yr}-${pad(mon)}-${pad(dEnd)}`);
   }
 
   if (q.includes("christmas") || q.includes("soft-opening") || q.includes("festive") || q.includes("nye") || q.includes("jan")) {
-    const jan = quoteStay("2027-12-18", "2027-12-25");
     return {
       role: "assistant",
-      text: `Direct Per-Night Rates (Save up to 17% vs. OTAs): First bookable check-in is Jan 7, 2027 ($5,800/nt Early Jan Soft Opening, 4n min), Late Jan is $6,200/nt, High Winter is $8,500/nt, and Festive is split into Christmas (Dec 18–26) & New Year's (Dec 26–Jan 3) at $22,000/nt (7n standard min; flexible 5+ nights on direct request; +13% GenST & +10% Service Charge). Complimentary daily continental breakfast + year-round pay-per-order in-house chef & fine-dining chef on request.`,
-      ctaHref: jan.link,
-      ctaLabel: "Check Festive Dec 18–25 Direct Rate",
+      text: `Direct Per-Night Rates (Save up to 17% vs. OTAs): Next open 2027 check-in is Jan 7, 2027 ($5,800/nt Early Jan, 4n min), Late Jan is $6,200/nt, High Winter is $8,500/nt, and Festive is split into Christmas (Dec 18–25) & New Year's (Dec 26–Jan 3) at $22,000/nt — Request to Book by private concierge contract (7n standard min; flexible 5+ nights on direct request; +13% GenST & +10% Service Charge). Complimentary daily continental breakfast + year-round pay-per-order in-house chef & fine-dining chef on request.`,
+      ctaHref: "mailto:stay@aquia.ai?subject=AQUIA%20Festive%20Stay%20Request",
+      ctaLabel: "Request Festive Stay (Concierge Contract)",
     };
   }
 
@@ -186,7 +229,7 @@ function answerQuery(raw: string): ChatMsg {
   if (q.includes("broker") || q.includes("advisor") || q.includes("trade") || q.includes("commission") || q.includes("agent")) {
     return {
       role: "assistant",
-      text: `We welcome luxury travel advisors & villa brokers with protected 10%–20% net-to-rack commission tiers across all 32 seasonal windows (2027–2028) plus instant PDF rate sheets & CSV downloads.`,
+      text: `We welcome luxury travel advisors & villa brokers with 10% advisor commission included inside published aquia.ai parity rates across all 27 seasonal windows (2027–2029) plus instant PDF rate sheets & CSV downloads.`,
       internalHref: "/trade",
       internalLabel: "Open Broker & Trade Portal",
     };
@@ -194,7 +237,7 @@ function answerQuery(raw: string): ChatMsg {
 
   return {
     role: "assistant",
-    text: `I can quote exact Direct Net + 13% GST rates for any 2026–2028 dates (try "March 10-15, 2027"), calculate your savings vs. Airbnb, explain our 7 bedrooms (6 Super-King suites + 1 private single bedroom, sleeps 13), share our pet-friendly policy, or coordinate SXM→AXA VIP sea shuttles.`,
+    text: `I can quote exact Direct Accommodation + 13% GenST + 10% Service Charge rates for any 2027–2029 dates (try "March 10-15, 2027"), calculate your savings vs. Airbnb, explain our 7 bedrooms (6 Super-King suites + 1 private single bedroom, sleeps 13), share our pet policy, or coordinate SXM→AXA VIP sea shuttles.`,
     internalHref: "/concierge",
     internalLabel: "Open Pre-Arrival Concierge",
   };
@@ -207,7 +250,7 @@ export default function AquiaConciergeWidget() {
   const [messages, setMessages] = useState<ChatMsg[]>([
     {
       role: "assistant",
-      text: "Welcome to AQUIA Anguilla. Ask me for live 2027–2029 per-night direct rates (save up to 20% vs. OTAs), our 7-bedroom layout (6 Super-King suites + 1 single, sleeps 13), our pet policy, or SXM→AXA VIP sea shuttles.",
+      text: "Welcome to AQUIA Anguilla. Ask me for live 2027–2029 per-night direct rates (save up to 17% vs. OTAs), our 7-bedroom layout (6 Super-King suites + 1 single, sleeps 13), our 2-minute walk to a quiet white-sand beach, our pet policy, or SXM→AXA VIP sea shuttles.",
     },
   ]);
 

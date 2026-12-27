@@ -472,7 +472,7 @@ export default function RateExplorer({
             </table>
           </div>
           <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.14em] aq-muted">
-            All rates USD per night · 13% Anguilla GenST + 10% Service Charge + US$3/guest/night Anguilla Tourism Marketing Levy · $3,000 refundable damage hold authorized 3 days pre-check-in · Direct USD bank wire settlement available (extra 2% off accommodation).
+            All rates USD per night · 13% Anguilla GenST + 10% Service Charge · $3,000 refundable damage hold authorized 3 days pre-check-in · Direct USD bank wire settlement available (extra 2% off accommodation).
           </p>
         </div>
       </div>

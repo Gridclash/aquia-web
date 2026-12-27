@@ -47,14 +47,22 @@ export default function PrivacyPage() {
             concierge preferences.
           </p>
 
-          <h2 className="font-serif text-xl text-[#141517] pt-2">2. How We Use Your Information</h2>
+          <h2 className="font-serif text-xl text-[#141517] pt-2">2. Privacy-First Website Analytics</h2>
+          <p>
+            We use anonymized Google Analytics 4 (with IP anonymization enabled) to measure general site performance and
+            outbound booking clicks. URL query parameters (such as shareable bedroom-planner guest labels) are
+            automatically stripped before any analytics event is recorded so personal guest names are never transmitted
+            to analytics providers.
+          </p>
+
+          <h2 className="font-serif text-xl text-[#141517] pt-2">3. How We Use Your Information</h2>
           <p>
             Your details are used solely to respond to your inquiry, issue reservation agreements and wire/card
             settlement instructions, coordinate transfers and in-villa concierge services, and comply with Anguilla
             immigration and hospitality regulations. We never sell, rent, or broker guest data to third parties.
           </p>
 
-          <h2 className="font-serif text-xl text-[#141517] pt-2">3. Payment &amp; Wire Security</h2>
+          <h2 className="font-serif text-xl text-[#141517] pt-2">4. Payment &amp; Wire Security</h2>
           <p>
             Card reservations are processed via our PCI-compliant payment processor through Guesty Pro. For direct USD
             bank wire settlements, official Vastward Ltd wire instructions are issued exclusively from{" "}
@@ -62,7 +70,7 @@ export default function PrivacyPage() {
             <strong>{SITE.conciergePhone}</strong> before sending funds.
           </p>
 
-          <h2 className="font-serif text-xl text-[#141517] pt-2">4. Discretion, NDAs &amp; Data Requests</h2>
+          <h2 className="font-serif text-xl text-[#141517] pt-2">5. Discretion, NDAs &amp; Data Requests</h2>
           <p>
             Mutual non-disclosure agreements (NDAs) are available on request for principal stays. To request access,
             correction, or deletion of your inquiry data, contact{" "}
