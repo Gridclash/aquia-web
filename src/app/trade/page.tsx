@@ -119,6 +119,49 @@ export default function TradePage() {
           </div>
         </section>
 
+        <section className="rounded-xl border border-[#D4B475]/40 bg-[#12161E] p-6 space-y-4 text-sm text-[#CFC7BA]">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div className="text-xs uppercase tracking-[0.2em] text-[#D4B475]">Family Office &amp; Principal Approval Brief</div>
+              <h3 className="font-serif text-xl text-white mt-1">1-Email Executive Sign-Off &amp; White-Label Advisor Proposals</h3>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Link
+                href="/dossier/?advisor=1"
+                className="px-4 py-2 rounded-lg bg-[#D4B475] text-[#0B0D10] text-xs font-bold uppercase tracking-wider hover:bg-[#e5c98e]"
+              >
+                Open White-Label Advisor Dossier &rarr;
+              </Link>
+              <Link
+                href="/anguilla/st-barths-villa-alternative/"
+                className="px-4 py-2 rounded-lg border border-[#D4B475]/40 text-[#D4B475] text-xs font-bold uppercase tracking-wider hover:bg-[#D4B475]/10"
+              >
+                St. Barths Overflow Desk
+              </Link>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+            <div className="rounded-lg bg-[#181D27] border border-white/10 p-4">
+              <div className="text-xs uppercase tracking-wider text-[#D4B475]">Aviation &amp; Discretion</div>
+              <p className="mt-1.5 text-xs leading-relaxed">
+                15-min tarmac-to-villa arrival from AXA (Clayton J. Lloyd FBO) or 25-min VIP sea shuttle from SXM (Atlantic Aviation / Arrindell). Mutual UHNW NDA available on request.
+              </p>
+            </div>
+            <div className="rounded-lg bg-[#181D27] border border-white/10 p-4">
+              <div className="text-xs uppercase tracking-wider text-[#D4B475]">Wire-Fraud Callback Protocol</div>
+              <p className="mt-1.5 text-xs leading-relaxed">
+                Direct USD bank wires receive a 2% accommodation privilege. Mandatory live voice verification at {SITE.conciergePhone} with Vastward Ltd prior to any wire release.
+              </p>
+            </div>
+            <div className="rounded-lg bg-[#181D27] border border-white/10 p-4">
+              <div className="text-xs uppercase tracking-wider text-[#D4B475]">Zero Rate Undercutting</div>
+              <p className="mt-1.5 text-xs leading-relaxed">
+                Advisor-mode dossier links remove all &ldquo;book direct&rdquo; comparison banners and quote published parity rates (10% advisor commission included) or optional 15%&ndash;20% agency gross-up.
+              </p>
+            </div>
+          </div>
+        </section>
+
         <section className="rounded-xl border border-white/10 bg-[#12161E] p-6 grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-[#CFC7BA]">
           <div>
             <h3 className="font-serif text-xl text-[#D4B475] mb-2">Vastward Ltd B2B Fact Sheet</h3>
