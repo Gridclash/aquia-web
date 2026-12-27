@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "AQUIA Anguilla",
+  "name_for_model": "aquia_anguilla",
+  "description_for_human": "Read estate facts, direct nightly rates and booking contacts.",
+  "description_for_model": "Read AQUIA Anguilla facts and seasonal USD rates. Price each covered local night. Availability is unknown. Route festive requests to the concierge. Only the guest or concierge can complete a booking.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://aquia.ai/openapi.json"
+  },
+  "logo_url": "https://aquia.ai/icon.svg",
+  "contact_email": "stay@aquia.ai",
+  "legal_info_url": "https://aquia.ai/terms/"
+}

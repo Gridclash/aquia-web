@@ -1,0 +1,540 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AQUIA Anguilla public estate and rate data",
+    "version": "1.0.0",
+    "description": "Read-only seasonal pricing in USD. Availability unknown. Final terms and booking via the direct engine or concierge.",
+    "contact": {
+      "name": "AQUIA Anguilla",
+      "email": "stay@aquia.ai",
+      "url": "https://aquia.ai/"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://aquia.ai"
+    }
+  ],
+  "security": [],
+  "paths": {
+    "/api/estate.json": {
+      "get": {
+        "operationId": "getEstate",
+        "summary": "Read the entire estate specification and direct handoff",
+        "responses": {
+          "200": {
+            "description": "Public snapshot in UTF-8",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Estate"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "ETag matched. Reuse the cached snapshot."
+          },
+          "429": {
+            "description": "Rate limited. Honor Retry-After."
+          },
+          "503": {
+            "description": "Snapshot unavailable. Refer to the concierge."
+          }
+        }
+      }
+    },
+    "/api/rates-2027-2029.json": {
+      "get": {
+        "operationId": "getRates",
+        "summary": "Read all direct rate windows and charges. Use each local night, excluding checkout.",
+        "responses": {
+          "200": {
+            "description": "Public snapshot in UTF-8",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Rates"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "ETag matched. Reuse the cached snapshot."
+          },
+          "429": {
+            "description": "Rate limited. Honor Retry-After."
+          },
+          "503": {
+            "description": "Snapshot unavailable. Refer to the concierge."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Estate": {
+        "type": "object",
+        "required": [
+          "schemaVersion",
+          "asOf",
+          "estateId",
+          "identifier",
+          "name",
+          "operator",
+          "url",
+          "telephone",
+          "address",
+          "geo",
+          "timeZone",
+          "checkInLocal",
+          "checkOutLocal",
+          "setting",
+          "areaSqFt",
+          "beach",
+          "nearbyMinutesAway",
+          "exclusiveUse",
+          "maxGuests",
+          "bedrooms",
+          "superKingEnSuiteBedrooms",
+          "singleBedrooms",
+          "bathrooms",
+          "amenities",
+          "dining",
+          "pets",
+          "reviewChannels",
+          "reviewSummary",
+          "directSavings",
+          "ratesUrl",
+          "booking"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "schemaVersion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date"
+          },
+          "estateId": {
+            "const": "https://aquia.ai/#estate"
+          },
+          "identifier": {
+            "const": "aquia-anguilla-west-end-6a3072a20fd07e001ca156ce"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "operator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "telephone": {
+            "type": "string",
+            "minLength": 1
+          },
+          "address": {
+            "type": "object",
+            "required": [
+              "streetAddress",
+              "addressLocality",
+              "postalCode",
+              "addressRegion",
+              "addressCountry"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "streetAddress": {
+                "type": "string",
+                "minLength": 1
+              },
+              "addressLocality": {
+                "type": "string",
+                "minLength": 1
+              },
+              "postalCode": {
+                "type": "string",
+                "minLength": 1
+              },
+              "addressRegion": {
+                "type": "string",
+                "minLength": 1
+              },
+              "addressCountry": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "geo": {
+            "type": "object",
+            "required": [
+              "latitude",
+              "longitude"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "latitude": {
+                "type": "number"
+              },
+              "longitude": {
+                "type": "number"
+              }
+            }
+          },
+          "timeZone": {
+            "const": "America/Anguilla"
+          },
+          "checkInLocal": {
+            "type": "string",
+            "minLength": 1
+          },
+          "checkOutLocal": {
+            "type": "string",
+            "minLength": 1
+          },
+          "setting": {
+            "type": "string",
+            "minLength": 1
+          },
+          "areaSqFt": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "beach": {
+            "type": "string",
+            "minLength": 1
+          },
+          "nearbyMinutesAway": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "exclusiveUse": {
+            "type": "boolean"
+          },
+          "maxGuests": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "bedrooms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "superKingEnSuiteBedrooms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "singleBedrooms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "bathrooms": {
+            "type": "number"
+          },
+          "amenities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "dining": {
+            "type": "object",
+            "required": [
+              "breakfast",
+              "inHouseChef",
+              "fineDiningChef"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "breakfast": {
+                "type": "string",
+                "minLength": 1
+              },
+              "inHouseChef": {
+                "type": "string",
+                "minLength": 1
+              },
+              "fineDiningChef": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "pets": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reviewChannels": {
+            "type": "object",
+            "required": [
+              "airbnb",
+              "vrbo",
+              "bookingCom"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "airbnb": {
+                "type": "string",
+                "format": "uri"
+              },
+              "vrbo": {
+                "type": "string",
+                "format": "uri"
+              },
+              "bookingCom": {
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          },
+          "reviewSummary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "directSavings": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ratesUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "booking": {
+            "$ref": "#/components/schemas/Booking"
+          }
+        }
+      },
+      "Booking": {
+        "type": "object",
+        "required": [
+          "bookingUrl",
+          "conciergeEmail",
+          "termsUrl",
+          "availability",
+          "canReserve"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "bookingUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "conciergeEmail": {
+            "type": "string",
+            "format": "email"
+          },
+          "termsUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "availability": {
+            "const": "unknown"
+          },
+          "canReserve": {
+            "const": false
+          }
+        }
+      },
+      "Rates": {
+        "type": "object",
+        "required": [
+          "schemaVersion",
+          "asOf",
+          "estateId",
+          "identifier",
+          "sourceUrl",
+          "timeZone",
+          "currency",
+          "unit",
+          "firstNight",
+          "lastNight",
+          "endInclusive",
+          "checkoutCharged",
+          "outsideCoverage",
+          "quoteType",
+          "charges",
+          "refundableDamageHoldUSD",
+          "holdIncludedInEstimate",
+          "standardMinimumBasis",
+          "crossWindowRule",
+          "festiveRule",
+          "booking",
+          "windows"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "schemaVersion": {
+            "type": "string",
+            "minLength": 1
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date"
+          },
+          "estateId": {
+            "const": "https://aquia.ai/#estate"
+          },
+          "identifier": {
+            "const": "aquia-anguilla-west-end-6a3072a20fd07e001ca156ce"
+          },
+          "sourceUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "timeZone": {
+            "const": "America/Anguilla"
+          },
+          "currency": {
+            "const": "USD"
+          },
+          "unit": {
+            "const": "entire_estate_per_night"
+          },
+          "firstNight": {
+            "type": "string",
+            "format": "date"
+          },
+          "lastNight": {
+            "type": "string",
+            "format": "date"
+          },
+          "endInclusive": {
+            "const": true
+          },
+          "checkoutCharged": {
+            "const": false
+          },
+          "outsideCoverage": {
+            "const": "unpriced"
+          },
+          "quoteType": {
+            "const": "estimate_only"
+          },
+          "charges": {
+            "type": "object",
+            "required": [
+              "genstPercent",
+              "serviceChargePercent",
+              "base",
+              "compounding",
+              "cleaningUSD",
+              "perPersonNightLevyUSD",
+              "vettedAdvisorCommissionPercentIncluded"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "genstPercent": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "serviceChargePercent": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "base": {
+                "const": "accommodation_subtotal"
+              },
+              "compounding": {
+                "const": false
+              },
+              "cleaningUSD": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "perPersonNightLevyUSD": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "vettedAdvisorCommissionPercentIncluded": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "refundableDamageHoldUSD": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "holdIncludedInEstimate": {
+            "const": false
+          },
+          "standardMinimumBasis": {
+            "type": "string",
+            "minLength": 1
+          },
+          "crossWindowRule": {
+            "type": "string",
+            "minLength": 1
+          },
+          "festiveRule": {
+            "type": "string",
+            "minLength": 1
+          },
+          "booking": {
+            "$ref": "#/components/schemas/Booking"
+          },
+          "windows": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/components/schemas/Window"
+            }
+          }
+        }
+      },
+      "Window": {
+        "type": "object",
+        "required": [
+          "firstNight",
+          "lastNight",
+          "season",
+          "baseUSD",
+          "minNights",
+          "route"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "firstNight": {
+            "type": "string",
+            "format": "date"
+          },
+          "lastNight": {
+            "type": "string",
+            "format": "date"
+          },
+          "season": {
+            "type": "string",
+            "minLength": 1
+          },
+          "baseUSD": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minNights": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "route": {
+            "type": "string",
+            "enum": [
+              "check_direct",
+              "concierge_request"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

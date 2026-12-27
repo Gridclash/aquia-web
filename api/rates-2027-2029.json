@@ -1,0 +1,255 @@
+{
+  "schemaVersion": "1.0.0",
+  "asOf": "2026-12-26",
+  "estateId": "https://aquia.ai/#estate",
+  "identifier": "aquia-anguilla-west-end-6a3072a20fd07e001ca156ce",
+  "sourceUrl": "https://aquia.ai/#rates",
+  "timeZone": "America/Anguilla",
+  "currency": "USD",
+  "unit": "entire_estate_per_night",
+  "firstNight": "2027-01-07",
+  "lastNight": "2029-01-04",
+  "endInclusive": true,
+  "checkoutCharged": false,
+  "outsideCoverage": "unpriced",
+  "quoteType": "estimate_only",
+  "charges": {
+    "genstPercent": 13,
+    "serviceChargePercent": 10,
+    "base": "accommodation_subtotal",
+    "compounding": false,
+    "cleaningUSD": 0,
+    "perPersonNightLevyUSD": 0,
+    "vettedAdvisorCommissionPercentIncluded": 10
+  },
+  "refundableDamageHoldUSD": 3000,
+  "holdIncludedInEstimate": false,
+  "standardMinimumBasis": "published_window",
+  "crossWindowRule": "price_each_night_and_refer_for_minimum_confirmation",
+  "festiveRule": "Private concierge contract. Seven nights standard. Five or more may be considered on request.",
+  "booking": {
+    "bookingUrl": "https://aquia.guestybookings.com/en/properties/6a3072a20fd07e001ca156ce",
+    "conciergeEmail": "stay@aquia.ai",
+    "termsUrl": "https://aquia.ai/terms/",
+    "availability": "unknown",
+    "canReserve": false
+  },
+  "windows": [
+    {
+      "firstNight": "2027-01-07",
+      "lastNight": "2027-01-14",
+      "season": "Early January Soft Opening (First Check-In Jan 7)",
+      "baseUSD": 5800,
+      "minNights": 4,
+      "route": "check_direct"
+    },
+    {
+      "firstNight": "2027-01-15",
+      "lastNight": "2027-01-18",
+      "season": "MLK Weekend 2027",
+      "baseUSD": 6500,
+      "minNights": 3,
+      "route": "check_direct"
+    },
+    {
+      "firstNight": "2027-01-19",
+      "lastNight": "2027-01-31",
+      "season": "Late January Soft Opening",
+      "baseUSD": 6200,
+      "minNights": 4,
+      "route": "check_direct"
+    },
+    {
+      "firstNight": "2027-02-01",
+      "lastNight": "2027-02-11",
+      "season": "Early February 2027",
+      "baseUSD": 7500,
+      "minNights": 4,
+      "route": "check_direct"
+    },
+    {
+      "firstNight": "2027-02-12",
+      "lastNight": "2027-03-19",
+      "season": "High Winter 2027 (Incl. Presidents' Day)",
+      "baseUSD": 8500,
+      "minNights": 5,
+      "route": "check_direct"
+    },
+    {
+      "firstNight": "2027-03-20",
+      "lastNight": "2027-04-03",
+      "season": "Easter / Spring Break 2027",
+      "baseUSD": 9200,
+      "minNights": 5,
+      "route": "check_direct"
+    },
+    {
+      "firstNight": "2027-04-04",
+      "lastNight": "2027-04-20",
+      "season": "Spring Shoulder 2027 (Part 1)",
+      "baseUSD": 6800,
+      "minNights": 4,
+      "route": "check_direct"
+    },
+    {
+      "firstNight": "2027-04-21",
+      "lastNight": "2027-04-29",
+      "season": "Passover 2027",
+      "baseUSD": 7200,
+      "minNights": 5,
+      "route": "check_direct"
+    },
+    {
+      "firstNight": "2027-04-30",
+      "lastNight": "2027-07-31",
+      "season": "Spring / Summer 2027",
+      "baseUSD": 6500,
+      "minNights": 4,
+      "route": "check_direct"
+    },
+    {
+      "firstNight": "2027-08-01",
+      "lastNight": "2027-08-15",
+      "season": "August Summer Festival 2027",
+      "baseUSD": 6200,
+      "minNights": 4,
+      "route": "check_direct"
+    },
+    {
+      "firstNight": "2027-08-16",
+      "lastNight": "2027-10-31",
+      "season": "Low / Quiet Season 2027",
+      "baseUSD": 5800,
+      "minNights": 4,
+      "route": "check_direct"
+    },
+    {
+      "firstNight": "2027-11-01",
+      "lastNight": "2027-11-19",
+      "season": "Early Fall Shoulder 2027",
+      "baseUSD": 6200,
+      "minNights": 4,
+      "route": "check_direct"
+    },
+    {
+      "firstNight": "2027-11-20",
+      "lastNight": "2027-11-27",
+      "season": "Thanksgiving 2027",
+      "baseUSD": 10500,
+      "minNights": 5,
+      "route": "check_direct"
+    },
+    {
+      "firstNight": "2027-11-28",
+      "lastNight": "2027-12-17",
+      "season": "Pre-Festive 2027",
+      "baseUSD": 7800,
+      "minNights": 4,
+      "route": "check_direct"
+    },
+    {
+      "firstNight": "2027-12-18",
+      "lastNight": "2027-12-25",
+      "season": "Festive Christmas 2027",
+      "baseUSD": 22000,
+      "minNights": 7,
+      "route": "concierge_request"
+    },
+    {
+      "firstNight": "2027-12-26",
+      "lastNight": "2028-01-02",
+      "season": "Festive New Year 2027/28",
+      "baseUSD": 22000,
+      "minNights": 7,
+      "route": "concierge_request"
+    },
+    {
+      "firstNight": "2028-01-03",
+      "lastNight": "2028-02-17",
+      "season": "High Winter 2028 (Part 1)",
+      "baseUSD": 8500,
+      "minNights": 4,
+      "route": "check_direct"
+    },
+    {
+      "firstNight": "2028-02-18",
+      "lastNight": "2028-02-27",
+      "season": "Presidents' Day 2028",
+      "baseUSD": 9200,
+      "minNights": 5,
+      "route": "check_direct"
+    },
+    {
+      "firstNight": "2028-02-28",
+      "lastNight": "2028-04-07",
+      "season": "High Winter 2028 (Part 2)",
+      "baseUSD": 8500,
+      "minNights": 5,
+      "route": "check_direct"
+    },
+    {
+      "firstNight": "2028-04-08",
+      "lastNight": "2028-04-22",
+      "season": "Easter / Spring Break 2028",
+      "baseUSD": 9200,
+      "minNights": 5,
+      "route": "check_direct"
+    },
+    {
+      "firstNight": "2028-04-23",
+      "lastNight": "2028-07-31",
+      "season": "Spring / Summer 2028",
+      "baseUSD": 6500,
+      "minNights": 4,
+      "route": "check_direct"
+    },
+    {
+      "firstNight": "2028-08-01",
+      "lastNight": "2028-08-15",
+      "season": "August Summer Festival 2028",
+      "baseUSD": 6200,
+      "minNights": 4,
+      "route": "check_direct"
+    },
+    {
+      "firstNight": "2028-08-16",
+      "lastNight": "2028-10-31",
+      "season": "Low / Quiet Season 2028",
+      "baseUSD": 5800,
+      "minNights": 4,
+      "route": "check_direct"
+    },
+    {
+      "firstNight": "2028-11-01",
+      "lastNight": "2028-11-17",
+      "season": "Early Fall Shoulder 2028",
+      "baseUSD": 6200,
+      "minNights": 4,
+      "route": "check_direct"
+    },
+    {
+      "firstNight": "2028-11-18",
+      "lastNight": "2028-11-25",
+      "season": "Thanksgiving 2028",
+      "baseUSD": 10500,
+      "minNights": 5,
+      "route": "check_direct"
+    },
+    {
+      "firstNight": "2028-11-26",
+      "lastNight": "2028-12-17",
+      "season": "Pre-Festive 2028",
+      "baseUSD": 7800,
+      "minNights": 4,
+      "route": "check_direct"
+    },
+    {
+      "firstNight": "2028-12-18",
+      "lastNight": "2029-01-04",
+      "season": "Festive Christmas and New Year 2028/29",
+      "baseUSD": 22000,
+      "minNights": 7,
+      "route": "concierge_request"
+    }
+  ]
+}
