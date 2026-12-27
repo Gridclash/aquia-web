@@ -6,7 +6,14 @@ export const metadata: Metadata = {
   title: "Booking Terms & Rental Conditions | AQUIA Anguilla — Vastward Ltd",
   description:
     "Direct booking terms, taxes, service charge, refundable security deposit, and house guidelines for AQUIA Anguilla, operated by Vastward Ltd.",
-  alternates: { canonical: "/terms" },
+  alternates: { canonical: "/terms/" },
+  openGraph: {
+    title: "Booking Terms & Rental Conditions | AQUIA Anguilla",
+    description:
+      "Direct booking terms, taxes, service charge, refundable security deposit, and house guidelines for AQUIA Anguilla, operated by Vastward Ltd.",
+    url: "https://aquia.ai/terms/",
+    images: ["/og/default.png"],
+  },
 };
 
 export default function TermsPage() {

@@ -243,6 +243,16 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
             </a>
           </div>
         </section>
+        <footer className="mt-14 pt-8 border-t border-[#E5DFD3] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-[11px] font-mono uppercase tracking-[0.18em] text-[#6B665D]">
+          <span>AQUIA Anguilla &middot; West End &middot; Operated by Vastward Ltd.</span>
+          <div className="flex flex-wrap gap-5">
+            <Link href="/" className="hover:text-[#9C7A3C]">Estate</Link>
+            <Link href="/guides/" className="hover:text-[#9C7A3C]">All Guides</Link>
+            <Link href="/trade/" className="hover:text-[#9C7A3C]">Advisors</Link>
+            <Link href="/terms/" className="hover:text-[#9C7A3C]">Terms</Link>
+            <Link href="/privacy/" className="hover:text-[#9C7A3C]">Privacy</Link>
+          </div>
+        </footer>
       </article>
     </main>
   );

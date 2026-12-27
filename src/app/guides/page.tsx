@@ -8,6 +8,13 @@ export const metadata: Metadata = {
   description:
     "Authoritative 2027–2029 Anguilla planning guides: West End beaches, AXA private jet & SXM sea shuttles, direct vs. OTA villa math, Festive stays, multi-generational travel, wellness & yacht charters.",
   alternates: { canonical: "/guides/" },
+  openGraph: {
+    title: "Anguilla Luxury Villa Guides & 2027 Planning Hub | AQUIA Anguilla",
+    description:
+      "Authoritative 2027–2029 Anguilla planning guides: West End beaches, AXA private jet & SXM sea shuttles, direct vs. OTA villa math, Festive stays, multi-generational travel, wellness & yacht charters.",
+    url: "https://aquia.ai/guides/",
+    images: ["/og/default.png"],
+  },
 };
 
 const DESTINATION_PAGES = [
@@ -80,6 +87,17 @@ export default function GuidesIndexPage() {
           </div>
         </div>
       </section>
+
+      <footer className="max-w-5xl mx-auto px-4 mt-16 pt-8 border-t border-[#E5DFD3] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-[11px] font-mono uppercase tracking-[0.18em] text-[#6B665D]">
+        <span>AQUIA Anguilla &middot; West End &middot; Operated by Vastward Ltd.</span>
+        <div className="flex flex-wrap gap-5">
+          <Link href="/" className="hover:text-[#9C7A3C]">Estate</Link>
+          <Link href="/trade/" className="hover:text-[#9C7A3C]">Advisors</Link>
+          <Link href="/terms/" className="hover:text-[#9C7A3C]">Terms</Link>
+          <Link href="/privacy/" className="hover:text-[#9C7A3C]">Privacy</Link>
+          <a href={`mailto:${SITE.conciergeEmail}`} className="hover:text-[#9C7A3C]">{SITE.conciergeEmail}</a>
+        </div>
+      </footer>
     </main>
   );
 }

@@ -122,13 +122,24 @@ export default function EditorialLayout({
         <nav className="pt-6 border-t border-white/10">
           <div className="text-xs uppercase tracking-widest text-[#A6A095] mb-3">Explore More AQUIA Anguilla Guides</div>
           <div className="flex flex-wrap gap-3 text-xs uppercase tracking-wider">
-            <Link href="/anguilla/festive-christmas-new-years-villa" className="px-3 py-2 rounded-lg bg-[#151A23] border border-white/10 hover:border-[#D4B475]">Festive Xmas &amp; NYE</Link>
-            <Link href="/anguilla/7-bedroom-oceanfront-estate" className="px-3 py-2 rounded-lg bg-[#151A23] border border-white/10 hover:border-[#D4B475]">7-BR Oceanfront Estate</Link>
-            <Link href="/anguilla/getting-here-sxm-to-axa" className="px-3 py-2 rounded-lg bg-[#151A23] border border-white/10 hover:border-[#D4B475]">Getting Here (SXM &amp; AXA)</Link>
-            <Link href="/anguilla/dining-beaches-concierge" className="px-3 py-2 rounded-lg bg-[#151A23] border border-white/10 hover:border-[#D4B475]">Dining, Beaches &amp; Concierge</Link>
-            <Link href="/trade" className="px-3 py-2 rounded-lg bg-[#151A23] border border-[#D4B475]/40 text-[#D4B475]">Broker Portal</Link>
+            <Link href="/anguilla/festive-christmas-new-years-villa/" className="px-3 py-2 rounded-lg bg-[#151A23] border border-white/10 hover:border-[#D4B475]">Festive Xmas &amp; NYE</Link>
+            <Link href="/anguilla/7-bedroom-oceanfront-estate/" className="px-3 py-2 rounded-lg bg-[#151A23] border border-white/10 hover:border-[#D4B475]">7-BR Oceanfront Estate</Link>
+            <Link href="/anguilla/getting-here-sxm-to-axa/" className="px-3 py-2 rounded-lg bg-[#151A23] border border-white/10 hover:border-[#D4B475]">Getting Here (SXM &amp; AXA)</Link>
+            <Link href="/anguilla/dining-beaches-concierge/" className="px-3 py-2 rounded-lg bg-[#151A23] border border-white/10 hover:border-[#D4B475]">Dining, Beaches &amp; Concierge</Link>
+            <Link href="/guides/" className="px-3 py-2 rounded-lg bg-[#151A23] border border-white/10 hover:border-[#D4B475]">All 10 Guides</Link>
+            <Link href="/trade/" className="px-3 py-2 rounded-lg bg-[#151A23] border border-[#D4B475]/40 text-[#D4B475]">Broker Portal</Link>
           </div>
         </nav>
+
+        <footer className="pt-8 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-[11px] font-mono uppercase tracking-[0.18em] text-[#8E887E]">
+          <span>AQUIA Anguilla &middot; West End &middot; Operated by Vastward Ltd.</span>
+          <div className="flex flex-wrap gap-5">
+            <Link href="/" className="hover:text-[#D4B475]">Estate</Link>
+            <Link href="/terms/" className="hover:text-[#D4B475]">Terms</Link>
+            <Link href="/privacy/" className="hover:text-[#D4B475]">Privacy</Link>
+            <a href={`mailto:${SITE.conciergeEmail}`} className="hover:text-[#D4B475]">{SITE.conciergeEmail}</a>
+          </div>
+        </footer>
       </article>
     </main>
   );

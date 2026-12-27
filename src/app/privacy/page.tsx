@@ -5,7 +5,13 @@ import { SITE } from "@/config/site";
 export const metadata: Metadata = {
   title: "Privacy Policy | AQUIA Anguilla — Vastward Ltd",
   description: "Privacy Policy for AQUIA Anguilla (aquia.ai), operated by Vastward Ltd.",
-  alternates: { canonical: "/privacy" },
+  alternates: { canonical: "/privacy/" },
+  openGraph: {
+    title: "Privacy Policy | AQUIA Anguilla",
+    description: "Privacy Policy for AQUIA Anguilla (aquia.ai), operated by Vastward Ltd.",
+    url: "https://aquia.ai/privacy/",
+    images: ["/og/default.png"],
+  },
 };
 
 export default function PrivacyPage() {
