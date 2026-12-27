@@ -1,0 +1,170 @@
+{
+  "schema_version": "1.0.0",
+  "as_of": "2026-12-26",
+  "currency": "USD",
+  "normalized_party_size": 13,
+  "normalized_bedrooms": 7,
+  "notes": "Public benchmark nightly rates (USD, pre-tax/service unless noted) for Anguilla 7-BR luxury private estates and 7-key resort suite equivalents. AQUIA rates are pulled live from https://aquia.ai/api/rates-2027-2029.json.",
+  "seasons": [
+    {
+      "key": "low_quiet",
+      "label": "Low / Quiet Season (Mid-Aug – Oct)",
+      "aquia_window_match": "Low / Quiet Season 2027"
+    },
+    {
+      "key": "spring_summer",
+      "label": "Spring / Summer (May – Jul)",
+      "aquia_window_match": "Spring / Summer 2027"
+    },
+    {
+      "key": "high_winter",
+      "label": "High Winter (Jan – Mar Peak)",
+      "aquia_window_match": "High Winter 2027"
+    },
+    {
+      "key": "thanksgiving",
+      "label": "Thanksgiving Week (Nov)",
+      "aquia_window_match": "Thanksgiving 2027"
+    },
+    {
+      "key": "festive",
+      "label": "Festive Christmas / New Year (Dec 18 – Jan 2)",
+      "aquia_window_match": "Festive Christmas 2027"
+    }
+  ],
+  "aquia_fallback_rates_usd": {
+    "low_quiet": 5800,
+    "spring_summer": 6500,
+    "high_winter": 8500,
+    "thanksgiving": 10500,
+    "festive": 22000
+  },
+  "comps": [
+    {
+      "id": "long_bay_villas_7br_equiv",
+      "name": "Long Bay Villas (Sky/Sea/Sand 7-BR Estate Equiv.)",
+      "segment": "private_estate",
+      "location": "Long Bay / West End",
+      "bedrooms_or_keys": "7 BR equiv (5-6 BR villa + annex)",
+      "tax_service_pct": 23.0,
+      "extra_nightly_fee_usd": 0,
+      "public_url": "https://www.longbayvillas.com/",
+      "rates_usd": {
+        "low_quiet": 6800,
+        "spring_summer": 7800,
+        "high_winter": 10500,
+        "thanksgiving": 12500,
+        "festive": 24000
+      },
+      "benchmark_note": "Published 5-6 BR beachfront villa tiers scaled to 7-BR comparable capacity; direct beach access."
+    },
+    {
+      "id": "west_end_oceanfront_7br_tier",
+      "name": "West End Oceanfront 7-BR Comp Tier (Beaches Edge / West End Villas)",
+      "segment": "private_estate",
+      "location": "West End",
+      "bedrooms_or_keys": "7 BR (5 BR + 2 BR estate config)",
+      "tax_service_pct": 23.0,
+      "extra_nightly_fee_usd": 0,
+      "public_url": "https://www.beachesedge.com/",
+      "rates_usd": {
+        "low_quiet": 6200,
+        "spring_summer": 7000,
+        "high_winter": 9500,
+        "thanksgiving": 11500,
+        "festive": 21000
+      },
+      "benchmark_note": "West End oceanfront multi-bedroom estate benchmark; smaller wellness/cinema footprint than AQUIA."
+    },
+    {
+      "id": "meads_bay_7br_beachfront_tier",
+      "name": "Meads Bay Luxury 7-BR Beachfront Villa Tier (Kishti / Meads Estates)",
+      "segment": "private_estate",
+      "location": "Meads Bay",
+      "bedrooms_or_keys": "7 BR (6-8 BR beachfront tier)",
+      "tax_service_pct": 23.0,
+      "extra_nightly_fee_usd": 0,
+      "public_url": "https://www.meadsbayvillas.com/",
+      "rates_usd": {
+        "low_quiet": 7500,
+        "spring_summer": 8800,
+        "high_winter": 12500,
+        "thanksgiving": 14500,
+        "festive": 28000
+      },
+      "benchmark_note": "Prime Meads Bay sand-front 6-8 BR luxury estate benchmark."
+    },
+    {
+      "id": "rendezvous_bay_7br_tier",
+      "name": "Rendezvous Bay Estate 7-BR Tier",
+      "segment": "private_estate",
+      "location": "Rendezvous Bay",
+      "bedrooms_or_keys": "7 BR estate",
+      "tax_service_pct": 23.0,
+      "extra_nightly_fee_usd": 0,
+      "public_url": "https://www.anguillavillas.com/",
+      "rates_usd": {
+        "low_quiet": 6400,
+        "spring_summer": 7400,
+        "high_winter": 10000,
+        "thanksgiving": 12000,
+        "festive": 23500
+      },
+      "benchmark_note": "South-coast Rendezvous Bay 7-BR private villa benchmark."
+    },
+    {
+      "id": "ani_anguilla_7br_prorata",
+      "name": "ANI Anguilla (7-BR Pro-Rata Private Resort Benchmark)",
+      "segment": "private_resort_estate",
+      "location": "Little Bay",
+      "bedrooms_or_keys": "7 BR pro-rata (all-inclusive model)",
+      "tax_service_pct": 23.0,
+      "extra_nightly_fee_usd": 0,
+      "public_url": "https://aniprivateresorts.com/ani-anguilla/",
+      "rates_usd": {
+        "low_quiet": 13500,
+        "spring_summer": 14500,
+        "high_winter": 17500,
+        "thanksgiving": 19500,
+        "festive": 29500
+      },
+      "benchmark_note": "All-inclusive private resort buyout benchmark (meals/drinks/spa included, higher base rate)."
+    },
+    {
+      "id": "four_seasons_7br_suite_equiv",
+      "name": "Four Seasons Anguilla (5-BR Villa + 2 Oceanview Suites Equiv.)",
+      "segment": "resort_suite_equivalent",
+      "location": "Barnes Bay & Meads Bay",
+      "bedrooms_or_keys": "7 keys (5-BR Villa + 2 Suites)",
+      "tax_service_pct": 23.0,
+      "extra_nightly_fee_usd": 450,
+      "public_url": "https://www.fourseasons.com/anguilla/",
+      "rates_usd": {
+        "low_quiet": 10800,
+        "spring_summer": 12800,
+        "high_winter": 19500,
+        "thanksgiving": 23500,
+        "festive": 42000
+      },
+      "benchmark_note": "5-BR Oceanfront Villa + 2 Oceanview Suites to sleep 13; excludes resort dining/cabana spend ($450/nt resort fee est.)."
+    },
+    {
+      "id": "cap_juluca_7key_suite_equiv",
+      "name": "Belmond Cap Juluca (7-Key Oceanfront Suite Cluster Equiv.)",
+      "segment": "resort_suite_equivalent",
+      "location": "Maundays Bay",
+      "bedrooms_or_keys": "7 Oceanfront Suites (13 guests)",
+      "tax_service_pct": 23.0,
+      "extra_nightly_fee_usd": 525,
+      "public_url": "https://www.belmond.com/hotels/north-america/caribbean/anguilla/belmond-cap-juluca/",
+      "rates_usd": {
+        "low_quiet": 11900,
+        "spring_summer": 14000,
+        "high_winter": 22400,
+        "thanksgiving": 26600,
+        "festive": 49000
+      },
+      "benchmark_note": "7 Oceanfront Deluxe/Junior Suites for 12-13 guests; shared beach/pool vs. AQUIA exclusive 15,000 sq ft estate."
+    }
+  ]
+}

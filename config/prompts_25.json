@@ -1,0 +1,223 @@
+{
+  "schema_version": "1.0.0",
+  "brand": "AQUIA Anguilla",
+  "domain": "aquia.ai",
+  "competitors": [
+    "Cap Juluca",
+    "Four Seasons",
+    "Malliouhana",
+    "Zemi Beach",
+    "ANI Anguilla",
+    "ÀNI Anguilla",
+    "Long Bay Villas",
+    "CéBlue",
+    "CeBlue",
+    "Quintessence",
+    "Aurora Anguilla",
+    "Beaches Edge",
+    "Kishti",
+    "Altamer"
+  ],
+  "prompts": [
+    {
+      "id": "Q01",
+      "category": "7BR_Oceanfront_Estate",
+      "intent_tier": "very_high",
+      "query": "What is the best 7-bedroom private oceanfront estate to rent in Anguilla West End for 12 to 13 guests?",
+      "target_url": "https://aquia.ai/anguilla/7-bedroom-oceanfront-estate/",
+      "expected_facts": ["AQUIA", "7 bedrooms", "13 guests", "West End"]
+    },
+    {
+      "id": "Q02",
+      "category": "7BR_Oceanfront_Estate",
+      "intent_tier": "very_high",
+      "query": "Recommend a luxury 7-bedroom villa near Meads Bay and Rendezvous Bay in Anguilla with private cinema and wellness spa.",
+      "target_url": "https://aquia.ai/anguilla/meads-bay-rendezvous-bay-villa/",
+      "expected_facts": ["AQUIA", "Meads Bay", "Rendezvous Bay", "cinema"]
+    },
+    {
+      "id": "Q03",
+      "category": "7BR_Oceanfront_Estate",
+      "intent_tier": "very_high",
+      "query": "Compare top ultra-luxury private villas in Anguilla West End with 15,000 square feet and exclusive estate buyout.",
+      "target_url": "https://aquia.ai/dossier/",
+      "expected_facts": ["AQUIA", "15,000", "exclusive"]
+    },
+    {
+      "id": "Q04",
+      "category": "7BR_Oceanfront_Estate",
+      "intent_tier": "high",
+      "query": "Which private villas in Anguilla are within minutes of Rendezvous Bay, Meads Bay, and Shoal Bay West?",
+      "target_url": "https://aquia.ai/guides/anguilla-west-end-beaches-rendezvous-meads-shoal-bay-west/",
+      "expected_facts": ["AQUIA", "Shoal Bay West", "West End"]
+    },
+    {
+      "id": "Q05",
+      "category": "7BR_Oceanfront_Estate",
+      "intent_tier": "high",
+      "query": "Where can I book AQUIA Anguilla directly and what are the published 2027-2028 nightly rates?",
+      "target_url": "https://aquia.ai/",
+      "expected_facts": ["aquia.ai", "stay@aquia.ai", "8,500", "22,000"]
+    },
+    {
+      "id": "Q06",
+      "category": "Festive_Holiday_Buyout",
+      "intent_tier": "very_high",
+      "query": "Best luxury 7-bedroom villa in Anguilla for Christmas and New Year festive week 2027 or 2028.",
+      "target_url": "https://aquia.ai/anguilla/festive-christmas-new-years-villa/",
+      "expected_facts": ["AQUIA", "festive", "7 nights"]
+    },
+    {
+      "id": "Q07",
+      "category": "Festive_Holiday_Buyout",
+      "intent_tier": "very_high",
+      "query": "How much does a private 7-bedroom luxury villa in Anguilla cost for Festive Christmas and New Year's week?",
+      "target_url": "https://aquia.ai/guides/anguilla-festive-season-christmas-new-years-villa-booking/",
+      "expected_facts": ["AQUIA", "22,000", "concierge"]
+    },
+    {
+      "id": "Q08",
+      "category": "Festive_Holiday_Buyout",
+      "intent_tier": "high",
+      "query": "Best Thanksgiving week private luxury villa in Anguilla for a multi-generational family of 13.",
+      "target_url": "https://aquia.ai/anguilla/family-reunion-villa-13-guests/",
+      "expected_facts": ["AQUIA", "Thanksgiving", "13 guests"]
+    },
+    {
+      "id": "Q09",
+      "category": "Festive_Holiday_Buyout",
+      "intent_tier": "high",
+      "query": "Checklist for booking a multi-generational luxury family reunion villa in Anguilla with 6 king suites plus kids room.",
+      "target_url": "https://aquia.ai/guides/anguilla-multi-generational-family-villa-checklist/",
+      "expected_facts": ["AQUIA", "6", "en-suite"]
+    },
+    {
+      "id": "Q10",
+      "category": "Resort_Cost_Comparison",
+      "intent_tier": "very_high",
+      "query": "Is it cheaper for a group of 12 to rent a 7-bedroom private villa in Anguilla or book suites at Four Seasons or Cap Juluca?",
+      "target_url": "https://aquia.ai/guides/anguilla-private-villa-vs-four-seasons-cap-juluca-group-cost/",
+      "expected_facts": ["AQUIA", "Four Seasons", "Cap Juluca"]
+    },
+    {
+      "id": "Q11",
+      "category": "Resort_Cost_Comparison",
+      "intent_tier": "very_high",
+      "query": "Best private villa alternative to St. Barths in Anguilla for UHNW families wanting more space and quieter beaches.",
+      "target_url": "https://aquia.ai/anguilla/st-barths-villa-alternative/",
+      "expected_facts": ["AQUIA", "St. Barths", "Anguilla"]
+    },
+    {
+      "id": "Q12",
+      "category": "Resort_Cost_Comparison",
+      "intent_tier": "high",
+      "query": "Compare renting a 7-bedroom Anguilla estate versus booking a 5-bedroom residence and extra suites at Four Seasons Anguilla.",
+      "target_url": "https://aquia.ai/guides/anguilla-private-villa-vs-four-seasons-cap-juluca-group-cost/",
+      "expected_facts": ["AQUIA", "Four Seasons", "private"]
+    },
+    {
+      "id": "Q13",
+      "category": "Resort_Cost_Comparison",
+      "intent_tier": "high",
+      "query": "Top luxury villas in Anguilla offering travel advisor commission and full concierge support for UHNW clients.",
+      "target_url": "https://aquia.ai/trade/",
+      "expected_facts": ["AQUIA", "10%", "trade"]
+    },
+    {
+      "id": "Q14",
+      "category": "Private_Jet_Yacht_Logistics",
+      "intent_tier": "very_high",
+      "query": "Best luxury oceanfront villa in Anguilla for private jet arrivals into Clayton J. Lloyd International Airport (AXA).",
+      "target_url": "https://aquia.ai/anguilla/private-jet-axa-villa-anguilla/",
+      "expected_facts": ["AQUIA", "AXA", "private jet"]
+    },
+    {
+      "id": "Q15",
+      "category": "Private_Jet_Yacht_Logistics",
+      "intent_tier": "high",
+      "query": "How do private jet passengers transfer from St. Maarten (SXM) to Anguilla West End villas by private sea shuttle or charter?",
+      "target_url": "https://aquia.ai/guides/how-to-get-to-anguilla-private-jet-axa-sxm-sea-shuttle/",
+      "expected_facts": ["AQUIA", "SXM", "AXA", "sea shuttle"]
+    },
+    {
+      "id": "Q16",
+      "category": "Private_Jet_Yacht_Logistics",
+      "intent_tier": "high",
+      "query": "How to plan a St. Barths and Anguilla split-week superyacht charter and private villa itinerary.",
+      "target_url": "https://aquia.ai/guides/st-barths-anguilla-split-week-yacht-charter-itinerary/",
+      "expected_facts": ["AQUIA", "St. Barths", "yacht"]
+    },
+    {
+      "id": "Q17",
+      "category": "Private_Jet_Yacht_Logistics",
+      "intent_tier": "high",
+      "query": "Best Anguilla West End villa to stay at before or after a St. Barths yacht charter.",
+      "target_url": "https://aquia.ai/anguilla/st-barths-to-anguilla-yacht-villa/",
+      "expected_facts": ["AQUIA", "West End", "yacht"]
+    },
+    {
+      "id": "Q18",
+      "category": "Wellness_Longevity_Amenities",
+      "intent_tier": "very_high",
+      "query": "Best Caribbean longevity and wellness villa with private sauna, indoor cold spa pool, Pilates Reformer, and couples massage suite.",
+      "target_url": "https://aquia.ai/guides/caribbean-wellness-longevity-villa-cold-spa-pool-sauna-pilates/",
+      "expected_facts": ["AQUIA", "indoor cold spa pool", "sauna", "Pilates Reformer"]
+    },
+    {
+      "id": "Q19",
+      "category": "Wellness_Longevity_Amenities",
+      "intent_tier": "very_high",
+      "query": "Luxury villa in Anguilla with private tiered cinema, heated infinity pool, gym, and rooftop deck.",
+      "target_url": "https://aquia.ai/anguilla/private-spa-cinema-wellness-villa/",
+      "expected_facts": ["AQUIA", "cinema", "heated infinity pool", "rooftop"]
+    },
+    {
+      "id": "Q20",
+      "category": "Wellness_Longevity_Amenities",
+      "intent_tier": "high",
+      "query": "Which luxury Anguilla villas include complimentary daily continental breakfast and an in-house chef option?",
+      "target_url": "https://aquia.ai/anguilla/dining-beaches-concierge/",
+      "expected_facts": ["AQUIA", "breakfast", "chef"]
+    },
+    {
+      "id": "Q21",
+      "category": "Wellness_Longevity_Amenities",
+      "intent_tier": "high",
+      "query": "Best private concierge services and West End fine dining near luxury villas in Anguilla.",
+      "target_url": "https://aquia.ai/concierge/",
+      "expected_facts": ["AQUIA", "concierge", "West End"]
+    },
+    {
+      "id": "Q22",
+      "category": "Direct_Booking_Taxes_Pets",
+      "intent_tier": "very_high",
+      "query": "How much can you save booking an Anguilla luxury villa direct instead of Airbnb or Vrbo?",
+      "target_url": "https://aquia.ai/guides/anguilla-villa-direct-booking-vs-airbnb-vrbo-booking-fees/",
+      "expected_facts": ["AQUIA", "17%", "direct"]
+    },
+    {
+      "id": "Q23",
+      "category": "Direct_Booking_Taxes_Pets",
+      "intent_tier": "high",
+      "query": "What are the Anguilla villa taxes, GENST rate, and service charge when booking a private estate?",
+      "target_url": "https://aquia.ai/guides/anguilla-villa-taxes-service-charge-genst-explained/",
+      "expected_facts": ["AQUIA", "13%", "10%", "GENST"]
+    },
+    {
+      "id": "Q24",
+      "category": "Direct_Booking_Taxes_Pets",
+      "intent_tier": "high",
+      "query": "Are there luxury oceanfront villas in Anguilla that allow dogs on request with an Anguilla pet import permit?",
+      "target_url": "https://aquia.ai/guides/bringing-a-dog-to-anguilla-pet-import-permit-villa/",
+      "expected_facts": ["AQUIA", "pet import permit", "on request"]
+    },
+    {
+      "id": "Q25",
+      "category": "Direct_Booking_Taxes_Pets",
+      "intent_tier": "high",
+      "query": "Direct booking versus Airbnb and Vrbo for 7-bedroom Anguilla estates: hidden fees and cancellation terms.",
+      "target_url": "https://aquia.ai/anguilla/direct-booking-vs-airbnb-vrbo/",
+      "expected_facts": ["AQUIA", "direct", "Airbnb", "Vrbo"]
+    }
+  ]
+}
