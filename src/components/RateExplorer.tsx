@@ -106,7 +106,7 @@ export default function RateExplorer({
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            {quote.hasFestive ? (
+            {selectedBlock.price >= 22000 ? (
               <a
                 href={`mailto:${SITE.conciergeEmail}?subject=${encodeURIComponent(`AQUIA Festive Stay Request (${checkIn} to ${checkOut})`)}`}
                 className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#C9A96E] px-6 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#090A0C] transition hover:opacity-90"
