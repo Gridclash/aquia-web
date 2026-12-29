@@ -42,8 +42,8 @@ export default function PrivateJetAxaVillaPage() {
       title="Tarmac to Private Oceanfront Point: 15 Minutes from AXA FBO"
       intro="For principals, family offices, founders, and public figures flying into Anguilla, privacy begins the moment the cabin door opens. AQUIA sits roughly 15 minutes from Clayton J. Lloyd International Airport (AXA) FBO on a secluded private oceanfront point in West End — offering zero resort lobbies, zero shared amenities, NDA-ready direct contracting via Vastward Ltd, and complete estate self-sufficiency."
       heroImage={SITE.photos.infinityHero}
-      ctaCheckIn="2027-01-07"
-      ctaCheckOut="2027-01-12"
+      ctaCheckIn="2027-01-15"
+      ctaCheckOut="2027-01-19"
       ctaHref="mailto:stay@aquia.ai?subject=Confidential%20Private%20Jet%20Stay%20Inquiry%20%E2%80%94%20AQUIA%20Anguilla"
       ctaButtonText="Contact Private Concierge →"
       ctaLabel="Confidential Private Aviation & NDA Concierge Desk (stay@aquia.ai)"

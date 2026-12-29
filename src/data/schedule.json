@@ -15,20 +15,12 @@
   "syncedAt": "2026-12-23T12:32:08Z",
   "blocks": [
     {
-      "id": 2,
-      "startDate": "2027-01-07",
-      "endDate": "2027-01-14",
-      "price": 5800,
-      "minNights": 4,
-      "label": "Early January Soft Opening (First Check-In Jan 7)"
-    },
-    {
       "id": 3,
       "startDate": "2027-01-15",
       "endDate": "2027-01-18",
       "price": 6500,
       "minNights": 3,
-      "label": "MLK Weekend 2027"
+      "label": "MLK Weekend 2027 (First Check-In Jan 15)"
     },
     {
       "id": 4,

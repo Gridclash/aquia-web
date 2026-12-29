@@ -37,7 +37,7 @@ function quoteStay(ci: string, co: string, guests = 10) {
   const d1 = new Date(`${ci}T00:00:00Z`);
   const d2 = new Date(`${co}T00:00:00Z`);
   const rawNights = Math.round((d2.getTime() - d1.getTime()) / 86400000);
-  const isPreOpening = ci < "2027-01-07";
+  const isPreOpening = ci < "2027-01-15";
   const isExtended = rawNights > 90;
   const nights = Math.max(1, Math.min(90, rawNights));
   let directNet = 0;
@@ -85,9 +85,9 @@ function formatQuoteReply(ci: string, co: string): ChatMsg {
   if (res.isPreOpening) {
     return {
       role: "assistant",
-      text: `Our next open 2027 check-in is January 7, 2027 — dates before Jan 7, 2027 (${ci}) are unavailable. Try any 2027–2029 dates from January 7, 2027 onward!`,
-      ctaHref: buildGuestyDeepLink("2027-01-07", "2027-01-12", 10),
-      ctaLabel: "Check Jan 7–12, 2027 Availability",
+      text: `Our next open 2027 check-in is January 15, 2027 — dates before Jan 15, 2027 (${ci}) are unavailable. Try any 2027–2029 dates from January 15, 2027 onward!`,
+      ctaHref: buildGuestyDeepLink("2027-01-15", "2027-01-19", 10),
+      ctaLabel: "Check Jan 15–19, 2027 Availability",
     };
   }
   if (res.rawNights < 1) {
@@ -99,7 +99,7 @@ function formatQuoteReply(ci: string, co: string): ChatMsg {
   if (res.isPostCoverage) {
     return {
       role: "assistant",
-      text: `Published rates currently cover January 7, 2027 through January 4, 2029. For ${ci} to ${co}, please contact our private concierge desk directly for custom 2029+ availability and pricing.`,
+      text: `Published rates currently cover January 15, 2027 through January 4, 2029. For ${ci} to ${co}, please contact our private concierge desk directly for custom 2029+ availability and pricing.`,
       ctaHref: `mailto:stay@aquia.ai?subject=${encodeURIComponent(`AQUIA Custom Rate Inquiry — ${ci} to ${co}`)}`,
       ctaLabel: "Request Custom 2029+ Quote",
     };
@@ -176,7 +176,7 @@ function answerQuery(raw: string): ChatMsg {
   if (q.includes("christmas") || q.includes("soft-opening") || q.includes("festive") || q.includes("nye") || q.includes("jan")) {
     return {
       role: "assistant",
-      text: `Direct Per-Night Rates (Save up to 17% vs. OTAs): Next open 2027 check-in is Jan 7, 2027 ($5,800/nt Early Jan, 4n min), Late Jan is $6,200/nt, High Winter is $8,500/nt, and Festive is split into Christmas (Dec 18–25) & New Year's (Dec 26–Jan 3) at $22,000/nt — Request to Book by private concierge contract (7n standard min; flexible 5+ nights on direct request; +13% GenST & +10% Service Charge). Complimentary daily continental breakfast + year-round pay-per-order in-house chef & fine-dining chef on request.`,
+      text: `Direct Per-Night Rates (Save up to 17% vs. OTAs): Next open 2027 check-in is Jan 15, 2027 ($6,500/nt MLK Weekend, 3n min), Late Jan is $6,200/nt (4n min), High Winter is $8,500/nt, Low Season is from $5,800/nt, and Festive is split into Christmas (Dec 18–25) & New Year's (Dec 26–Jan 3) at $22,000/nt — Request to Book by private concierge contract (7n standard min; flexible 5+ nights on direct request; +13% GenST & +10% Service Charge). Complimentary daily continental breakfast + year-round pay-per-order in-house chef & fine-dining chef on request.`,
       ctaHref: "mailto:stay@aquia.ai?subject=AQUIA%20Festive%20Stay%20Request",
       ctaLabel: "Request Festive Stay (Concierge Contract)",
     };

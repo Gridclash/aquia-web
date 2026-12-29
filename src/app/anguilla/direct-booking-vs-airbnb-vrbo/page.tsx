@@ -60,7 +60,7 @@ export default function DirectBookingVsOtaPage() {
         },
         {
           q: "When is the next open check-in date for 2027 and what are direct nightly rates?",
-          a: "Next open 2027 check-in is January 7, 2027. Direct net rates run from $5,800/night (Early January Soft Opening & Low Season) to $8,500/night (High Winter) and $22,000/night (Festive Christmas & New Year's).",
+          a: "Next open 2027 check-in is January 15, 2027. Direct net rates run from $5,800/night (Low Season) and $6,200–$6,500/night (January Opening) to $8,500/night (High Winter) and $22,000/night (Festive Christmas & New Year's).",
         },
         {
           q: "How do I request the extra 2% USD bank wire privilege?",

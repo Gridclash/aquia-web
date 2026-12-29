@@ -27,7 +27,7 @@ const DESTINATION_PAGES = [
 ];
 
 export default function GuidesIndexPage() {
-  const directUrl = buildGuestyDeepLink("2027-01-07", "2027-01-12", 10);
+  const directUrl = buildGuestyDeepLink("2027-01-15", "2027-01-19", 10);
 
   return (
     <main className="min-h-screen bg-[#FAF8F5] text-[#141517] pb-20">

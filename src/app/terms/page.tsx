@@ -60,7 +60,7 @@ export default function TermsPage() {
             Check-in is <strong>15:00 (3:00 PM AST)</strong> and check-out is <strong>11:00 (11:00 AM AST)</strong>.
             Maximum overnight occupancy is strictly <strong>13 guests</strong> across 7 bedrooms (6 Super-King en-suite
             suites + 1 private single bedroom). First bookable check-in for the full 7-bedroom estate is{" "}
-            <strong>January 7, 2027</strong>.
+            <strong>January 15, 2027</strong>.
           </p>
 
           <h2 className="font-serif text-xl text-[#141517] pt-2">3. Refundable Damage Hold</h2>

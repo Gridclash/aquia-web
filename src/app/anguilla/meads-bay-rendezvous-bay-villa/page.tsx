@@ -42,9 +42,9 @@ export default function MeadsRendezvousBayPage() {
       title="Private Oceanfront Point Villa Minutes from Meads Bay & Rendezvous Bay"
       intro="Set on a private oceanfront point at The Arch 2640 in West End, Anguilla, AQUIA combines 360-degree Caribbean privacy with effortless beach access: a 2-minute walk to a quiet, uncrowded white-sand beach and a couple minutes' drive to award-winning Rendezvous Bay, Meads Bay, and Shoal Bay West."
       heroImage={SITE.photos.infinityHorizon}
-      ctaCheckIn="2027-01-07"
-      ctaCheckOut="2027-01-12"
-      ctaLabel="Reserve AQUIA West End Direct (Next Open Check-In Jan 7, 2027 — From $5,800/nt)"
+      ctaCheckIn="2027-01-15"
+      ctaCheckOut="2027-01-19"
+      ctaLabel="Reserve AQUIA West End Direct (Next Open Check-In Jan 15, 2027 — From $5,800/nt)"
       faqs={[
         {
           q: "How close is AQUIA to a swimming beach in West End, Anguilla?",
@@ -60,7 +60,7 @@ export default function MeadsRendezvousBayPage() {
         },
         {
           q: "What are AQUIA's direct nightly rates and taxes?",
-          a: "Direct rates range from $5,800 to $22,000 per night depending on season (next open 2027 check-in is January 7, 2027), plus 13% Anguilla GenST and 10% Service Charge, with $0 cleaning fee and no US$3 tourism levy. Booking direct at aquia.ai saves up to 17% versus Airbnb.",
+          a: "Direct rates range from $5,800 to $22,000 per night depending on season (next open 2027 check-in is January 15, 2027), plus 13% Anguilla GenST and 10% Service Charge, with $0 cleaning fee and no US$3 tourism levy. Booking direct at aquia.ai saves up to 17% versus Airbnb.",
         },
         {
           q: "Is dining included or available on-site between beach days?",

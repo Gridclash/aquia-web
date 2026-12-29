@@ -162,7 +162,7 @@ export default function EstateDossierPage() {
             className="w-[240px] sm:w-[300px] h-auto object-contain"
           />
           <p className="text-sm text-[#525760] max-w-3xl leading-relaxed">
-            15,000 sq. ft. private two-building oceanfront smart estate at The Arch in West End, Anguilla — pairing a 4-level oceanfront Main Residence with a dedicated 2-level Wellness, Cinema &amp; Guest Pavilion. 2-minute walk to a quiet white-sand beach and minutes from award-winning Rendezvous Bay, Meads Bay, and Shoal Bay West. Next open 2027 check-in January 7, 2027.{advisorMode ? "" : " Save up to 17% by booking direct."}
+            15,000 sq. ft. private two-building oceanfront smart estate at The Arch in West End, Anguilla — pairing a 4-level oceanfront Main Residence with a dedicated 2-level Wellness, Cinema &amp; Guest Pavilion. 2-minute walk to a quiet white-sand beach and minutes from award-winning Rendezvous Bay, Meads Bay, and Shoal Bay West. Next open 2027 check-in January 15, 2027.{advisorMode ? "" : " Save up to 17% by booking direct."}
           </p>
           <div className="overflow-hidden rounded-xl border border-[#141517]/15 h-60">
             <img

@@ -47,7 +47,7 @@ export default function TradePage() {
       <div className="max-w-6xl mx-auto px-4 pt-10 space-y-10">
         <section className="rounded-2xl border border-[#D4B475]/50 bg-gradient-to-br from-[#1C1710] via-[#12161E] to-[#0E1218] p-6 md:p-8">
           <div className="inline-block px-3 py-1 rounded-full bg-[#D4B475] text-[#0B0D10] text-[11px] uppercase tracking-[0.2em] font-bold">
-            10% Advisor Commission Included (Full Rate Parity) &bull; First Check-In Jan 7, 2027
+            10% Advisor Commission Included (Full Rate Parity) &bull; First Check-In Jan 15, 2027
           </div>
           <h1 className="text-3xl md:text-5xl font-serif mt-3">AQUIA Anguilla — Luxury Broker &amp; Advisor Portal</h1>
           <p className="text-[#CFC7BA] mt-3 max-w-3xl text-sm md:text-base">
@@ -55,9 +55,9 @@ export default function TradePage() {
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
             <div className="rounded-xl bg-[#0B0D10]/80 border border-[#D4B475]/40 p-4">
-              <div className="text-xs uppercase tracking-widest text-[#D4B475]">Early Jan Soft Opening (Jan 7–14)</div>
-              <div className="text-2xl font-serif text-white mt-1">$5,800 <span className="text-xs text-[#A6A095]">/ nt Published (4n min · 10% comm incl.)</span></div>
-              <div className="text-xs text-[#D4B475] font-semibold mt-1">All-In Direct: $7,134/nt (+23%)</div>
+              <div className="text-xs uppercase tracking-widest text-[#D4B475]">January Opening (Jan 15–31)</div>
+              <div className="text-2xl font-serif text-white mt-1">$6,200–$6,500 <span className="text-xs text-[#A6A095]">/ nt Published (3n–4n min · 10% comm incl.)</span></div>
+              <div className="text-xs text-[#D4B475] font-semibold mt-1">All-In Direct: $7,626–$7,995/nt (+23%)</div>
             </div>
             <div className="rounded-xl bg-[#0B0D10]/80 border border-[#D4B475]/40 p-4">
               <div className="text-xs uppercase tracking-widest text-[#D4B475]">High Winter (2027 &amp; 2028)</div>

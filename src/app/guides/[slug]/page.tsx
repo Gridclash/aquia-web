@@ -172,7 +172,7 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
   const guide: Guide | undefined = guides.find((g) => g.slug === slug);
   if (!guide) notFound();
 
-  const directUrl = buildGuestyDeepLink("2027-01-07", "2027-01-12", 10);
+  const directUrl = buildGuestyDeepLink("2027-01-15", "2027-01-19", 10);
   const breadcrumb = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
