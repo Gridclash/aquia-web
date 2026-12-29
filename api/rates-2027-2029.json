@@ -1,13 +1,13 @@
 {
   "schemaVersion": "1.0.0",
-  "asOf": "2026-12-26",
+  "asOf": "2026-12-29",
   "estateId": "https://aquia.ai/#estate",
   "identifier": "aquia-anguilla-west-end-6a3072a20fd07e001ca156ce",
   "sourceUrl": "https://aquia.ai/#rates",
   "timeZone": "America/Anguilla",
   "currency": "USD",
   "unit": "entire_estate_per_night",
-  "firstNight": "2027-01-07",
+  "firstNight": "2027-01-15",
   "lastNight": "2029-01-04",
   "endInclusive": true,
   "checkoutCharged": false,
@@ -36,17 +36,9 @@
   },
   "windows": [
     {
-      "firstNight": "2027-01-07",
-      "lastNight": "2027-01-14",
-      "season": "Early January Soft Opening (First Check-In Jan 7)",
-      "baseUSD": 5800,
-      "minNights": 4,
-      "route": "check_direct"
-    },
-    {
       "firstNight": "2027-01-15",
       "lastNight": "2027-01-18",
-      "season": "MLK Weekend 2027",
+      "season": "MLK Weekend 2027 (First Check-In Jan 15)",
       "baseUSD": 6500,
       "minNights": 3,
       "route": "check_direct"
