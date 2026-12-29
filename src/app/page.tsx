@@ -192,7 +192,7 @@ export default function HomePage() {
       <PortalZoomHero onOpenConcierge={() => openDrawer()} />
 
       {/* Quiet, Serene Estate Essence Strip */}
-      <section className="border-b aq-border py-14 sm:py-20">
+      <section data-section="estate_overview" className="border-b aq-border py-14 sm:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-6 space-y-10">
           <div className="mx-auto max-w-3xl text-center space-y-2">
             <p className="font-mono text-[10px] uppercase tracking-[0.26em] aq-accent">
@@ -222,7 +222,7 @@ export default function HomePage() {
       <ElevationExplorer />
 
       {/* Full-Bleed Oceanfront Horizon Interlude (Mobile Portrait Gyroscope Viewfinder) */}
-      <section ref={interludeRef} className="w-full max-w-full">
+      <section ref={interludeRef} data-section="oceanfront_interlude" className="w-full max-w-full">
         <TiltPanImage
           src={SITE.photos.infinityHorizon}
           alt="AQUIA Anguilla Private Oceanfront Point — On the Water on 3 Sides with 360-Degree Ocean Views"
@@ -242,7 +242,7 @@ export default function HomePage() {
       </section>
 
       {/* Water & Beach Access Clarity (Answers the #1 Oceanfront Buyer Question) */}
-      <section className="border-b aq-border py-10 sm:py-12">
+      <section data-section="beaches_access" className="border-b aq-border py-10 sm:py-12">
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
           <div className="grid grid-cols-2 gap-6 sm:grid-cols-4 text-center sm:text-left">
             {[
